@@ -212,6 +212,10 @@ export default function App() {
   const handleCreateCareer = useCallback(
     (manager: ManagerProfile, clubId: string, careerSettings: CareerSettings) => {
       const slot = findFirstEmptySlot();
+      if (slot < 0) {
+        window.alert('All four career slots are occupied. Delete a saved career before starting a new one.');
+        return;
+      }
       const created = createNewCareer(manager, clubId, careerSettings, slot);
       saveCareerToSlot(created, slot);
       setCareer(created);
