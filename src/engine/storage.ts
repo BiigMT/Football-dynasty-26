@@ -77,21 +77,26 @@ export function getSaveSlotsMeta(): (SaveSlotMeta | null)[] {
 export function getLastSlotIndex(): number | null {
   const store = safeStorage();
   if (!store) return null;
-  const raw = store.getItem(LAST_SLOT_KEY);
-  if (raw === null) return null;
-  const idx = Number(raw);
-  if (!Number.isInteger(idx) || idx < 0 || idx >= TOTAL_SAVE_SLOTS) return null;
-  const metas = getSaveSlotsMeta();
-  return metas[idx] ? idx : null;
+  try {
+    const raw = store.getItem(LAST_SLOT_KEY);
+    if (raw === null) return null;
+    const idx = Number(raw);
+    if (!Number.isInteger(idx) || idx < 0 || idx >= TOTAL_SAVE_SLOTS) return null;
+    const metas = getSaveSlotsMeta();
+    return metas[idx] ? idx : null;
+  } catch {
+    return null;
+  }
 }
 
 export function findFirstEmptySlot(): number {
   const metas = getSaveSlotsMeta();
   const empty = metas.findIndex((m) => m === null);
-  return empty >= 0 ? empty : 0;
+  return empty;
 }
 
 export function saveCareerToSlot(career: CareerState, slotIndex: number): boolean {
+  if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= TOTAL_SAVE_SLOTS) return false;
   const store = safeStorage();
   if (!store) return false;
   try {
@@ -132,6 +137,7 @@ export function saveCareerToSlot(career: CareerState, slotIndex: number): boolea
 }
 
 export function loadCareerFromSlot(slotIndex: number): CareerState | null {
+  if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= TOTAL_SAVE_SLOTS) return null;
   const store = safeStorage();
   if (!store) return null;
   try {
@@ -146,6 +152,7 @@ export function loadCareerFromSlot(slotIndex: number): CareerState | null {
 }
 
 export function deleteCareerSlot(slotIndex: number): void {
+  if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= TOTAL_SAVE_SLOTS) return;
   const store = safeStorage();
   if (!store) return;
   try {
