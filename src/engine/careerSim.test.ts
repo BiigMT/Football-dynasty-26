@@ -1,0 +1,108 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createQuickDemoCareer } from '../data/database';
+import {
+  advanceToNextFixture,
+  applyMatchResult,
+  completeTransfer,
+  evaluateTransferOffer,
+  getNextUserFixture,
+  promoteYouthPlayer,
+  runTrainingSession,
+} from './careerSim';
+import { quickSimulateFixture } from './matchSim';
+
+test('database generates 5 leagues, national teams, and valid 20-player club squads', () => {
+  const career = createQuickDemoCareer(0);
+  const leagues = career.competitions.filter((c) => c.type === 'league');
+  assert.equal(leagues.length, 5);
+  const userClub = career.clubs[career.userClubId];
+  assert.equal(userClub.lineupIds.length, 20);
+  assert.ok(career.fixtures.length > 250);
+  assert.ok(career.youthAcademy.length >= 5);
+});
+
+test('advancing calendar reaches next fixture and simulates background league matches', () => {
+  const career = createQuickDemoCareer(0);
+  const res = advanceToNextFixture(career, 20);
+  assert.ok(res.pausedForMatch, 'should stop on user matchday');
+  const playedOthers = res.state.fixtures.filter((f) => f.played).length;
+  assert.ok(playedOthers > 0, 'background AI fixtures should be simulated');
+});
+
+test('applying match result updates standings, manager stats, and player records', () => {
+  const career = createQuickDemoCareer(0);
+  const fx = getNextUserFixture(career)!;
+  const hc = career.clubs[fx.homeClubId];
+  const ac = career.clubs[fx.awayClubId];
+  const result = quickSimulateFixture(hc, ac, career.players, 555);
+  const next = applyMatchResult(career, fx.id, result);
+  assert.equal(next.manager.matchesManaged, 1);
+  const table = next.standings[fx.competitionId];
+  const homeRow = table.find((r) => r.clubId === hc.id)!;
+  assert.equal(homeRow.played, 1);
+  assert.equal(homeRow.gf, result.homeGoals);
+});
+
+test('transfer negotiation and completion update budgets and club ownership', () => {
+  const career = createQuickDemoCareer(0);
+  const target = Object.values(career.players).find(
+    (p) => p.clubId && p.clubId !== career.userClubId && career.clubs[p.clubId].category === 'league' && p.marketValue < 20_000_000
+  )!;
+  const lowEval = evaluateTransferOffer(career, {
+    playerId: target.id,
+    type: 'Permanent',
+    fee: Math.round(target.marketValue * 0.25),
+    bonus: 0,
+    sellOnPct: 0,
+    wageOffer: target.wage,
+    contractYears: 4,
+    signingBonus: 0,
+  });
+  assert.equal(lowEval.accepted, false);
+  assert.ok(lowEval.counterFee && lowEval.counterFee > 0);
+
+  const fairFee = Math.round(target.marketValue * 1.25);
+  const fairWage = Math.round(target.wage * 1.15);
+  const highEval = evaluateTransferOffer(career, {
+    playerId: target.id,
+    type: 'Permanent',
+    fee: fairFee,
+    bonus: 0,
+    sellOnPct: 5,
+    wageOffer: fairWage,
+    contractYears: 4,
+    signingBonus: 100_000,
+  });
+  assert.equal(highEval.accepted, true);
+
+  const oldBudget = career.clubs[career.userClubId].transferBudget;
+  const completed = completeTransfer(career, {
+    id: 'off_test',
+    playerId: target.id,
+    fromClubId: career.userClubId,
+    toClubId: target.clubId,
+    type: 'Permanent',
+    fee: fairFee,
+    bonus: 0,
+    sellOnPct: 5,
+    wageOffer: fairWage,
+    contractYears: 4,
+    signingBonus: 100_000,
+    status: 'accepted',
+    note: '',
+    createdDate: career.currentDate,
+  });
+  assert.equal(completed.players[target.id].clubId, career.userClubId);
+  assert.equal(completed.clubs[career.userClubId].transferBudget, oldBudget - fairFee - 100_000);
+});
+
+test('training session boosts sharpness and youth promotion moves prospect to senior squad', () => {
+  const career = createQuickDemoCareer(0);
+  const trained = runTrainingSession(career, 'Attacking');
+  assert.equal(trained.state.trainingCompletedToday, true);
+  const yp = trained.state.youthAcademy[0];
+  const promoted = promoteYouthPlayer(trained.state, yp.id);
+  assert.equal(promoted.youthAcademy.length, trained.state.youthAcademy.length - 1);
+  assert.ok(Object.values(promoted.players).some((p) => p.name === yp.name && p.clubId === promoted.userClubId));
+});

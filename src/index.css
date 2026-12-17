@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #07090d;
+  --color-rail: #0c1017;
+  --color-surface: #121722;
+  --color-surface-raised: #181f2d;
+  --color-pitch: #10b981;
+  --color-pitch-bright: #14d392;
+  --color-brass: #d4af37;
+  --color-brass-bright: #e5c158;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #07090d;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #07090d;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #232c3d;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #36445d;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+  }
+
+  /* Custom sleek flat broadcast range slider */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 18px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 3px;
+    background: #222b3b;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 14px;
+    margin-top: -5.5px;
+    background: #10b981;
+    border: 1px solid #d1fae5;
+    transition: transform 120ms ease, background-color 120ms ease;
+  }
+
+  input[type="range"]:hover::-webkit-slider-thumb {
+    background: #14d392;
+    transform: scale(1.1);
+  }
+
+  input[type="range"]::-moz-range-track {
+    height: 3px;
+    background: #222b3b;
+    border: none;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 14px;
+    border-radius: 0;
+    background: #10b981;
+    border: 1px solid #d1fae5;
+  }
+
+  select option {
+    background-color: #0c1017;
+    color: #f1f5f9;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.hud-text-shadow {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92), 0 0 2px rgba(0, 0, 0, 0.95);
+}
+
+/* Broadcast sharp console controls */
+.fd-btn-primary {
+  background-color: #10b981;
+  color: #04130c;
+  font-weight: 700;
+  border: 1px solid #14d392;
+  border-radius: 2px;
+  transition: background-color 140ms ease, transform 90ms ease, opacity 140ms ease;
+}
+
+.fd-btn-primary:hover:not(:disabled) {
+  background-color: #14d392;
+}
+
+.fd-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.fd-btn-primary:disabled {
+  background-color: #1c2432;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.fd-btn-secondary {
+  background-color: #151b26;
+  color: #e2e8f0;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 90ms ease;
+}
+
+.fd-btn-secondary:hover:not(:disabled) {
+  background-color: #1d2636;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.fd-btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.fd-btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.fd-input {
+  background-color: #0e131c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  color: #f8fafc;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.fd-input:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.fd-input:focus {
+  border-color: #10b981;
+  outline: none;
+  background-color: #121824;
+}
+
+/* Broadcast subtle angled corner cut for hero scorebugs / plates */
+.fd-cut-r {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.fd-cut-both {
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+/* Subtle diagonal broadcast grain over dark workspace backdrop */
+.fd-stage-bg {
+  background-color: #07090d;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 85% -10%, rgba(16, 185, 129, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 10% 105%, rgba(212, 175, 55, 0.05), transparent 55%),
+    linear-gradient(180deg, #090c12 0%, #07090d 100%);
+}
+
+@keyframes fd-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fd-banner-enter {
+  animation: fd-banner-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

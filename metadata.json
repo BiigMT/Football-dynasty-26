@@ -1,0 +1,6 @@
+{
+  "name": "Football Dynasty 26",
+  "description": "A deeply realistic football management and career simulation game featuring a real-time 3D match engine, authentic tactics, transfers, scouting, youth academy, and multi-season career progression.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
