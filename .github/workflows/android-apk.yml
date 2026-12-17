@@ -35,6 +35,12 @@ jobs:
       - name: Install web dependencies
         run: npm install
 
+      - name: Type-check application
+        run: npm run lint
+
+      - name: Run simulation tests
+        run: npm test
+
       - name: Build web game
         run: npm run build
 
