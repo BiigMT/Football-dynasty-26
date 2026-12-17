@@ -4,11 +4,11 @@ import { resolve } from 'node:path';
 const manifestPath = resolve('android/app/src/main/AndroidManifest.xml');
 let manifest = readFileSync(manifestPath, 'utf8');
 
-manifest = manifest.replace(/<activity\\b([^>]*)>/, (_match, attributes) => {
+manifest = manifest.replace(/<activity\b([^>]*)>/, (_match, attributes) => {
   const next = attributes
-    .replace(/\\sandroid:screenOrientation="[^"]*"/, '')
-    .replace(/\\sandroid:configChanges="[^"]*"/, '');
-  return `<activity${next} android:screenOrientation="landscape" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">`;
+    .replace(/\sandroid:screenOrientation="[^"]*"/, '')
+    .replace(/\sandroid:configChanges="[^"]*"/, '');
+  return \`<activity\${next} android:screenOrientation="landscape" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">\`;
 });
 
 writeFileSync(manifestPath, manifest);
