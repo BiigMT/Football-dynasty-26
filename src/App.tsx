@@ -106,6 +106,13 @@ export default function App() {
     saveSettings(settings);
   }, [settings]);
 
+  // Persist every career mutation when autosave is enabled, including squad,
+  // tactics, staff, academy, and inbox changes that do not advance the calendar.
+  useEffect(() => {
+    if (!career || !settings.autosave) return;
+    if (saveCareerToSlot(career, activeSlotIndex)) refreshSlots();
+  }, [career, settings.autosave, activeSlotIndex, refreshSlots]);
+
   // Native Android lifecycle: save the active career when the app is backgrounded
   // and make the hardware back button navigate through game screens safely.
   useEffect(() => {
