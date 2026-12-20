@@ -108,7 +108,7 @@ const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
   }
 );
 
-const SHARED_COMPETITION_PACK_NAMES = new Set(['Asean Club Championship 2027', 'Gulf Club Champions League 2027', 'CONCACAF Champions League 2027', 'Caribbean Club Shield 2027']);
+const SHARED_COMPETITION_PACK_NAMES = new Set(['Asean Club Championship 2027', 'Gulf Club Champions League 2027', 'CONCACAF Champions League 2027', 'Caribbean Club Shield 2027', 'Asian Champions League 2027']);
 const normalizeClubIdentity = (name: string) => name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 
 const REAL_VERIFIED_PACK_CLUB_TEMPLATES: ClubTemplate[] = VERIFIED_PACK_CLUB_ROWS
@@ -166,6 +166,7 @@ export const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG.map((pack
     name: group.name,
     legs: group.legs,
     teamIds: group.teams.map(resolveClubId).filter(Boolean),
+    ...(group.columns ? { columns: group.columns.map((column) => column.map(resolveClubId).filter(Boolean)) } : {}),
   }));
   const groupedTeamIds = groups?.flatMap((group) => group.teamIds);
   const verifiedNamedTeamIds = SHARED_COMPETITION_PACK_NAMES.has(pack.name)
@@ -582,6 +583,46 @@ function generateRoundRobinFixtures(
   return fixtures;
 }
 
+function generateAfcGridFixtures(
+  compId: string,
+  compName: string,
+  groupName: string,
+  columns: string[][],
+  startDate: string
+): Fixture[] {
+  if (columns.length !== 4 || columns.some((column) => column.length !== 4)) return [];
+  const fixtures: Fixture[] = [];
+  const phases: Array<Array<[number, number]>> = [
+    [[0, 1], [2, 3]],
+    [[1, 2], [3, 0]],
+  ];
+  const groupSlug = groupName.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  let matchday = 1;
+  for (const phase of phases) {
+    for (let rotation = 0; rotation < 4; rotation++) {
+      for (const [homeColumn, awayColumn] of phase) {
+        for (let teamIndex = 0; teamIndex < 4; teamIndex++) {
+          const homeClubId = columns[homeColumn][teamIndex];
+          const awayClubId = columns[awayColumn][(teamIndex + rotation) % 4];
+          fixtures.push({
+            id: `${compId}_${groupSlug}_md${matchday}_f${fixtures.length + 1}`,
+            competitionId: compId,
+            competitionName: `${compName} ${groupName}`,
+            round: `Matchday ${matchday}`,
+            matchday,
+            date: addDays(startDate, (matchday - 1) * 7),
+            homeClubId,
+            awayClubId,
+            played: false,
+          });
+        }
+      }
+      matchday++;
+    }
+  }
+  return fixtures;
+}
+
 function generateKnockoutQuarterFinals(
   compId: string,
   compName: string,
@@ -713,8 +754,12 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
     } else if (comp.groups?.length) {
       const competitionStart = leagueStart;
       for (const group of comp.groups) {
-        const groupSlug = group.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-        fixtures.push(...generateRoundRobinFixtures(`${comp.id}_${groupSlug}`, `${comp.name} ${group.name}`, group.teamIds, competitionStart, 7, group.legs, comp.id));
+        if (group.columns?.length === 4) {
+          fixtures.push(...generateAfcGridFixtures(comp.id, comp.name, group.name, group.columns, competitionStart));
+        } else {
+          const groupSlug = group.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+          fixtures.push(...generateRoundRobinFixtures(`${comp.id}_${groupSlug}`, `${comp.name} ${group.name}`, group.teamIds, competitionStart, 7, group.legs, comp.id));
+        }
       }
     } else if (comp.type === 'league') {
       const competitionStart = comp.id.startsWith('lg_zambia_stream_') && seasonStart === '2026-08-08' ? '2026-10-03' : leagueStart;
