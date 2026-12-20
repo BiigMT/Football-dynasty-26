@@ -267,7 +267,7 @@ const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
     ],
   },
   {
-    packName: "Central American & Caribbean Games 2027",
+    packName: "Central American and Caribbean Games 2027",
     name: "Central American and Caribbean Games Men's Football (2026 reference)",
     shortName: "CAC Games",
     country: "International",
