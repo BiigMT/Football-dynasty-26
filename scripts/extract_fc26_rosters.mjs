@@ -96,11 +96,11 @@ const explicitAliases = new Map(Object.entries({
 }));
 const resolveGameClub = (teamName, alternateName) => {
   for (const sourceName of [teamName, alternateName]) {
+    const alias = explicitAliases.get(sourceName);
+    if (alias && gameNames.has(alias)) return alias;
     const candidates = new Set();
     for (const variant of variants(sourceName)) for (const candidate of gameVariantMap.get(variant) ?? []) candidates.add(candidate);
     if (candidates.size === 1) return [...candidates][0];
-    const alias = explicitAliases.get(sourceName);
-    if (alias && gameNames.has(alias)) return alias;
   }
   return null;
 };
