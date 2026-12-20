@@ -39,7 +39,8 @@ The first real-world league added to the career database is the English Premier 
 
 - 2,824 club logo PNGs, 191 competition logo PNGs, 81 nation logo PNGs and 16 confederation logo PNGs (plus one root image).
 - Club images use numeric filenames under `clubs/`.
-- Numeric IDs are not yet connected to internal Football Dynasty club IDs. A preliminary ID list produced mismatches during visual spot-checking, so the images must not be shown against clubs until every mapping is verified.
+- The Premier League subset was visually cross-checked against the 20 club names in the 2026/27 game database. Verified numeric IDs: Arsenal 602; Bournemouth 600; Aston Villa 603; Brentford 617; Brighton 618; Chelsea 630; Coventry 639; Crystal Palace 642; Everton 650; Fulham 654; Hull City 665; Ipswich Town 667; Leeds United 671; Liverpool 676; Manchester City 679; Manchester United 680; Newcastle United 688; Nottingham Forest 692; Sunderland 722; Tottenham Hotspur 728.
+- The numeric image files are not yet bundled into the public game repository because the archive contains no clear licence/readme granting redistribution rights. The mapping is verified for this subset, but the images should only be copied into the public build after usage/redistribution rights are confirmed.
 - Keep the pack's source attribution and confirm redistribution rights before copying the images into a public production bundle.
 
 ## Other real-name and reference sources
