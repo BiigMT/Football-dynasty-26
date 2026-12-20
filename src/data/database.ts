@@ -3,6 +3,7 @@ import { clamp, createPRNG, type PRNG } from '../engine/prng';
 import { addDays } from '../engine/storage';
 import { REAL_EPL_CLUB_TEMPLATES, REAL_EPL_FIXTURES } from './realEpl';
 import { REAL_CHAMPIONSHIP_CLUB_TEMPLATES, REAL_CHAMPIONSHIP_FIXTURES } from './realChampionship';
+import { REAL_EUROPE_LEAGUES } from './realEurope';
 import type {
   BoardObjective,
   CareerSettings,
@@ -116,6 +117,7 @@ export const CLUB_TEMPLATES: ClubTemplate[] = [
   { id: 'nat_por', name: 'Portugal', shortName: 'POR', country: 'Portugal', city: 'Lisbon', stadiumName: 'Estadio Atlantico', capacity: 65000, leagueId: 'cup_world', category: 'national', rep: 87, primary: '#991B1B', secondary: '#15803D', accent: '#FACC15', pattern: 'halves', budget: 0, wage: 0, formation: '4-3-3', preset: 'Possession' },
   ...REAL_EPL_CLUB_TEMPLATES,
   ...REAL_CHAMPIONSHIP_CLUB_TEMPLATES,
+  ...REAL_EUROPE_LEAGUES.flatMap((league) => league.clubs),
 ];
 
 export const FIRST_NAMES_BY_REGION: Record<ScoutRegion, string[]> = {
@@ -556,6 +558,9 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
         awayClubId: fixture.awayClubId,
         played: false,
       })));
+    } else if (seasonStart === '2026-08-08' && REAL_EUROPE_LEAGUES.some((league) => league.id === comp.id)) {
+      const sourceLeague = REAL_EUROPE_LEAGUES.find((league) => league.id === comp.id)!;
+      fixtures.push(...sourceLeague.fixtures.map((fixture) => ({ id: fixture.id, competitionId: comp.id, competitionName: comp.name, round: `Matchday ${fixture.matchday}`, matchday: fixture.matchday, date: fixture.date, homeClubId: fixture.homeClubId, awayClubId: fixture.awayClubId, played: false })));
     } else if (comp.type === 'league') {
       fixtures.push(...generateRoundRobinFixtures(comp.id, comp.name, comp.teamIds, leagueStart, 7));
     } else if (comp.id === 'cup_champions') {
@@ -598,7 +603,7 @@ export function createNewCareer(
 
   // Pick 40 league clubs (swap out lowest-rep in that league if user chose a fictional expansion club)
   const activeTemplates: ClubTemplate[] = [];
-  const leagueIds = ['lg_premier', 'lg_championship', 'lg_albion', 'lg_iberia', 'lg_rhein', 'lg_azzurra', 'lg_gallia'];
+  const leagueIds = ['lg_premier', 'lg_championship', ...REAL_EUROPE_LEAGUES.map((league) => league.id)];
   for (const lid of leagueIds) {
     const base = CLUB_TEMPLATES.filter((t) => t.leagueId === lid && t.category === 'league');
     if (isFictional && selectedTemplate.leagueId === lid) {
@@ -724,6 +729,7 @@ export function createNewCareer(
     { id: 'lg_rhein', name: 'Rheinland Liga', shortName: 'RHL', type: 'league', country: 'Germany', teamIds: leagueTeams('lg_rhein'), prizePool: 36_000_000, tier: 1 },
     { id: 'lg_azzurra', name: 'Azzurra Serie', shortName: 'AZS', type: 'league', country: 'Italy', teamIds: leagueTeams('lg_azzurra'), prizePool: 34_000_000, tier: 1 },
     { id: 'lg_gallia', name: 'Gallia Division', shortName: 'GLD', type: 'league', country: 'France', teamIds: leagueTeams('lg_gallia'), prizePool: 30_000_000, tier: 1 },
+    ...REAL_EUROPE_LEAGUES.map((league) => ({ id: league.id, name: league.name, shortName: league.shortName, type: 'league' as const, country: league.country, teamIds: leagueTeams(league.id), prizePool: league.prizePool, tier: league.tier })),
     { id: 'cup_champions', name: 'Continental Champions Cup', shortName: 'CCC', type: 'continental', country: 'Europe', teamIds: topClubs.slice(0, 8).map((c) => c.id), prizePool: 65_000_000, tier: 1 },
     { id: 'cup_europa', name: 'Continental Europa Shield', shortName: 'CES', type: 'continental', country: 'Europe', teamIds: topClubs.slice(8, 16).map((c) => c.id), prizePool: 24_000_000, tier: 2 },
     { id: 'cup_fa', name: 'Domestic FA Trophy', shortName: 'FAT', type: 'cup', country: clubs[userClubId].country, teamIds: leagueTeams(userLeague), prizePool: 12_000_000, tier: 2 },
@@ -731,10 +737,12 @@ export function createNewCareer(
   ];
 
   // Ensure user's club is inside continental cup if reputation >= 82 or Europa otherwise
-  if (clubs[userClubId].reputation >= 84 && !competitions[5].teamIds.includes(userClubId)) {
-    competitions[5].teamIds[7] = userClubId;
-  } else if (clubs[userClubId].reputation >= 76 && !competitions[5].teamIds.includes(userClubId) && !competitions[6].teamIds.includes(userClubId)) {
-    competitions[6].teamIds[7] = userClubId;
+  const championsCup = competitions.find((competition) => competition.id === 'cup_champions')!;
+  const europaCup = competitions.find((competition) => competition.id === 'cup_europa')!;
+  if (clubs[userClubId].reputation >= 84 && !championsCup.teamIds.includes(userClubId)) {
+    championsCup.teamIds[7] = userClubId;
+  } else if (clubs[userClubId].reputation >= 76 && !championsCup.teamIds.includes(userClubId) && !europaCup.teamIds.includes(userClubId)) {
+    europaCup.teamIds[7] = userClubId;
   }
 
   const standings = createStandings(competitions);
