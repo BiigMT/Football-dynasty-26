@@ -44,7 +44,7 @@ export function CareerNewsInboxView({
     const winPct = m.matchesManaged > 0 ? Math.round((m.wins / m.matchesManaged) * 100) : 0;
 
     return (
-      <div className="space-y-5 max-w-[1400px] mx-auto">
+      <div className="space-y-2.5 max-w-[1400px] mx-auto">
         {m.sacked && (
           <div className="p-4 rounded-[2px] bg-red-950/60 border border-red-500/45 text-sm text-red-100">
             Your contract with {club.name} was terminated due to low board approval. Accept one of the open job offers below to continue your managerial career.
@@ -247,7 +247,7 @@ export function CareerNewsInboxView({
     const rest = items.filter((n) => n.id !== featured?.id);
 
     return (
-      <div className="space-y-5 max-w-[1400px] mx-auto">
+      <div className="space-y-2.5 max-w-[1400px] mx-auto">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-display italic text-2xl font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
             <Newspaper className="w-5 h-5 text-[#14D392]" strokeWidth={1.75} />
@@ -365,7 +365,7 @@ export function CareerNewsInboxView({
 
       <section className="lg:col-span-7 p-6 flex flex-col justify-between bg-[#0A0E14]">
         {activeMsg ? (
-          <div className="space-y-5">
+          <div className="space-y-3">
             <div className="pb-4 border-b border-white/10">
               <div className="text-xs text-slate-400">
                 From <span className="text-slate-200 font-semibold">{activeMsg.sender}</span> ({activeMsg.senderRole}) · {formatDateShort(activeMsg.date)}
