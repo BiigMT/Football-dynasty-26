@@ -674,6 +674,9 @@ for (const player of FC26_REAL_PLAYERS) {
   FC26_PLAYERS_BY_CLUB.set(clubName, current);
 }
 
+export const FC26_IMPORTED_PLAYER_COUNT = FC26_REAL_PLAYERS.length;
+export const FC26_IMPORTED_CLUB_COUNT = FC26_PLAYERS_BY_CLUB.size;
+
 const SQUAD_POSITIONS: Position[] = [
   'GK', 'GK',
   'RB', 'LB', 'CB', 'CB', 'CB', 'RB',
