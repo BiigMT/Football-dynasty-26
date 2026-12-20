@@ -119,6 +119,7 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "asean", country: "International", packName: "Asean Club Championship 2027", name: "ASEAN Club Championship Shopee Cup", shortName: "SHOPEE", teams: "Buriram United|Ratchaburi FC|Kuching City FC|Tampines Rovers FC|Ho Chi Minh City Police FC|Borneo FC Samarinda|Manila Digger FC|Port FC|Johor Darul Ta'zim FC|Lion City Sailors FC|Cong An Ha Noi FC|Preah Khan Reach Svay Rieng FC|Persib Bandung|Shan United FC" },
   { code: "gulfcc", country: "International", packName: "Gulf Club Champions League 2027", name: "Gulf Club Champions League", shortName: "GCCL", teams: "NEOM SC|Al Duhail SC|Al Shabab SC|Shaab Hadhramaut SC|Al Nasr SC|Qatar SC|Al Zawraa SC|Al Riffa SC|Al Ettifaq SC|Ajman SC|Erbil SC|Kazma SC" },
   { code: "acle", country: "International", packName: "Asian Champions League 2027", name: "AFC Champions League Elite", shortName: "ACLE", teams: "Al Ahli Saudi FC|Al Ain FC|Al Sadd SC|Esteghlal FC|PFC Neftchi|Air Force SC|Al Nassr Club|Shabab Al Ahli|Al Gharafa SC|Tractor FC|Al Hilal SFC|Al Wasl FC|Al Shamal SC|Al Qadsiah Club|Al Ittihad Club|Pakhtakor|Kashima Antlers|Jeonbuk Hyundai Motors FC|Buriram United|Shanghai Port FC|Newcastle Jets FC|Johor Darul Ta'zim|Vissel Kobe|Daejeon Hana Citizen|Port FC|Beijing FC|Kashiwa Reysol|FC Pohang Steelers|Ratchaburi FC|Kyoto Sanga F.C.|Gamba Osaka|Cong An Ha Noi FC" },
+  { code: "pakncc", country: "Pakistan", packName: "Pakistan 2027", name: "PFF National Challenge Cup", shortName: "NCC", teams: "Navy|Pakistan Air Force|Mamsons|WAPDA|KRL|Hazara Coal Company|Army|Railways|International Supply Company|SA Gardens|PACA|NIMSO" },
 ] as const;
 
 const ADDITIONAL_VERIFIED_CUP_PACKS = [
@@ -179,6 +180,15 @@ const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
     "Mount Pleasant FC": "Jamaica", "Baltimore SC": "Haiti", "Delfines del Este FC": "Dominican Republic",
     "SV Robinhood": "Suriname", "Prisons Service FC": "Trinidad and Tobago", "Inter Willemstad": "Curaçao",
     "Metropolitan FA": "Puerto Rico", "SV Britannia": "Aruba", "Weymouth Wales FC": "Barbados", "All Saints' United": "Antigua and Barbuda",
+  },
+  "Pakistan 2027": {
+    teams: ["Navy", "Pakistan Air Force", "Mamsons", "WAPDA", "KRL", "Hazara Coal Company", "Army", "Railways", "International Supply Company", "SA Gardens", "PACA", "NIMSO"],
+    groups: [
+      { name: "Group A", legs: 1, teams: ["Navy", "Pakistan Air Force", "Mamsons"] },
+      { name: "Group B", legs: 1, teams: ["WAPDA", "KRL", "Hazara Coal Company"] },
+      { name: "Group C", legs: 1, teams: ["Army", "Railways", "International Supply Company"] },
+      { name: "Group D", legs: 1, teams: ["SA Gardens", "PACA", "NIMSO"] },
+    ],
   },
 };
 
