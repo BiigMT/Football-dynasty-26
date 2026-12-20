@@ -70,8 +70,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 1901);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 146);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 1923);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 148);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -239,6 +239,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_mauritius_division_2027', 10, 90],
     ['fm27_pack_kiribati_national_championship_2027', 14, 182],
     ['fm27_pack_st_vincent_club_championship_2027', 10, 90],
+    ['fm27_pack_sint_maarten_championship_2027', 11, 110],
+    ['fm27_pack_suriname_svb_topklasse_2027', 11, 110],
     ['fm27_pack_eritrea_division_2027', 14, 182],
     ['fm27_pack_british_virgin_premier_league_2027', 9, 72],
     ['fm27_pack_crimea_league_2027', 7, 42],
