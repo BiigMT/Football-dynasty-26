@@ -147,7 +147,7 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
   const faceStats = selected ? computeFaceStats(selected) : [];
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-2">
+    <div className="fd-squad-view max-w-[1400px] mx-auto space-y-2">
       {/* Club Squad Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-white/10">
         <div className="flex items-center gap-3">
@@ -218,7 +218,7 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
       </div>
 
       {tier === 'youth' ? (
-        <div className="bg-[#0C1017] border border-white/10 rounded-[2px] overflow-x-auto">
+        <div className="fd-squad-roster bg-[#0C1017] border border-white/10 rounded-[2px] overflow-auto">
           <table className="w-full text-left text-sm border-collapse">
             <thead>
               <tr className="bg-[#121722] border-b border-white/10 text-[10px] uppercase tracking-wider text-slate-400">
