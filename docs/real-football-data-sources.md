@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 119 of the 236 archive packs have verified current club lists, covering 1,553 club rows.
-- The other 117 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 120 of the 236 archive packs have verified current club lists, covering 1,567 club rows.
+- The other 116 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -134,6 +134,7 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Tuvalu Division 2027 | Tuvalu A-Division | 8 | 56 |
 | Turks and Caicos Islands Premier League 2027 | TCIFA Premier League | 8 | 56 |
 | Puerto Rico Soccer League 2027 | Liga Puerto Rico Pro | 9 | 72 |
+| Guadeloupe Division D'Honneur 2027 | Regional 1 | 14 | 182 |
 
 ### Sources for the 25 latest league additions
 
@@ -326,3 +327,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Tuvalu: 2026 A-Division eight-club list: https://en.wikipedia.org/wiki/Tuvalu_A-Division and https://www.national-football-teams.com/old/leagues/194/2025_2/Tuvalu.html
 - Turks and Caicos Islands: 2026/27 TCIFA Premier League eight-club season and participant list: https://www.newslinetci.com/post/provo-premier-league-set-to-kick-off-november-7-with-exciting-doubleheader and https://www.sofascore.com/football/tournament/turks-and-caicos-islands/tcifa-premier-league/21450
 - Puerto Rico: 2026 Apertura / 2026/27 Liga Puerto Rico Pro nine-club participant list: https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_Puerto_Rico_Pro_season
+
+
+### Source for Guadeloupe addition
+
+- Guadeloupe's 2026/27 Regional 1 current club list and fixtures: https://tribuna.com/en/league/division-dhonneur-gdl/fixtures/2026-2027/ and https://golmetro.com/rankings/clubs/guadeloupe
