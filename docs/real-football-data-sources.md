@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 183 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
-- The other 53 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 185 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
+- The other 51 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -182,6 +182,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | South East Asian Under 19 Championship 2027 | ASEAN U19 Championship (2026 field) | 11 | 15 |
 | Central Asian Under 19 Championship 2027 | CAFA U20 Championship (2026 reference) | 5 | 10 |
 | Pan American Games 2027 | Pan American Games Men's Football (2023 reference) | 8 | 12 |
+| Central American Games 2027 | Central American Games Men's Football (2025 reference) | 6 | 6 |
+| Central American & Caribbean Games 2027 | CAC Games Men's Football (2026 reference) | 8 | 12 |
 | Mayotte 2027 | Mayotte Regional 1 Cup Pool | 12 | 4 |
 | Liechtenstein 2027 | Interum FL-Cup | 18 | 2 |
 | Maldives 2027 | Dhivehi Premier League Cup Pool | 10 | 2 |
@@ -550,3 +552,7 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 
 - Pan American Games 2027 pack: the latest published men's football field (Santiago 2023) comprised eight U23 teams. Group A: Chile, Mexico, Uruguay, Dominican Republic; Group B: Brazil, United States, Colombia, Honduras. The game schedules the 12 group-stage matches. The 2027 qualification field is not yet confirmed; the 2023 field is used as the latest official reference. Sources: https://www.panamsports.org/en/news-sport/chile-brazil-mexico-and-team-usa-compete-for-gold-in-mens-football/ and https://www.ussoccer.com/stories/2023/10/us-mens-pan-american-team-secures-spot-in-tournament-semifinals-with-2-0-victory-against-colombia
+
+
+- Central American Games 2027 pack: the latest published men's football field (Guatemala 2025) had six U21 teams. Group A: Guatemala, El Salvador, Nicaragua; Group B: Panama, Costa Rica, Honduras. The game schedules the six group-stage fixtures. Source: https://www.rsssf.org/tablesc/cam-games-u21-2025.html and https://agn.gt/asi-se-jugara-el-futbol-en-sus-tres-modalidades-durante-los-juegos-centroamericanos-guatemala-2025/
+- Central American & Caribbean Games 2027 pack: the latest published men's field (Santo Domingo 2026) had eight U21 teams. Group A: Mexico, Guatemala, Dominican Republic, Venezuela; Group B: Panama, Cuba, Costa Rica, Colombia. The game schedules the 12 group-stage fixtures. Sources: https://www.jcc2026.org/en/noticias/selecciones-dominicanas-de-futbol-quedan-en-el-grupo-a-para-santo-domingo-2026 and https://www.rsssf.org/tablesc/cag2026.html
