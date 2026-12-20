@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 86 of the 236 archive packs have verified current club lists, covering 1,225 club rows.
-- The other 150 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 88 of the 236 archive packs have verified current club lists, covering 1,245 club rows.
+- The other 148 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -101,6 +101,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Guatemala Liga Nacional de 2027 | Liga Nacional de Guatemala | 12 | 132 |
 | Venezuelan Premier Division 2027 | Liga FUTVE | 14 | 182 |
 | Trinidad & Tobago Pro League 2027 | TT Premier Football League | 13 | 156 |
+| Fiji National Football League 2027 | Fiji Premier League | 10 | 90 |
+| Guyana League 2027 | GFF Elite League | 10 | 90 |
 
 ### Sources for the 25 latest league additions
 
@@ -224,3 +226,9 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Guatemala: Federación Nacional de Fútbol de Guatemala official 2026/27 competition regulation, Article 2, listing all 12 participating clubs: https://ligagt.org/wp-content/uploads/2026/08/REGLAMENTO-COMPETENCIA-LIGA-NACIONAL-2026-2027.pdf
 - Venezuela: 2026 Liga FUTVE 14-club participant list and final season table: https://en.wikipedia.org/wiki/2026_Liga_FUTVE
 - Trinidad and Tobago: Trinidad and Tobago Football Association announcement of the 13 participating clubs in the 2026/27 TT Premier Football League: https://thettfa.com/news/ttpfl-2026-27-season-launched/
+
+
+### Sources for two further verified league additions
+
+- Fiji: Fiji Football Association's official Extra Premier League 2027 table and opening fixtures list all ten clubs: https://www.fijifootball.com.fj/competition-list/extra-premier-league-2027-2732575649/; the Federation also confirmed Seaqaqa's promotion for 2027: https://www.fijifootball.com.fj/seaqaqa-make-history-with-first-ever-premier-league-promotion/
+- Guyana: 2026/27 GFF Elite League 10-club lineup, cross-checked against the Guyana Football Federation's club licensing update: https://newsroom.gy/2026/07/25/gffs-elite-league-returns-august-29/ and https://www.guyanafootball.org/eight-gff-elite-league-clubs-secure-concacaf-club-licences-for-2026-2027-season/
