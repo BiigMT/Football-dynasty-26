@@ -652,7 +652,7 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 17)));
     } else if (comp.id === 'cup_world') {
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 112)));
-    } else if (comp.type !== 'league' && comp.teamIds.length >= 2) {
+    } else if (comp.teamIds.length >= 2) {
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 30)));
     }
   }
