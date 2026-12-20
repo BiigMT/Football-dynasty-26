@@ -122,6 +122,8 @@ test('newly researched 2026/27 leagues are present and playable', () => {
     ['Mauritius Division 2027', 10],
     ['Kiribati National Championship 2027', 14],
     ['St Vincent Club Championship 2027', 10],
+    ['Sint Maarten Championship 2027', 11],
+    ['Suriname SVB Topklasse 2027', 11],
   ] as const;
   for (const [name, clubCount] of expected) {
     assert.ok(FM27_PACK_ROWS.some((row) => row[0] === name), `Archive catalogue is missing ${name}`);
