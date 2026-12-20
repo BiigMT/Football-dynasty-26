@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FM27_PACK_ROWS, FM27_CLUB_ROWS } from '../data/fm27Packs.ts';
 import { FM27_PACK_COMPETITIONS } from '../data/database.ts';
-import { VERIFIED_PACK_CLUB_ROWS } from '../data/verifiedPackClubs.ts';
+import { VERIFIED_PACK_CLUB_ROWS, VERIFIED_PACK_COMPETITIONS } from '../data/verifiedPackClubs.ts';
 
 test('audit source club coverage across the complete FM27 pack catalogue', () => {
   const clubCounts = new Map<string, number>();
@@ -186,4 +186,12 @@ test('Bosnia and Herzegovina League pack uses the ten-club 2026/27 field', () =>
   const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === 'fm27_pack_bosnia_and_herzegovina_leauge_2027');
   assert.ok(competition, 'Bosnia and Herzegovina League pack must be playable');
   assert.equal(competition.teamIds.length, 10);
+});
+
+test('all verified overlays match exact archive pack names with no ID collisions', () => {
+  const archiveNames = new Set(FM27_PACK_ROWS.map(([name]) => name));
+  const unmatched = VERIFIED_PACK_COMPETITIONS.filter((item) => !archiveNames.has(item.packName)).map((item) => item.packName);
+  assert.deepEqual(unmatched, [], 'verified pack overlays must use exact archive names');
+  const packIds = FM27_PACK_COMPETITIONS.map((item) => item.id);
+  assert.equal(new Set(packIds).size, packIds.length, 'archive pack IDs must be unique');
 });
