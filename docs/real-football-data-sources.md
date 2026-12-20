@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 81 of the 236 archive packs have verified current club lists, covering 1,158 club rows.
-- The other 155 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 86 of the 236 archive packs have verified current club lists, covering 1,225 club rows.
+- The other 150 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -96,6 +96,11 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Jamaica League 2027 | Jamaica Premier League | 14 | 182 |
 | Haiti Championnat National 2027 | Championnat National D1 Paryaj Lakay | 12 | 132 |
 | Syrian Premier League 2027 | Syrian Premier League | 14 | 182 |
+| Honduras Liga Nacional de 2027 | Liga Nacional de Honduras | 12 | 132 |
+| Bolivia Premier Division 2027 | División Profesional | 16 | 240 |
+| Guatemala Liga Nacional de 2027 | Liga Nacional de Guatemala | 12 | 132 |
+| Venezuelan Premier Division 2027 | Liga FUTVE | 14 | 182 |
+| Trinidad & Tobago Pro League 2027 | TT Premier Football League | 13 | 156 |
 
 ### Sources for the 25 latest league additions
 
@@ -210,3 +215,12 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Jamaica: 2026/27 Jamaica Premier League 14-club participant list, with the official Jamaica Premier League identified as the source: https://en.wikipedia.org/wiki/2026%E2%80%9327_Jamaica_Premier_League and https://www--worldfootball--net-c.hs-data.com/competition/co1217/jamaica-national-premier-league/teams/
 - Haiti: 2026/27 D1 Paryaj Lakay 12-club participant announcement, cross-checked against the Haitian Football League club directory: https://www.footgol.net/2026/10/12/haiti-le-championnat-national-bientot-de-retour-une-date-annoncee/ and https://www.liguehaitienne.com/en/teams
 - Syria: 2026/27 Syrian Premier League 14-club participant list and season table: https://en.wikipedia.org/wiki/2026%E2%80%9327_Syrian_Premier_League
+
+
+### Sources for five additional verified league additions
+
+- Honduras: Liga Nacional de Fútbol Profesional's official 2026/27 12-club list and competition format: https://www.lnphn.com/2026/06/21/liga-nacional-de-futbol-presenta-nuevo-formato-de-competencia-para-la-temporada-2026-2027/
+- Bolivia: 2026 División Profesional 16-club list and FBF-approved league format: https://www.vision360.bo/noticias/2026/04/02/42608-la-temporada-oficial-del-futbol-boliviano-se-pone-en-marcha-este-viernes
+- Guatemala: Federación Nacional de Fútbol de Guatemala official 2026/27 competition regulation, Article 2, listing all 12 participating clubs: https://ligagt.org/wp-content/uploads/2026/08/REGLAMENTO-COMPETENCIA-LIGA-NACIONAL-2026-2027.pdf
+- Venezuela: 2026 Liga FUTVE 14-club participant list and final season table: https://en.wikipedia.org/wiki/2026_Liga_FUTVE
+- Trinidad and Tobago: Trinidad and Tobago Football Association announcement of the 13 participating clubs in the 2026/27 TT Premier Football League: https://thettfa.com/news/ttpfl-2026-27-season-launched/
