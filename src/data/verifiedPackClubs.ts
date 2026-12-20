@@ -58,6 +58,9 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "sb", country: "Solomon Islands", packName: "Solomon Islands S-League 2027", name: "SIFF S-League", shortName: "S-League", teams: "Central Coast FC|Malaita Kingz FC|Green Shield FC|Honiara City FC|KOSSA FC|Marist FC|SOSA FC|Southern United FC|Ghupo FC|Laugu United FC" },
   { code: "cu", country: "Cuba", packName: "Cuba National League 2027", name: "Liga Nacional de Futbol de Primera Division", shortName: "LNFPD", teams: "Artemisa|Camaguey|Ciego de Avila|Cienfuegos|Granma Bayamo|Guantanamo|Holguin|Isla de la Juventud|La Habana|Las Tunas|Matanzas|Mayabeque|Pinar del Rio|Sancti Spiritus|Santiago de Cuba|Villa Clara" },
   { code: "bn", country: "Brunei", packName: "Brunei Super League 2027", name: "Brunei Super League", shortName: "BSL", teams: "BSRC FC|DPMM FC II|Hawa FC|Indera SC|Jerudong FC|Kasuka FC|Kuala Belait FC|Lun Bawang FC|MS ABDB|MS PPDB|Panchor Murai FC|Rimba Star FC|Wijaya FC" },
+  { code: "sm", country: "San Marino", packName: "San Marino League 2027", name: "Campionato Sammarinese", shortName: "CS", teams: "Folgore|Cosmos|Libertas|Pennarossa|Faetano|Tre Penne|San Marino Academy|Cailungo|Juvenes/Dogana|Domagnano|Virtus|Murata|Fiorentino|San Giovanni|La Fiorita|Tre Fiori" },
+  { code: "lb", country: "Lebanon", packName: "Lebanese Premier League 2027", name: "Lebanese Premier League", shortName: "LPL", teams: "Al Ahed|Al Akhaa Al Ahli|Al Ansar|Al Hikma|Jwaya SC|Al Nejmeh|Riyadi Abbasiyah|Safa|Shabab Al Ghazieh|Shabab Al Sahel|Tadamon Sour|Tripoli SC" },
+  { code: "ni", country: "Nicaragua", packName: "Nicaraguan Primera Division 2027", name: "Liga Primera", shortName: "LP", teams: "ART Jalapa|Diriangen|HyH Export Sebaco|Managua FC|Matagalpa FC|Rancho Santana FC|Real Esteli FC|Real Madriz|UNAN Managua|Walter Ferretti" },
 ] as const;
 
 const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
