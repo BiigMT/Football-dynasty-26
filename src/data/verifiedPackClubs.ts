@@ -69,6 +69,8 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "kn", country: "Saint Kitts and Nevis", packName: "ST Kitts & Nevis Super League 2027", name: "SKNFA Premier League", shortName: "SKNFA", teams: "United Old Road Jets|Newtown United|Cayon Rockets|St Peters|St Paul's United|Village Superstars|Conaree FC|Dieppe Bay Eagles|Sandy Point|Bath United" },
   { code: "ws", country: "Samoa", packName: "Samoa League 2027", name: "Samoa National League", shortName: "SNL", teams: "BSL Vaitele Uta SC|Fa'atoia United|Lepea FC|Lupe ole Soaga|Moata'a FC|Moaula FC|Vailima Kiwi FC|Vaipuna SC|Vaivase-tai" },
   { code: "ai", country: "Anguilla", packName: "Anguilla League 2027", name: "AFA Senior Male League", shortName: "AFA", teams: "Attackers FC|Diamond FC|Doc's United|Eagle Claw FC|East Enders FC|Lymers FC|Roaring Lions|Spartans International|Uprising FC|West End Predators" },
+  { code: "do", country: "Dominican Republic", packName: "Dominican League 2027", name: "Liga Dominicana de Futbol", shortName: "LDF", teams: "Cibao FC|Salcedo FC|Delfines del Este|Moca FC|Atlantico FC|Universidad O&M FC|Atletico Vega Real|Jarabacoa FC" },
+  { code: "lc", country: "Saint Lucia", packName: "St Lucia First Division 2027", name: "SLFA First Division", shortName: "SLFA", teams: "1987 All Stars Anse La Raye|B1 FC Marchand|El Nino's FC Desruisseaux|FC Platinum Vieux Fort|GMC United|Monchy United|Northern United Gros Islet|Uptown Rebels|Victory Eagles Vieux Fort" },
 ] as const;
 
 const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
