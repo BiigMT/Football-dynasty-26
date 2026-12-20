@@ -1,8 +1,25 @@
 # Real football data integration
 
+## Real-world competitions integrated
+
+### English Premier League 2026/27
+
+- 20 clubs and 380 scheduled fixtures across 38 matchdays.
+- The source schedule is `openfootball/england/2026-27/1-premierleague.txt`.
+- All source scores are discarded; career fixtures start unplayed.
+- Club names, stadium identities and colours are recorded in `src/data/realEpl.ts`.
+
+### EFL Championship 2026/27
+
+- 24 clubs and 552 scheduled fixtures across the 46-match league programme.
+- The source schedule is `openfootball/england/2026-27/2-championship.txt`.
+- All source scores are discarded; career fixtures start unplayed.
+- Club names and fixture pairings are stored in `src/data/realChampionship.ts`.
+- Championship stadium details/capacities, reputation, budgets, tactical presets and colours are reference/game-balancing estimates and need a later club-by-club verification pass.
+
 ## First playable real-world competition
 
-The first real-world league added to the career database is the English Premier League 2026/27.
+The first real-world league added to the career database is the English Premier League 2026/27. The EFL Championship is now the second real-world playable competition.
 
 - Source schedule: OpenFootball `england/2026-27/1-premierleague.txt`.
 - The import contains 20 clubs and 380 scheduled fixtures across 38 matchdays.
