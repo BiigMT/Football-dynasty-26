@@ -11,6 +11,8 @@ import {
   runTrainingSession,
 } from './careerSim';
 import { quickSimulateFixture } from './matchSim';
+import { resolveKnockoutWinner } from './careerSim';
+import type { Fixture, MatchResult } from '../types/game';
 import { FC26_REAL_PLAYERS } from '../data/fc26RealPlayers';
 import { TRANSFERMARKT_REAL_PLAYERS } from '../data/transfermarktRealPlayers';
 import { VERIFIED_PACK_CLUB_ROWS, VERIFIED_PACK_COMPETITIONS } from '../data/verifiedPackClubs';
@@ -211,6 +213,27 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.ok(userClub.lineupIds.length >= 20 && userClub.lineupIds.length <= 25);
   assert.ok(career.fixtures.length > 250);
   assert.ok(career.youthAcademy.length >= 5);
+});
+
+test('knockout draws resolve to a stable penalty shoot-out winner', () => {
+  const fixture = {
+    id: 'cup-final-season-1',
+    homeClubId: 'club_home',
+    awayClubId: 'club_away',
+    knockout: true,
+  } as Fixture;
+  const levelResult = { homeGoals: 1, awayGoals: 1 } as MatchResult;
+  const firstWinner = resolveKnockoutWinner(fixture, levelResult);
+  assert.ok(firstWinner === fixture.homeClubId || firstWinner === fixture.awayClubId);
+  assert.equal(resolveKnockoutWinner(fixture, levelResult), firstWinner);
+  assert.equal(
+    resolveKnockoutWinner(fixture, { ...levelResult, homeGoals: 2 } as MatchResult),
+    fixture.homeClubId
+  );
+  assert.equal(
+    resolveKnockoutWinner(fixture, { ...levelResult, awayGoals: 2 } as MatchResult),
+    fixture.awayClubId
+  );
 });
 
 test('advancing calendar reaches next fixture and simulates background league matches', () => {
