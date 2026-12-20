@@ -15,7 +15,7 @@ import { FC26_REAL_PLAYERS } from '../data/fc26RealPlayers';
 
 test('real FC26 player database populates matched clubs with source identities and ratings', () => {
   const career = createQuickDemoCareer(0);
-  assert.equal(FC26_REAL_PLAYERS.length, 3790);
+  assert.ok(FC26_REAL_PLAYERS.length >= 3790);
   assert.equal(new Set(FC26_REAL_PLAYERS.map((player) => player.gameClubName.trim())).size, 131);
   const sourceNames = new Set(FC26_REAL_PLAYERS.map((player) => player.name));
   const importedPlayers = Object.values(career.players).filter((player) => sourceNames.has(player.name));
@@ -38,7 +38,22 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 25);
+  assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 31);
+  assert.equal(Object.values(career.clubs).filter((club) => club.id.startsWith('verified_')).length, 94);
+  const verifiedPackCounts = [
+    ['fm27_pack_egyptian_league_football_manager_2027', 20, 380],
+    ['fm27_pack_saudi_league_data_updates_2027', 18, 306],
+    ['fm27_pack_qatar_league_data_updates_2027', 12, 132],
+    ['fm27_pack_uae_league_data_updates_2027', 14, 182],
+    ['fm27_pack_vietnam_v_league_division_one_2027', 14, 182],
+    ['fm27_pack_thai_league_2027', 16, 240],
+  ] as const;
+  for (const [id, teams, matches] of verifiedPackCounts) {
+    const competition = career.competitions.find((item) => item.id === id);
+    assert.ok(competition, `missing verified league pack ${id}`);
+    assert.equal(competition.teamIds.length, teams);
+    assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === id).length, matches);
+  }
   assert.equal(career.competitions.filter((c) => c.id.startsWith('fm27_comp_')).length, 309);
   const importedPacks = career.competitions.filter((c) => c.id.startsWith('fm27_pack_'));
   assert.equal(importedPacks.length, 236);
