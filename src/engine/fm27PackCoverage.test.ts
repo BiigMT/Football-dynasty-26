@@ -95,6 +95,7 @@ test('newly researched 2026/27 leagues are present and playable', () => {
     ['Turks and Caicos Islands Premier League 2027', 8],
     ['Puerto Rico Soccer League 2027', 9],
     ["Guadeloupe Division D'Honneur 2027", 14],
+    ['Eq. Guinea First Division 2027', 24],
   ] as const;
   for (const [name, clubCount] of expected) {
     assert.ok(FM27_PACK_ROWS.some((row) => row[0] === name), `Archive catalogue is missing ${name}`);
