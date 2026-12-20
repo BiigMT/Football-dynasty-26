@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 60 league packs have verified current club lists covering 873 club rows and generated round-robin schedules.
-- 81 of the 236 pack competitions currently have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
+- 70 league packs have verified current club lists covering 1,018 club rows and generated round-robin schedules.
+- At least 80 of the 236 pack competitions now have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
 ## Verified league packs
@@ -74,6 +74,16 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Liberia Premier League 2027 | Liberia First Division | 18 | 306 |
 | Sierra Leone League 2027 | Sierra Leone Premier League | 16 | 240 |
 | Bahrain League & Data Updates 2027 | Bahraini Premier League | 12 | 132 |
+| Benine Leauge 2027 | Celtiis Ligue 1 | 18 | 306 |
+| Burkina Faso First Division 2027 | Burkina Faso Premier League | 16 | 240 |
+| Burundi Leauge 2027 | Burundi Ligue A | 16 | 240 |
+| Nepal A-Division League 2027 | ANFA National League | 17 | 272 |
+| New Zealand Leauge 2027 | Dettol National League Championship | 11 | 110 |
+| Somalia League 2027 | Somali First Division | 9 | 72 |
+| Namibia 2027 | Namibia Premier Football League | 16 | 240 |
+| Mauritania Division 2027 | Super D1 | 14 | 182 |
+| Guinea League 2027 | Guinea Ligue 1 | 13 | 156 |
+| Mali Premier Division 2027 | Mali Ligue 1 | 15 | 210 |
 
 ### Sources for the 25 latest league additions
 
@@ -102,6 +112,19 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Liberia: RSSSF and current 2026/27 First Division 18-club listings: https://www.rsssf.org/tablesl/liber2027.html
 - Sierra Leone: RSSSF 2026/27 Premier League table and 16-team competition reporting: https://www.rsssf.org/tabless/sier2027.html
 - Bahrain: 2026/27 Bahraini Premier League 12-club list: https://www.spinobahrain.com/en/bahraini-premier-league/
+
+### Sources for the ten latest league additions
+
+- Benin: official 2026/27 Celtiis Ligue 1 18-club list and home venues: https://www.benin-sports.com/football-ligue-1-2026-2027-la-domiciliation-des-18-clubs-officiellement-devoilee/
+- Burkina Faso: 2026/27 Premier League club list: https://www.besoccer.com/competition/teams/premiere_division_burkina_faso/groupall
+- Burundi: 2026/27 Ligue A 16-club list: https://www.national-football-teams.com/app.php/de/old/leagues/33/2026_1/Burundi.html
+- Nepal: 2026 ANFA National League 17-club participants and official fixture list: https://english.nepalnews.com/s/sports/national-football-league-starts-wednesday-with-rs-5-million-prize/ and https://www.setopati.com/uploads/pdf/NATIONAL-LEAGUE-MAIN-FIXTURE-1767531239.pdf
+- New Zealand: New Zealand Football's official 2026 Dettol National League Championship 11-team list: https://www.nzfootball.co.nz/newsarticle/170010?newsfeedId=1275538
+- Somalia: 2026/27 First Division club list: https://www.national-football-teams.com/old/leagues/171/2026_1/Somalia.html
+- Namibia: current 2026/27 16-club Premier Football League standings and club directory: https://sports.amateta.com/standings.php and https://www.shensuansports.com/en/competition/namibia-premier-league-2788
+- Mauritania: 2026/27 Super D1 14-club list: https://www.footballtransfers.com/en/leagues-cups/national/mr/super-d1
+- Guinea: 2026/27 Ligue 1 13-club list: https://www.national-football-teams.com/app.php/old/leagues/78/2026_1/Guinea.html
+- Mali: 2026/27 Ligue 1 participating clubs: https://lebuteurmali.ml/competitions/ligue-1-pro/clubs
 
 ### Sources for the ten latest league additions
 
