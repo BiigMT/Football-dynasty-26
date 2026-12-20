@@ -27,14 +27,14 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Nigeria 2027 | Nigeria Premier Football League | 20 | 380 |
 | Albania Superleague 2027 | Abissnet Superiore | 10 | 90 |
 | Armenia High League 2027 | Armenian Premier League | 12 | 132 |
-| Bosnian Premier League 2027 | WWIN League BiH | 10 | 90 |
+| Bosnian Premier League 2027 | WWIN League BiH | 10 | 180 |
 | Cyprus First Division 2027 | Cyprus League by Stoiximan | 14 | 182 |
 | Georgian National League 2027 | Erovnuli Liga | 10 | 90 |
 | Kosovo League 2027 | ALBI MALL Superliga | 10 | 90 |
 | Latvia Higher League 2027 | Tonybet Virsliga | 10 | 90 |
 | Lithuania 1 League 2027 | TOPLYGA | 9 | 72 |
 | Luxembourg First Division 2027 | BGL Ligue | 16 | 240 |
-| North Macedonian Football Leagues 2027 | Prva MFL | 10 | 90 |
+| North Macedonian Football Leagues 2027 | Prva MFL | 10 | 180 |
 | Ethiopia League 2027 | CBE Ethiopian Premier League | 18 | 306 |
 | Malawi Division 2027 | TNM Super League | 16 | 240 |
 | Tanzania 2027 | NBC Premier League | 16 | 240 |
@@ -163,6 +163,22 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Eritrea Division 2027 | Eritrean Club Championship | 14 | 182 |
 | British Virgin Premier League 2027 | BVIFA National Football League | 9 | 72 |
 | Crimea League 2027 | CFU Premier League | 7 | 42 |
+| Macedonian First League 2027 | Macedonian First League | 10 | 180 |
+| Bosnia and Herzegovina Leauge 2027 | Wwin Premier League of Bosnia and Herzegovina | 10 | 180 |
+| Asean Club Championship 2027 | ASEAN Club Championship Shopee Cup | 14 | 42 |
+| Gulf Club Champions League 2027 | Gulf Club Champions League | 12 | 36 |
+| Asian Champions League 2027 | AFC Champions League Elite | 32 | 128 |
+| Pakistan 2027 | PFF National Challenge Cup | 12 | 12 |
+| Dominican Rep. Liga Dominicana  2027 | Copa LDF | 12 | 66 |
+| CONCACAF Champions League 2027 | Concacaf Champions Cup | 27 | 22 |
+| Caribbean Club Shield 2027 | CFU Club Shield | 22 | 6 |
+| Mayotte 2027 | Mayotte Regional 1 Cup Pool | 12 | 4 |
+| Liechtenstein 2027 | Interum FL-Cup | 18 | 2 |
+| Maldives 2027 | Dhivehi Premier League Cup Pool | 10 | 2 |
+| Saint Barthélemy Ligue 2027 | Saint-Barthelemy Championship | 4 | 2 |
+| US Virgin Islands FA Club Championship 2027 | USVIF National Club Championship | 4 | 2 |
+| East Timor Primeira Divisaun 2027 | Liga Futebol Timor-Leste | 10 | 2 |
+
 
 ### Sources for the 25 latest league additions
 
