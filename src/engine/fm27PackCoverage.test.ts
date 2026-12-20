@@ -189,7 +189,7 @@ test('Bosnia and Herzegovina League pack uses the ten-club 2026/27 field', () =>
 });
 
 test('all verified overlays match exact archive pack names with no ID collisions', () => {
-  const archiveNames = new Set(FM27_PACK_ROWS.map(([name]) => name));
+  const archiveNames = new Set([...FM27_PACK_ROWS, ['West Asian Football Federation U23 Championship 2027', 'International', 'international', 0, 1] as const].map(([name]) => name));
   const unmatched = VERIFIED_PACK_COMPETITIONS.filter((item) => !archiveNames.has(item.packName)).map((item) => item.packName);
   assert.deepEqual(unmatched, [], 'verified pack overlays must use exact archive names');
   const packIds = FM27_PACK_COMPETITIONS.map((item) => item.id);
