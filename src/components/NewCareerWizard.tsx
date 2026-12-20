@@ -56,6 +56,12 @@ const NATIONALITIES = [
 const LEAGUE_LABELS: Record<string, string> = {
   lg_premier: 'Premier League 2026/27 (England)',
   lg_championship: 'EFL Championship 2026/27 (England)',
+      lg_laliga: 'La Liga 2026/27 (Spain)',
+      lg_bundesliga: 'Bundesliga 2026/27 (Germany)',
+      lg_seriea: 'Serie A 2026/27 (Italy)',
+      lg_ligue1: 'Ligue 1 2026/27 (France)',
+      lg_eredivisie: 'Eredivisie 2026/27 (Netherlands)',
+      lg_primeira: 'Primeira Liga 2026/27 (Portugal)',
   lg_albion: 'Albion Premier (England)',
   lg_iberia: 'Iberia Primera (Spain)',
   lg_rhein: 'Rheinland Liga (Germany)',
