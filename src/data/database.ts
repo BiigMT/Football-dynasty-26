@@ -927,7 +927,7 @@ export function createQuickDemoCareer(slotIndex = 0): CareerState {
   };
   return createNewCareer(
     manager,
-    'alb_nor',
+    'epl_arsenal',
     {
       difficulty: 'Professional',
       financialStrictness: 'Balanced',
