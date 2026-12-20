@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FM27_PACK_ROWS, FM27_CLUB_ROWS } from '../data/fm27Packs.ts';
 import { FM27_PACK_COMPETITIONS } from '../data/database.ts';
+import { VERIFIED_PACK_CLUB_ROWS } from '../data/verifiedPackClubs.ts';
 
 test('audit source club coverage across the complete FM27 pack catalogue', () => {
   const clubCounts = new Map<string, number>();
@@ -15,11 +16,18 @@ test('audit source club coverage across the complete FM27 pack catalogue', () =>
   }));
   const sourcePlayable = rows.filter((row) => row.sourceClubs >= 2);
   const sourceLinked = rows.filter((row) => row.sourceClubs > 0);
+  const expectedIntegratedSourceClubs = (packName: string, sourceClubs: number) => {
+    const verifiedRows = VERIFIED_PACK_CLUB_ROWS.filter((row) => row.packName === packName);
+    if (verifiedRows.length === 0) return sourceClubs;
+    const verifiedNames = new Set(verifiedRows.map((row) => row.name.trim().toLocaleLowerCase()));
+    return FM27_CLUB_ROWS.filter((row) => row[6].includes(packName) && verifiedNames.has(row[1].trim().toLocaleLowerCase())).length;
+  };
   for (const row of sourceLinked) {
     const id = `fm27_pack_${row.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}`;
     const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === id);
+    const expectedSourceClubs = expectedIntegratedSourceClubs(row.name, row.sourceClubs);
     assert.ok(competition, `Missing pack competition for ${row.name}`);
-    assert.ok(competition.teamIds.length >= row.sourceClubs, `${row.name} should expose all ${row.sourceClubs} archive-linked clubs; got ${competition.teamIds.length}`);
+    assert.ok(competition.teamIds.length >= expectedSourceClubs, `${row.name} should expose its eligible ${expectedSourceClubs} archive-linked clubs; got ${competition.teamIds.length}`);
   }
   const noSourceClubs = rows.filter((row) => row.sourceClubs === 0);
   console.log(JSON.stringify({
@@ -30,7 +38,7 @@ test('audit source club coverage across the complete FM27 pack catalogue', () =>
     sourceLinkedMembershipsIntegrated: sourceLinked.every((row) => {
       const id = `fm27_pack_${row.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}`;
       const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === id);
-      return Boolean(competition && competition.teamIds.length >= row.sourceClubs);
+      return Boolean(competition && competition.teamIds.length >= expectedIntegratedSourceClubs(row.name, row.sourceClubs));
     }),
     packsWithZeroSourceClubs: noSourceClubs.length,
     sourcePlayablePacks: sourcePlayable,
