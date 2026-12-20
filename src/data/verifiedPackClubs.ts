@@ -116,6 +116,8 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "cr", country: "Crimea", packName: "Crimea League 2027", name: "CFU Premier League", shortName: "CFU", teams: "Tavriya Simferopol|MFC Yalta|FC Qamaci|MAK|Ocean Kerch|Sparta-KT|FC Theodosia" },
   { code: "km", country: "Comoros", packName: "Comoros  Leauge 2027", name: "Championnat des Comores", shortName: "CDC", teams: "Fomboni FC|Volcan Club|Gombessa Sport" },
   { code: "smf", country: "Saint Martin", packName: "Saint-Martin Championship 2027", name: "Saint-Martin Senior League", shortName: "SMSL", teams: "Concordia|Phoenicks|Junior Stars|Orléans Attackers|Saint-Louis Stars|Flamingo" },
+  { code: "asean", country: "International", packName: "Asean Club Championship 2027", name: "ASEAN Club Championship Shopee Cup", shortName: "SHOPEE", teams: "Buriram United|Ratchaburi FC|Kuching City FC|Tampines Rovers FC|Ho Chi Minh City Police FC|Borneo FC Samarinda|Manila Digger FC|Port FC|Johor Darul Ta'zim FC|Lion City Sailors FC|Cong An Ha Noi FC|Preah Khan Reach Svay Rieng FC|Persib Bandung|Shan United FC" },
+  { code: "gulfcc", country: "International", packName: "Gulf Club Champions League 2027", name: "Gulf Club Champions League", shortName: "GCCL", teams: "NEOM SC|Al Duhail SC|Al Shabab SC|Shaab Hadhramaut SC|Al Nasr SC|Qatar SC|Al Zawraa SC|Al Riffa SC|Al Ettifaq SC|Ajman SC|Erbil SC|Kazma SC" },
 ] as const;
 
 const ADDITIONAL_VERIFIED_CUP_PACKS = [
@@ -684,7 +686,25 @@ export const VERIFIED_PACK_CLUB_ROWS = [
 ...additionalClubRows,
 ] as const;
 
-export const VERIFIED_PACK_COMPETITIONS: Array<{ packName: string; name: string; shortName: string; country: string; type?: 'league' | 'cup' | 'continental' | 'international' }> = [
+const GROUPED_PACK_CONFIG: Record<string, { teams: string[]; groups: Array<{ name: string; teams: string[]; legs: 1 | 2 }> }> = {
+  "Asean Club Championship 2027": {
+    teams: ["Buriram United", "Ratchaburi FC", "Kuching City FC", "Tampines Rovers FC", "Ho Chi Minh City Police FC", "Borneo FC Samarinda", "Manila Digger FC", "Port FC", "Johor Darul Ta'zim FC", "Lion City Sailors FC", "Cong An Ha Noi FC", "Preah Khan Reach Svay Rieng FC", "Persib Bandung", "Shan United FC"],
+    groups: [
+      { name: "Group A", legs: 1, teams: ["Buriram United", "Ratchaburi FC", "Kuching City FC", "Tampines Rovers FC", "Ho Chi Minh City Police FC", "Borneo FC Samarinda", "Manila Digger FC"] },
+      { name: "Group B", legs: 1, teams: ["Port FC", "Johor Darul Ta'zim FC", "Lion City Sailors FC", "Cong An Ha Noi FC", "Preah Khan Reach Svay Rieng FC", "Persib Bandung", "Shan United FC"] },
+    ],
+  },
+  "Gulf Club Champions League 2027": {
+    teams: ["NEOM SC", "Al Duhail SC", "Al Shabab SC", "Shaab Hadhramaut SC", "Al Nasr SC", "Qatar SC", "Al Zawraa SC", "Al Riffa SC", "Al Ettifaq SC", "Ajman SC", "Erbil SC", "Kazma SC"],
+    groups: [
+      { name: "Group A", legs: 2, teams: ["NEOM SC", "Al Duhail SC", "Al Shabab SC", "Shaab Hadhramaut SC"] },
+      { name: "Group B", legs: 2, teams: ["Al Nasr SC", "Qatar SC", "Al Zawraa SC", "Al Riffa SC"] },
+      { name: "Group C", legs: 2, teams: ["Al Ettifaq SC", "Ajman SC", "Erbil SC", "Kazma SC"] },
+    ],
+  },
+};
+
+export const VERIFIED_PACK_COMPETITIONS: Array<{ packName: string; name: string; shortName: string; country: string; type?: 'league' | 'cup' | 'continental' | 'international'; teams?: string[]; groups?: Array<{ name: string; teams: string[]; legs: 1 | 2 }> }> = [
   { packName: 'Egyptian League Football Manager 2027', name: 'Egyptian Premier League', shortName: 'EPL', country: 'Egypt' },
   { packName: 'Saudi League & Data Updates 2027', name: 'Saudi Pro League', shortName: 'SPL', country: 'Saudi Arabia' },
   { packName: 'Qatar League & Data Updates 2027', name: 'Qatar Stars League', shortName: 'QSL', country: 'Qatar' },
@@ -720,6 +740,6 @@ export const VERIFIED_PACK_COMPETITIONS: Array<{ packName: string; name: string;
   { packName: 'Tunisian League 2027', name: 'Tunisian Ligue Professionnelle 1', shortName: 'LP1', country: 'Tunisia' },
   { packName: 'Rwanda First Division 2027', name: 'BK Pro League', shortName: 'BKPL', country: 'Rwanda' },
   { packName: 'Gambia First Division 2027', name: 'GFF First Division League', shortName: 'GFF1', country: 'Gambia' },
-  ...ADDITIONAL_VERIFIED_PACKS.map(({ packName, name, shortName, country }) => ({ packName, name, shortName, country })),
+  ...ADDITIONAL_VERIFIED_PACKS.map(({ packName, name, shortName, country }) => ({ packName, name, shortName, country, ...(GROUPED_PACK_CONFIG[packName] ?? {}) })),
   ...ADDITIONAL_VERIFIED_CUP_PACKS.map(({ packName, name, shortName, country, type }) => ({ packName, name, shortName, country, type })),
 ];
