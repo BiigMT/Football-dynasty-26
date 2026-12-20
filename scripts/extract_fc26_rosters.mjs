@@ -35,7 +35,8 @@ for (const player of players) {
   const named = names.get(playerId);
   if (!named) continue;
   const playerLinks = linksByPlayer.get(playerId) ?? [];
-  const linked = playerLinks.find((link) => teamById.has(Number(link.teamid)));
+  const preferredTeamId = Number(named.club_team_id ?? 0);
+  const linked = playerLinks.find((link) => Number(link.teamid) === preferredTeamId) ?? playerLinks.find((link) => teamById.has(Number(link.teamid)));
   const team = linked ? teamById.get(Number(linked.teamid)) : null;
   compactPlayers.push({
     playerId,
