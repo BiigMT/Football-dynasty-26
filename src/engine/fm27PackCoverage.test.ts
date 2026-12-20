@@ -225,3 +225,16 @@ test('Baltic Cup archive packs resolve all senior and youth national teams', () 
     assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
   }
 });
+
+test('ASEAN youth competition packs resolve their full national-team fields', () => {
+  const expected = [
+    ['fm27_pack_south_east_asian_under_23_championship_2027', 10],
+    ['fm27_pack_south_east_asian_under_19_championship_2027', 11],
+  ] as const;
+  for (const [id, count] of expected) {
+    const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === id);
+    assert.ok(competition, `${id} must be playable`);
+    assert.equal(competition.teamIds.length, count);
+    assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
+  }
+});
