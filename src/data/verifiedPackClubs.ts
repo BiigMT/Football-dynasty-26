@@ -25,7 +25,6 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "lr", country: "Liberia", packName: "Liberia Premier League 2027", name: "Liberia First Division", shortName: "LFD", teams: "Bea Mountain FC|Freeport FC|FC Fassell|NPA Anchors FC|Paynesville FC|Heaven Eleven FC|Borough FC|Wologizi FC|Black Man Warrior FC|Discoveries SA FC|LPRC Oilers|LISCR FC|Downtown FC|Watanga FC|District-17 Academy|Gardnersville FC|Golden Dream FC|Shaita FC" },
   { code: "sl", country: "Sierra Leone", packName: "Sierra Leone League 2027", name: "Sierra Leone Premier League", shortName: "SLPL", teams: "Wilberforce Strikers|Bhantal FC|Bo Rangers|Waterloo FC|FC Kallon|Bai Bureh Warriors|Kamboi Eagles|Old Edwardians|Star Sport Academy|Western United|Ports Authority|Wusum Stars|East End Lions|Mighty Blackpool|Diamond Stars|Bullom Stars" },
   { code: "bh", country: "Bahrain", packName: "Bahrain League & Data Updates 2027", name: "Bahraini Premier League", shortName: "BPL", teams: "Al Muharraq|Al Khaldiya|Riffa|Malkiya|Aali|Al Hidd|Al Ahli|Sitra|Al Najma|Manama|Al Ettifaq|East Riffa" },
-...ADDITIONAL_VERIFIED_PACKS.map(({ packName, name, shortName, country }) => ({ packName, name, shortName, country })),
 ] as const;
 
 const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
@@ -613,4 +612,5 @@ export const VERIFIED_PACK_COMPETITIONS = [
   { packName: 'Tunisian League 2027', name: 'Tunisian Ligue Professionnelle 1', shortName: 'LP1', country: 'Tunisia' },
   { packName: 'Rwanda First Division 2027', name: 'BK Pro League', shortName: 'BKPL', country: 'Rwanda' },
   { packName: 'Gambia First Division 2027', name: 'GFF First Division League', shortName: 'GFF1', country: 'Gambia' },
+  ...ADDITIONAL_VERIFIED_PACKS.map(({ packName, name, shortName, country }) => ({ packName, name, shortName, country })),
 ] as const;
