@@ -123,7 +123,7 @@ export const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG
     type: pack.type,
     country: pack.country,
     teamIds: FM27_CLUB_ROWS
-      .filter((row) => pack.name !== 'Zambian Premier League 2027' && Array.isArray(row[6]) && row[6].includes(pack.name))
+      .filter((row) => pack.name !== 'Zambian Premier League 2027' && row[6] === pack.name)
       .map((row) => `fm27_club_${row[0]}`),
     prizePool: 0,
     tier: 3,
