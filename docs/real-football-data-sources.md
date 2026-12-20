@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 164 of the 236 archive packs have verified participant lists, covering 2,069 club rows.
-- The other 72 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 166 of the 236 archive packs have verified participant lists, covering 2,095 club rows.
+- The other 70 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -475,3 +475,9 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 
 - Saint-Martin Championship 2027: six teams in the Saint-Martin Senior Championship standings (Concordia, Phoenicks, Junior Stars, Attackers, Saint-Louis Stars and Flamingo). Source: https://www.htosports.com/teams/?s=soccer&u=DFSM
+
+
+### Group-stage club competitions
+
+- ASEAN Club Championship Shopee Cup 2026/27: 14 clubs in Groups A and B, each playing a single round-robin group stage (42 fixtures total). The two qualifying-playoff winners are Manila Digger FC and Shan United FC. Source: https://www.aseanfootball.org/v3/title-holders-buriram-united-fc-to-face-familiar-foes-in-asean-club-championship-shopee-cup-defence/
+- Gulf Club Champions League 2026/27: 12 clubs in three groups of four, home-and-away group stage (36 fixtures total). Source: https://the-gff.com/en/group-stage-draw-confirms-line-up-for-2026-2027-gulf-club-champions-league/
