@@ -8,6 +8,7 @@ import { REAL_ZAMBIA_LEAGUES } from './realZambia';
 import { FM27_PACK_ROWS, FM27_CLUB_ROWS } from './fm27Packs';
 import { FM27_COMPETITION_ROWS } from './fm27CompetitionNames';
 import { FC26_REAL_PLAYERS, type FC26RealPlayerRecord } from './fc26RealPlayers';
+import { VERIFIED_PACK_CLUB_ROWS, VERIFIED_PACK_COMPETITIONS } from './verifiedPackClubs';
 import type {
   BoardObjective,
   CareerSettings,
@@ -99,6 +100,14 @@ const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
   }
 );
 
+const REAL_VERIFIED_PACK_CLUB_TEMPLATES: ClubTemplate[] = VERIFIED_PACK_CLUB_ROWS.map((row, index) => {
+  const palette = [['#0F766E','#F8FAFC','#D4AF37'],['#B91C1C','#FFFFFF','#111827'],['#1D4ED8','#FFFFFF','#D4AF37'],['#15803D','#FFFFFF','#FACC15'],['#7C3AED','#FFFFFF','#F59E0B']][index % 5];
+  return { id: `verified_${row.id}`, name: row.name, shortName: row.shortName, country: row.country, city: row.city,
+    stadiumName: 'Home Ground', capacity: 15_000, leagueId: fm27PackId(row.packName), category: 'league',
+    rep: row.reputation, primary: palette[0], secondary: palette[1], accent: palette[2], pattern: 'solid',
+    budget: Math.round(row.reputation * 0.65), wage: Math.round(row.reputation * 24), formation: '4-2-3-1', preset: 'Possession' };
+});
+
 export const FM27_IMPORTED_COMPETITIONS: Competition[] = FM27_COMPETITION_ROWS.map(
   ([sourceId, name, shortName, country, type]) => {
     const teamIds = FM27_CLUB_ROWS
@@ -117,19 +126,15 @@ export const FM27_IMPORTED_COMPETITIONS: Competition[] = FM27_COMPETITION_ROWS.m
   }
 );
 
-export const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG
-  .map((pack) => ({
-    id: pack.id,
-    name: pack.name,
-    shortName: pack.name.replace(/[^A-Za-z]/g, '').slice(0, 8).toUpperCase(),
-    type: pack.type,
-    country: pack.country,
-    teamIds: FM27_CLUB_ROWS
-      .filter((row) => pack.name !== 'Zambian Premier League 2027' && row[6].includes(pack.name))
-      .map((row) => `fm27_club_${row[0]}`),
-    prizePool: 0,
-    tier: 3,
-  }));
+export const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG.map((pack) => {
+  const verifiedLeague = VERIFIED_PACK_COMPETITIONS.find((item) => item.packName === pack.name);
+  const sourceClubIds = FM27_CLUB_ROWS.filter((row) => pack.name !== 'Zambian Premier League 2027' && row[6].includes(pack.name)).map((row) => `fm27_club_${row[0]}`);
+  const verifiedClubIds = REAL_VERIFIED_PACK_CLUB_TEMPLATES.filter((club) => club.leagueId === pack.id).map((club) => club.id);
+  return { id: pack.id, name: verifiedLeague?.name ?? pack.name,
+    shortName: verifiedLeague?.shortName ?? pack.name.replace(/[^A-Za-z]/g, '').slice(0, 8).toUpperCase(),
+    type: verifiedLeague ? 'league' : pack.type, country: verifiedLeague?.country ?? pack.country,
+    teamIds: [...new Set([...sourceClubIds, ...verifiedClubIds])], prizePool: 0, tier: 2 };
+});
 
 
 export const CLUB_TEMPLATES: ClubTemplate[] = [
@@ -731,6 +736,7 @@ export function createNewCareer(
   // Include every decoded club identity from the 236 FM27 packs.
   activeTemplates.push(...REAL_ZAMBIA_LEAGUES.flatMap((league) => league.clubs));
   activeTemplates.push(...FM27_IMPORTED_CLUB_TEMPLATES);
+  activeTemplates.push(...REAL_VERIFIED_PACK_CLUB_TEMPLATES);
   // Always include 8 national teams
   activeTemplates.push(...CLUB_TEMPLATES.filter((t) => t.category === 'national'));
 
