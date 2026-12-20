@@ -28,4 +28,5 @@ jobs:
             squad-archive-inspection.json
             squad-source.bin
             fc26-roster-extract.json
+            fc26-real-player-index.json
           retention-days: 3
