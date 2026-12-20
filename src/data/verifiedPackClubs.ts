@@ -52,6 +52,8 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "gt", country: "Guatemala", packName: "Guatemala Liga Nacional de 2027", name: "Liga Nacional de Guatemala", shortName: "LNG", teams: "Antigua GFC|Aurora FC|Coban Imperial|Guastatoya|Malacateco|Marquense|Mixco|San Pedro|Municipal|Suchitepequez|Xelaju MC|Comunicaciones" },
   { code: "ve", country: "Venezuela", packName: "Venezuelan Premier Division 2027", name: "Liga FUTVE", shortName: "FUTVE", teams: "Academia Puerto Cabello|Anzoategui FC|Carabobo FC|Caracas FC|Deportivo La Guaira|Deportivo Tachira|Estudiantes de Merida|Metropolitanos FC|Monagas SC|Portuguesa FC|Rayo Zuliano|Trujillanos FC|Universidad Central FC|Zamora FC" },
   { code: "tt", country: "Trinidad and Tobago", packName: "Trinidad & Tobago Pro League 2027", name: "TT Premier Football League", shortName: "TTPFL", teams: "1976 FC Phoenix|Athletic Club Port of Spain|Caledonia AIA|Carnbee/Mt Pleasant FC|Central FC|Club Sando FC|Defence Force Elite|FC Eagles|Miscellaneous Police FC|Point Fortin Civic FC|Queens Park Cricket Club FC|San Juan Jabloteh|Terminix La Horquetta Rangers" },
+  { code: "fj", country: "Fiji", packName: "Fiji National Football League 2027", name: "Fiji Premier League", shortName: "FPL", teams: "Ba FC|Labasa FC|Lautoka FC|Nadi FC|Nadroga FC|Nasinu FC|Navua FC|Rewa FC|Seaqaqa FC|Suva FC" },
+  { code: "gy", country: "Guyana", packName: "Guyana League 2027", name: "GFF Elite League", shortName: "GFF", teams: "Slingerz FC|Guyana Police Force FC|Guyana Defence Force FC|Western Tigers FC|Santos FC|Monedderlust FC|Ann's Grove United|Den Amstel FC|Fruta Conquerors FC|Camptown FC" },
 ] as const;
 
 const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
