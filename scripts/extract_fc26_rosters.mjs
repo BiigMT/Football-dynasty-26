@@ -1,6 +1,6 @@
 import { readEaFile } from 'eafc-db-kit';
 import { readFile, writeFile } from 'node:fs/promises';
-import { gunzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 
 const bytes = await readFile('squad-source.bin');
 const save = await readEaFile('squad-source.bin', { version: 'FC 26', tables: ['players', 'teams', 'teamplayerlinks'] });
@@ -140,6 +140,31 @@ const report = {
   clubs: [...byClub.entries()].map(([name, rows]) => ({ name, playerCount: rows.length })),
 };
 await writeFile('fc26-real-player-index.json', JSON.stringify(report));
+
+const rosterFields = [
+  'playerId','name','shortName','gameClubName','jerseyNumber','position','secondaryPosition','overall','potential',
+  'nationality','age','heightCm','weightKg','preferredFoot','weakFoot','skillMoves','marketValue','wage',
+  'finishing','shotPower','longShots','positioning','volleys','penalties','shortPassing','longPassing','vision',
+  'crossing','curve','standingTackle','slidingTackle','interceptions','defensiveAwareness','heading','acceleration',
+  'pace','sprintSpeed','strength','stamina','jumping','agility','ballControl','dribbling','gkReflexes','gkDiving',
+  'gkHandling','gkPositioning','gkKicking','shooting','passing','defending','physic',
+];
+const rosterRows = compactPlayers.map((player) => rosterFields.map((field) => player[field] ?? null));
+const rosterPayload = gzipSync(Buffer.from(JSON.stringify({ fields: rosterFields, players: rosterRows, clubs: report.clubs }), 'utf8'), { level: 9 }).toString('base64');
+const rosterModule = `// Real player identities and attributes decoded from the supplied FC26 community squad database.
+const compressed = Uint8Array.from(atob("${' + 'rosterPayload' + '}"), (c) => c.charCodeAt(0));
+const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+const decoded = await new Response(stream).json() as {
+  fields: readonly string[];
+  players: readonly (readonly (string | number | null)[])[];
+  clubs: readonly { name: string; playerCount: number }[];
+};
+export const FC26_PLAYER_FIELDS = decoded.fields;
+export const FC26_PLAYER_ROWS = decoded.players;
+export const FC26_PLAYER_CLUBS = decoded.clubs;
+`;
+await writeFile('src/data/fc26RealPlayers.ts', rosterModule);
+
 console.log(JSON.stringify({
   sourceBytes: report.sourceBytes, tableCounts: report.tableCounts,
   nameIndexRows: report.nameIndexRows, nameMatches: report.nameMatches,
