@@ -12,14 +12,18 @@ import {
 } from './careerSim';
 import { quickSimulateFixture } from './matchSim';
 
-test('database generates 6 leagues, national teams, and valid 20-player club squads', () => {
+test('database generates 7 leagues, national teams, and valid 20-player club squads', () => {
   const career = createQuickDemoCareer(0);
   const leagues = career.competitions.filter((c) => c.type === 'league');
-  assert.equal(leagues.length, 6);
+  assert.equal(leagues.length, 7);
   const premier = leagues.find((c) => c.id === 'lg_premier');
   assert.ok(premier);
   assert.equal(premier.teamIds.length, 20);
   assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === 'lg_premier').length, 380);
+  const championship = leagues.find((c) => c.id === 'lg_championship');
+  assert.ok(championship);
+  assert.equal(championship.teamIds.length, 24);
+  assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === 'lg_championship').length, 552);
   const userClub = career.clubs[career.userClubId];
   assert.equal(userClub.lineupIds.length, 20);
   assert.ok(career.fixtures.length > 250);
