@@ -5,7 +5,7 @@
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
 - 30 league packs have verified current club lists and generated round-robin schedules.
-- 55 of the 236 pack competitions currently have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
+- 52 of the 236 pack competitions currently have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
 ## Verified league packs
@@ -33,7 +33,7 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Latvia Higher League 2027 | Tonybet Virsliga | 10 | 90 |
 | Lithuania 1 League 2027 | TOPLYGA | 9 | 72 |
 | Luxembourg First Division 2027 | BGL Ligue | 16 | 240 |
-| Macedonian First League 2027 | Prva MFL | 10 | 90 |
+| North Macedonian Football Leagues 2027 | Prva MFL | 10 | 90 |
 | Ethiopia League 2027 | CBE Ethiopian Premier League | 18 | 306 |
 | Malawi Division 2027 | TNM Super League | 16 | 240 |
 | Tanzania 2027 | NBC Premier League | 16 | 240 |
