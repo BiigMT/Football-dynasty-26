@@ -446,3 +446,14 @@ The following league memberships are based on published 2026/27 or 2026 season c
 
 - ABCS Tournament 2027: nine archive-linked participants; cup type is preserved and the nine-team draw now schedules a preliminary round with byes rather than dropping the ninth entrant.
 - US Virgin Islands FA Club Championship 2027: four qualified clubs from the 2026 island leagues; cup type is preserved and the first round schedules both semifinals.
+
+
+### Additional verified cup pools
+
+- Mayotte 2027: 12 clubs from the completed 2026/27 Régional 1 season; represented as a cup pool.
+- Liechtenstein 2027: 18 entrants across seven clubs in the official 2026/27 Interum FL-Cup.
+- Maldives 2027: ten clubs in the 2026/27 Dhivehi Premier League pool, represented as a cup pool.
+- US Virgin Islands FA Club Championship 2027: four qualified clubs, represented as a cup.
+- ABCS Tournament 2027: nine participants linked from the original FM27 archive.
+
+Sources: Mayotte 2026/27 final table https://events4you.app/competitions/football/regional-1/mayotte/ ; Liechtenstein Football Association 2026/27 cup draw https://www.lfv.li/news?cHash=afa2cd97f04daa86e32efa557b925467&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=2665 ; Maldives 2026/27 league table https://www.rsssf.org/tablesm/maled2027.html
