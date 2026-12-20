@@ -1,0 +1,45 @@
+name: Sync Transfermarkt real-player squads
+on:
+  push:
+    branches: [feat/android-apk-foundation]
+    paths:
+      - '.github/workflows/sync-transfermarkt-player-data.yml'
+      - 'scripts/build_transfermarkt_player_module.py'
+      - 'src/data/fm27Packs.ts'
+      - 'src/data/verifiedPackClubs.ts'
+      - 'src/data/realEurope.ts'
+      - 'src/data/realEpl.ts'
+      - 'src/data/realChampionship.ts'
+      - 'src/data/realZambia.ts'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download CC0 Transfermarkt tables
+        run: |
+          curl -L --fail --retry 3 --retry-delay 2 -o transfermarkt-players.csv https://huggingface.co/datasets/ngeorgea/transfermarkt-player-scores/resolve/main/players.csv
+          curl -L --fail --retry 3 --retry-delay 2 -o transfermarkt-clubs.csv https://huggingface.co/datasets/ngeorgea/transfermarkt-player-scores/resolve/main/clubs.csv
+          curl -L --fail --retry 3 --retry-delay 2 -o transfermarkt-competitions.csv https://huggingface.co/datasets/ngeorgea/transfermarkt-player-scores/resolve/main/competitions.csv
+          ls -lh transfermarkt-*.csv
+      - name: Build fallback real-player squads
+        run: python scripts/build_transfermarkt_player_module.py
+      - name: Commit generated Transfermarkt player module
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/transfermarktRealPlayers.ts
+          if git diff --cached --quiet; then
+            echo "Transfermarkt player module unchanged"
+          else
+            git commit -m "Import Transfermarkt real-player squads"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi
