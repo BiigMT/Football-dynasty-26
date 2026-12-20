@@ -71,7 +71,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
   assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2220);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 174);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 176);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -253,6 +253,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_macedonian_first_league_2027', 10, 180],
     ['fm27_pack_bosnia_and_herzegovina_leauge_2027', 10, 180],
     ['fm27_pack_gulf_cup_of_nations_2027', 8, 12],
+    ['fm27_pack_gulf_cup_of_nations_u23_2027', 8, 12],
+    ['fm27_pack_gulf_cup_of_nations_u19_2027', 8, 12],
     ['fm27_pack_saint_martin_championship_2027', 6, 30],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
@@ -617,5 +619,21 @@ test('Khaleeji 27 uses the official eight national teams and two confirmed group
   assert.ok(competition.teamIds.every((id) => nationalIds.has(id)));
   for (const fixture of fixtures) {
     assert.ok(competition.groups?.some((group) => group.teamIds.includes(fixture.homeClubId) && group.teamIds.includes(fixture.awayClubId)));
+  }
+});
+
+test('Gulf U23 and U20 packs use the published two-group national-team fields', () => {
+  const career = createQuickDemoCareer(0);
+  const expected = [
+    { id: 'fm27_pack_gulf_cup_of_nations_u23_2027', prefix: 'nat_', teams: 8 },
+    { id: 'fm27_pack_gulf_cup_of_nations_u19_2027', prefix: 'nat_', teams: 8 },
+  ];
+  for (const item of expected) {
+    const competition = career.competitions.find((entry) => entry.id === item.id);
+    assert.ok(competition, `${item.id} must be included`);
+    assert.equal(competition.teamIds.length, item.teams);
+    assert.deepEqual(competition.groups?.map((group) => group.teamIds.length), [4, 4]);
+    assert.ok(competition.teamIds.every((id) => id.startsWith(item.prefix)));
+    assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === item.id).length, 12);
   }
 });
