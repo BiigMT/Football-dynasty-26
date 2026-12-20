@@ -1,0 +1,40 @@
+# Real football data integration
+
+## First playable real-world competition
+
+The first real-world league added to the career database is the English Premier League 2026/27.
+
+- Source schedule: OpenFootball `england/2026-27/1-premierleague.txt`.
+- The import contains 20 clubs and 380 scheduled fixtures across 38 matchdays.
+- Fixture scores from the source file are deliberately discarded. A new career starts with all 380 matches unplayed.
+- The current 2026/27 club list is cross-checked against the Premier League's official 2026/27 club list: https://www.premierleague.com/en/news/4365156
+- Club, stadium, colour, reputation, budget and wage fields are stored in `src/data/realEpl.ts`. Reputation, transfer budgets, wage budgets, tactical presets and some stadium capacities are game-balancing values, not claims of official financial data.
+- The 2026/27 schedule is used when a career starts on the opening transfer-window date. Other starting dates/seasons continue to use the game's generated schedule.
+
+## Uploaded archive: Leagues Megapack 2027
+
+- 236 files, all with the `.fmf` extension.
+- The files have a binary Football Manager format header; they are not plain text, CSV, JSON or XML.
+- They are not imported into the game yet. Do not rename them to another extension or treat the filename as proof of a full competition structure.
+- A compatible, documented parser or an exported text dataset is required before teams, rules, promotion/relegation and competition formats can be imported safely.
+
+## Uploaded archive: Footbe Logos 2024
+
+- 2,824 club logo PNGs, 191 competition logo PNGs, 81 nation logo PNGs and 16 confederation logo PNGs (plus one root image).
+- Club images use numeric filenames under `clubs/`.
+- Numeric IDs are not yet connected to internal Football Dynasty club IDs. A preliminary ID list produced mismatches during visual spot-checking, so the images must not be shown against clubs until every mapping is verified.
+- Keep the pack's source attribution and confirm redistribution rights before copying the images into a public production bundle.
+
+## Other real-name and reference sources
+
+- FM Scout `.lnc` files are name override lists, not complete club, competition or player databases. They do not provide full player squads or player attributes.
+- OpenFootball's clubs repository is marked CC0 1.0. Its club directory includes historical clubs, so it must be cross-checked against season-specific competition membership before creating a current playable league.
+- The game continues to generate player attributes, contracts, wages and market values unless those fields are supplied by a separately validated player source. Generated values must not be labelled as verified real-world facts.
+
+## Safety rules for future imports
+
+1. Keep source data separate from career save state.
+2. Generate stable Football Dynasty IDs; never use an external database ID as an internal game ID.
+3. Validate club membership, fixture counts, duplicate pairings and team references before enabling a competition.
+4. Preserve the fictional expansion pool and existing save compatibility.
+5. Never run third-party installer scripts against the game or the user's device.
