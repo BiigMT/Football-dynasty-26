@@ -287,7 +287,7 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
           </table>
         </div>
       ) : (
-        <div className="bg-[#0C1017] border border-white/10 rounded-[2px] overflow-x-auto">
+        <div className="fd-squad-roster bg-[#0C1017] border border-white/10 rounded-[2px] overflow-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
               <tr className="bg-[#121722] border-b border-white/10 text-[10px] uppercase tracking-wider text-slate-400">
