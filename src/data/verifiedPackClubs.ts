@@ -386,4 +386,9 @@ export const VERIFIED_PACK_COMPETITIONS = [
   { packName: "Lithuania 1 League 2027", name: "TOPLYGA", shortName: "TOP", country: "Lithuania" },
   { packName: "Luxembourg First Division 2027", name: "BGL Ligue", shortName: "BGL", country: "Luxembourg" },
   { packName: "Macedonian First League 2027", name: "Prva MFL", shortName: "PMFL", country: "North Macedonia" },
+  { packName: 'Ethiopia League 2027', name: 'CBE Ethiopian Premier League', shortName: 'CBEPL', country: 'Ethiopia' },
+  { packName: 'Malawi Division 2027', name: 'TNM Super League', shortName: 'TNMSL', country: 'Malawi' },
+  { packName: 'Tanzania 2027', name: 'NBC Premier League', shortName: 'NBCPL', country: 'Tanzania' },
+  { packName: 'Uganda 2027', name: 'Uganda Premier League', shortName: 'UPL', country: 'Uganda' },
+  { packName: 'Zimbabwe Premier Division 2027', name: 'Zimbabwe Premier Soccer League', shortName: 'ZPSL', country: 'Zimbabwe' },
 ] as const;
