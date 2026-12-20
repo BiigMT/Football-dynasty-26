@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 30 league packs have verified current club lists and generated round-robin schedules.
-- 52 of the 236 pack competitions currently have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
+- 35 league packs have verified current club lists and generated round-robin schedules.
+- 57 of the 236 pack competitions currently have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
 ## Verified league packs
@@ -44,6 +44,11 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Botswana League 2027 | Botswana Premier League | 15 | 210 |
 | Kenya First Division 2027 | FKF National Super League (second tier) | 20 | 380 |
 | Senegal 2027 | Senegal Ligue 1 | 16 | 240 |
+| Cameroonian First Div 2027 | MTN Elite One | 14 | 182 |
+| DR Congo First Division 2027 | Linafoot Ligue 1 | 25 | 600 |
+| Tunisian League 2027 | Tunisian Ligue Professionnelle 1 | 16 | 240 |
+| Rwanda First Division 2027 | BK Pro League | 18 | 306 |
+| Gambia First Division 2027 | GFF First Division League | 16 | 240 |
 
 ### Sources for the ten latest league additions
 
@@ -57,6 +62,11 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Botswana: 2026/27 Botswana Premier League club list: https://www.national-football-teams.com/old/leagues/27/2026_1/Untitled.html
 - Kenya: Football Kenya Federation's 2026/27 National Super League club list and league tier description: https://footballkenya.org/media/brand-kit
 - Senegal: 2026/27 Ligue 1 club list: https://www.national-football-teams.com/old/leagues/163/2026_1/Untitled.html
+- Cameroon: FECAFOOT 2026/27 player-registration list and current MTN Elite One club list: https://fecafoot-officiel.com/wp-content/uploads/2026/10/LISTES-MTN-ELITE-ONE-26-27.pdf
+- DR Congo: FECOFA's 2026/27 Linafoot format announcement (25 clubs): https://fecofa.cd/fr/actualites/linafoot-25-clubs-en-l1-championnat-direct-la-saison-prochaine
+- Tunisia: 2026/27 Ligue 1 participating-club list: https://lebuteur.tn/fr/competitions/ligue-1-tunisie/2026-2027/clubs
+- Rwanda: 2026/27 BK Pro League fixture and 18-club season report: https://umunota.com/en/rayon-sports-and-apr-fc-to-renew-rivalry-in-november-as-2026-27-league-fixtures-released-2/
+- Gambia: Gambia Football Federation official 2026/27 First Division club table: https://gambiaff.org/gff-division-one-men/
 
 ### Sources for the first twenty verified league packs
 
@@ -86,7 +96,7 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Verified league packs use the verified club membership list as the competition membership source. Existing .fmf club rows are retained only when they match that league's verified membership.
 - Imported Football Manager competition names and club identities remain separate from the verified league membership overlays.
 - The archive's filenames refer to a 2027 megapack, but embedded database metadata can describe older seasons. The game does not assume every embedded record is current 2027 data.
-- The generated round-robin schedules are game schedules. They are not claimed to reproduce official real-world fixture dates.
+- The generated round-robin schedules are game schedules. They are not claimed to reproduce official real-world fixture dates or group formats. For example, the DR Congo Linafoot 2026/27 season uses groups; the current game schedule is a standard all-club round robin.
 - Stable Football Dynasty IDs are used for imported clubs and competitions.
 - Real fixture scores are not imported into new careers; matches begin unplayed.
 - Footbe crest images are not bundled because redistribution rights are unclear.
