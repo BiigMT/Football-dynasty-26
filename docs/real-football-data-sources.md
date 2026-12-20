@@ -5,13 +5,13 @@
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
 - 139 of the 236 archive packs have verified current club lists, covering 1,817 club rows.
-- The other 97 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- The other 97 archive packs do not yet have verified pack-level club lists. Of these, the ABCS Tournament has nine source-linked archive participants; the remaining 96 have no source club membership rows yet. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
 ## Verified league packs
 
-The following league memberships are based on published 2026/27 or 2026 season club lists. Fixtures are generated as a double round-robin calendar from the verified membership, not copied as real-world match dates.
+The following league memberships are based on published 2026/27 or 2026 season club lists. Most fixtures are generated as double round-robin calendars, not copied as real-world match dates. Nepal uses its official single round robin; Equatorial Guinea, Libya and Sudan use simplified single-leg schedules because their group stages are not yet modeled. New Caledonia, Tahiti and North Korea also have special season formats that are simplified in-game.
 
 | Pack | Competition | Clubs | Generated fixtures |
 |---|---|---:|---:|
