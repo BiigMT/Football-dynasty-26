@@ -4,6 +4,7 @@ import { addDays } from '../engine/storage';
 import { REAL_EPL_CLUB_TEMPLATES, REAL_EPL_FIXTURES } from './realEpl';
 import { REAL_CHAMPIONSHIP_CLUB_TEMPLATES, REAL_CHAMPIONSHIP_FIXTURES } from './realChampionship';
 import { REAL_EUROPE_LEAGUES } from './realEurope';
+import { REAL_ZAMBIA_LEAGUES } from './realZambia';
 import { FM27_PACK_ROWS, FM27_CLUB_ROWS, FM27_COMP_ROWS } from './fm27Packs';
 import type {
   BoardObjective,
@@ -122,7 +123,7 @@ const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG
     type: pack.type,
     country: pack.country,
     teamIds: FM27_CLUB_ROWS
-      .filter((row) => row[6] === pack.name || row[3] === pack.country)
+      .filter((row) => pack.name !== 'Zambian Premier League 2027' && (row[6] === pack.name || row[3] === pack.country))
       .map((row) => `fm27_club_${row[0]}`),
     prizePool: 0,
     tier: 3,
@@ -198,6 +199,7 @@ export const CLUB_TEMPLATES: ClubTemplate[] = [
   ...REAL_EPL_CLUB_TEMPLATES,
   ...REAL_CHAMPIONSHIP_CLUB_TEMPLATES,
   ...REAL_EUROPE_LEAGUES.flatMap((league) => league.clubs),
+  ...REAL_ZAMBIA_LEAGUES.flatMap((league) => league.clubs),
   ...FM27_IMPORTED_CLUB_TEMPLATES,
 ];
 
@@ -697,6 +699,7 @@ export function createNewCareer(
     activeTemplates.push(...base);
   }
   // Include every decoded club identity from the 236 FM27 packs.
+  activeTemplates.push(...REAL_ZAMBIA_LEAGUES.flatMap((league) => league.clubs));
   activeTemplates.push(...FM27_IMPORTED_CLUB_TEMPLATES);
   // Always include 8 national teams
   activeTemplates.push(...CLUB_TEMPLATES.filter((t) => t.category === 'national'));
@@ -815,6 +818,7 @@ export function createNewCareer(
 
 
     ...REAL_EUROPE_LEAGUES.map((league) => ({ id: league.id, name: league.name, shortName: league.shortName, type: 'league' as const, country: league.country, teamIds: leagueTeams(league.id), prizePool: league.prizePool, tier: league.tier })),
+    ...REAL_ZAMBIA_LEAGUES.map((league) => ({ id: league.id, name: league.name, shortName: league.shortName, type: 'league' as const, country: league.country, teamIds: leagueTeams(league.id), prizePool: league.prizePool, tier: league.tier })),
     ...FM27_IMPORTED_COMPETITIONS,
     ...FM27_PACK_COMPETITIONS,
     { id: 'cup_champions', name: 'Continental Champions Cup', shortName: 'CCC', type: 'continental', country: 'Europe', teamIds: topClubs.slice(0, 8).map((c) => c.id), prizePool: 65_000_000, tier: 1 },
