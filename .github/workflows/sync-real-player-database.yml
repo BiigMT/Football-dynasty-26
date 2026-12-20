@@ -29,6 +29,12 @@ jobs:
           npm install --no-save eafc-db-kit
           node scripts/extract_fc26_rosters.mjs
           python scripts/build_fc26_player_module.py
+      - name: Upload squad mapping audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: fc26-roster-audit
+          path: fc26-real-player-index.json
+          retention-days: 3
       - name: Commit refreshed real player module
         run: |
           git config user.name "github-actions[bot]"
