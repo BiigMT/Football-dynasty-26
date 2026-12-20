@@ -135,6 +135,7 @@ const ADDITIONAL_VERIFIED_CUP_PACKS = [
   { code: "mn", country: "Mongolia", packName: "Mongolia 2027", name: "Mongolian Premier League Cup Pool", shortName: "MPL", type: "cup" as const, teams: "Amtat FC|Central Stallions|Deren FC|Erchim FC|Hunters FC|Khangarid FC|Khovd FC|Khovd Western FC|Ulaanbaatar FC|Ulaangom City FC" },
   { code: "tl", country: "Timor-Leste", packName: "East Timor Primeira Divisaun 2027", name: "Liga Futebol Timor-Leste Cup Pool", shortName: "LFTL", type: "cup" as const, teams: "AD SLB|Santa Cruz FC|Karketu Dili FC|Emmanuel FC|Coracao FC|DIT FC|FC Portu Taibese|AD Santo Antonio|Hibers FC|Assalam FC" },
   { code: "bl", country: "Saint Barthelemy", packName: "Saint Barthélemy Ligue 2027", name: "Saint-Barthelemy Championship", shortName: "SBH", type: "cup" as const, teams: "FC Arawak|FC Diables Rouges|ASPSB|AS Gustavia" },
+  { code: "concacaf", country: "International", packName: "CONCACAF Champions League 2027", name: "Concacaf Champions Cup", shortName: "CCC", type: "cup" as const, teams: "Deportivo Toluca FC|LD Alajuelense|Mount Pleasant FA|Vancouver Whitecaps FC|Nashville SC|Forge FC|Cavalry FC|Atlético Ottawa|Portmore United FC|Violette AC|CS Cartaginés|Club Olimpia Deportivo|FC Motagua|CD Marathón|Deportivo Saprissa|CF Monterrey|Club León|Club América|Cruz Azul|Tigres UANL|Pumas UNAM|CD Guadalajara|CF Pachuca|Inter Miami CF|New England Revolution|FC Dallas|St. Louis CITY SC" },
 ] as const;
 
 const additionalClubRows = [...ADDITIONAL_VERIFIED_PACKS, ...ADDITIONAL_VERIFIED_CUP_PACKS].flatMap((league) => league.teams.split('|').map((name, index) => ({
@@ -741,5 +742,5 @@ export const VERIFIED_PACK_COMPETITIONS: Array<{ packName: string; name: string;
   { packName: 'Rwanda First Division 2027', name: 'BK Pro League', shortName: 'BKPL', country: 'Rwanda' },
   { packName: 'Gambia First Division 2027', name: 'GFF First Division League', shortName: 'GFF1', country: 'Gambia' },
   ...ADDITIONAL_VERIFIED_PACKS.map(({ packName, name, shortName, country }) => ({ packName, name, shortName, country, ...(GROUPED_PACK_CONFIG[packName] ?? {}) })),
-  ...ADDITIONAL_VERIFIED_CUP_PACKS.map(({ packName, name, shortName, country, type }) => ({ packName, name, shortName, country, type })),
+  ...ADDITIONAL_VERIFIED_CUP_PACKS.map(({ packName, name, shortName, country, type, teams }) => ({ packName, name, shortName, country, type, teams: teams.split('|') })),
 ];
