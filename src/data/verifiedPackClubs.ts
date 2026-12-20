@@ -306,6 +306,18 @@ const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
       { name: "Group D", legs: 1 as const, teams: ["Algeria", "Iraq", "Bahrain", "Sudan"] },
     ],
   },
+  {
+    packName: "Indian Ocean Island Games 2027",
+    name: "Indian Ocean Island Games Men's Football (2023 reference)",
+    shortName: "IOIG",
+    country: "International",
+    type: "international" as const,
+    teams: ["Madagascar", "Mauritius", "Seychelles", "Comoros", "Réunion", "Mayotte"],
+    groups: [
+      { name: "Group A", legs: 1 as const, teams: ["Madagascar", "Mauritius", "Seychelles"] },
+      { name: "Group B", legs: 1 as const, teams: ["Comoros", "Réunion", "Mayotte"] },
+    ],
+  },
 ];
 
 const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
