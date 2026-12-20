@@ -152,7 +152,7 @@ const rosterFields = [
 const rosterRows = compactPlayers.map((player) => rosterFields.map((field) => player[field] ?? null));
 const rosterPayload = gzipSync(Buffer.from(JSON.stringify({ fields: rosterFields, players: rosterRows, clubs: report.clubs }), 'utf8'), { level: 9 }).toString('base64');
 const rosterModule = `// Real player identities and attributes decoded from the supplied FC26 community squad database.
-const compressed = Uint8Array.from(atob("${' + 'rosterPayload' + '}"), (c) => c.charCodeAt(0));
+const compressed = Uint8Array.from(atob("${rosterPayload}"), (c) => c.charCodeAt(0));
 const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
 const decoded = await new Response(stream).json() as {
   fields: readonly string[];
