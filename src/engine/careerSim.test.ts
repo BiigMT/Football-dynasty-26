@@ -70,8 +70,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2210);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 172);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2220);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 173;
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -110,7 +110,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_nigeria_2027', 20, 380],
     ['fm27_pack_albania_superleague_2027', 10, 90],
     ['fm27_pack_armenia_high_league_2027', 12, 132],
-    ['fm27_pack_bosnian_premier_league_2027', 10, 90],
+    ['fm27_pack_bosnian_premier_league_2027', 10, 180],
     ['fm27_pack_cyprus_first_division_2027', 14, 182],
     ['fm27_pack_georgian_national_league_2027', 10, 90],
     ['fm27_pack_kosovo_league_2027', 10, 90],
@@ -251,6 +251,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_pakistan_2027', 12, 12],
     ['fm27_pack_dominican_rep_liga_dominicana_2027', 12, 66],
     ['fm27_pack_macedonian_first_league_2027', 10, 180],
+    ['fm27_pack_bosnia_and_herzegovina_leauge_2027', 10, 180],
     ['fm27_pack_saint_martin_championship_2027', 6, 30],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
@@ -576,6 +577,21 @@ test('Macedonian First League uses four meetings per opponent over 36 rounds', (
   const career = createQuickDemoCareer(0);
   const competition = career.competitions.find((item) => item.id === 'fm27_pack_macedonian_first_league_2027');
   assert.ok(competition, 'Macedonian First League must be included');
+  assert.equal(competition.teamIds.length, 10);
+  const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === competition.id);
+  assert.equal(fixtures.length, 180);
+  for (const teamId of competition.teamIds) {
+    const teamFixtures = fixtures.filter((fixture) => fixture.homeClubId === teamId || fixture.awayClubId === teamId);
+    assert.equal(teamFixtures.length, 36);
+    assert.equal(teamFixtures.filter((fixture) => fixture.homeClubId === teamId).length, 18);
+    assert.equal(teamFixtures.filter((fixture) => fixture.awayClubId === teamId).length, 18);
+  }
+});
+
+test('Bosnia and Herzegovina Premier League alias shares ten clubs and 36 rounds', () => {
+  const career = createQuickDemoCareer(0);
+  const competition = career.competitions.find((item) => item.id === 'fm27_pack_bosnia_and_herzegovina_leauge_2027');
+  assert.ok(competition, 'Bosnia and Herzegovina League pack must be included');
   assert.equal(competition.teamIds.length, 10);
   const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === competition.id);
   assert.equal(fixtures.length, 180);
