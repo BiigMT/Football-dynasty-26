@@ -17,7 +17,7 @@ const playerMeta = metadata.tables.find((table) => table.name === 'players');
 const nameResponse = await fetch('https://raw.githubusercontent.com/ismailoksuz/EAFC26-DataHub/main/data/players.json.gz');
 if (!nameResponse.ok) throw new Error(`Could not fetch public FC26 player-name index: ${nameResponse.status}`);
 const namePayload = gunzipSync(Buffer.from(await nameResponse.arrayBuffer()));
-const rawNames = namePayload.toString('utf8').replace(/^\uFEFF/, '').trim();
+const rawNames = namePayload.toString('utf8').replace(/^\uFEFF/, '').replace(/:\\s*NaN(?=\\s*[,}])/g, ': null').replace(/:\\s*-?Infinity(?=\\s*[,}])/g, ': null').trim();
 let nameData;
 try { nameData = JSON.parse(rawNames); } catch (error) { throw new Error(`FC26 name index JSON parse failed: ${error.message}; bytes=${namePayload.length}; prefix=${rawNames.slice(0,80)}`); }
 const nameRows = Array.isArray(nameData) ? nameData : (nameData.players ?? nameData.data ?? []);
