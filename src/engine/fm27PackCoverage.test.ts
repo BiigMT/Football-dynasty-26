@@ -202,3 +202,12 @@ test('Gulf Cup of Nations pack resolves to eight national-team identities', () =
   assert.equal(competition.teamIds.length, 8);
   assert.ok(competition.teamIds.every((id) => id.startsWith('nat_')));
 });
+
+test('Gulf U23 and U19 archive packs resolve all eight national teams', () => {
+  for (const id of ['fm27_pack_gulf_cup_of_nations_u23_2027', 'fm27_pack_gulf_cup_of_nations_u19_2027']) {
+    const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === id);
+    assert.ok(competition, `${id} must be playable`);
+    assert.equal(competition.teamIds.length, 8);
+    assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
+  }
+});
