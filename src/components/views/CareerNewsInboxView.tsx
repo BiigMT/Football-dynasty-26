@@ -54,7 +54,7 @@ export function CareerNewsInboxView({
         {/* Manager Profile Header */}
         <section className="bg-[#0C1017] border border-white/10 rounded-[2px] overflow-hidden">
           <div
-            className="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+            className="p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
             style={{
               background: `linear-gradient(110deg, ${club.primaryColor}2A 0%, rgba(12,16,23,0.96) 55%)`,
             }}
@@ -283,7 +283,7 @@ export function CareerNewsInboxView({
                   'linear-gradient(95deg, rgba(7,9,13,0.97) 0%, rgba(7,9,13,0.82) 55%, rgba(7,9,13,0.45) 100%)',
               }}
             />
-            <div className="relative z-10 p-6 sm:p-8 space-y-2.5 max-w-3xl">
+            <div className="relative z-10 p-4 sm:p-5 space-y-2 max-w-3xl">
               <div className="text-[11px] uppercase tracking-[0.2em] text-[#14D392] font-bold">
                 {featured.category} · {formatDateShort(featured.date)}
               </div>
@@ -331,7 +331,7 @@ export function CareerNewsInboxView({
             {career.inbox.filter((m) => !m.read).length} unread
           </span>
         </div>
-        <div className="divide-y divide-white/[0.05] overflow-y-auto max-h-[600px]">
+        <div className="divide-y divide-white/[0.05] overflow-y-auto max-h-[420px]">
           {career.inbox.map((msg) => {
             const selected = msg.id === activeMsg?.id;
             return (
