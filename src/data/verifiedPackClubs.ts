@@ -118,6 +118,7 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "smf", country: "Saint Martin", packName: "Saint-Martin Championship 2027", name: "Saint-Martin Senior League", shortName: "SMSL", teams: "Concordia|Phoenicks|Junior Stars|Orléans Attackers|Saint-Louis Stars|Flamingo" },
   { code: "asean", country: "International", packName: "Asean Club Championship 2027", name: "ASEAN Club Championship Shopee Cup", shortName: "SHOPEE", teams: "Buriram United|Ratchaburi FC|Kuching City FC|Tampines Rovers FC|Ho Chi Minh City Police FC|Borneo FC Samarinda|Manila Digger FC|Port FC|Johor Darul Ta'zim FC|Lion City Sailors FC|Cong An Ha Noi FC|Preah Khan Reach Svay Rieng FC|Persib Bandung|Shan United FC" },
   { code: "gulfcc", country: "International", packName: "Gulf Club Champions League 2027", name: "Gulf Club Champions League", shortName: "GCCL", teams: "NEOM SC|Al Duhail SC|Al Shabab SC|Shaab Hadhramaut SC|Al Nasr SC|Qatar SC|Al Zawraa SC|Al Riffa SC|Al Ettifaq SC|Ajman SC|Erbil SC|Kazma SC" },
+  { code: "acle", country: "International", packName: "Asian Champions League 2027", name: "AFC Champions League Elite", shortName: "ACLE", teams: "Al Ahli Saudi FC|Al Ain FC|Al Sadd SC|Esteghlal FC|PFC Neftchi|Air Force SC|Al Nassr Club|Shabab Al Ahli|Al Gharafa SC|Tractor FC|Al Hilal SFC|Al Wasl FC|Al Shamal SC|Al Qadsiah Club|Al Ittihad Club|Pakhtakor|Kashima Antlers|Jeonbuk Hyundai Motors FC|Buriram United|Shanghai Port FC|Newcastle Jets FC|Johor Darul Ta'zim|Vissel Kobe|Daejeon Hana Citizen|Port FC|Beijing FC|Kashiwa Reysol|FC Pohang Steelers|Ratchaburi FC|Kyoto Sanga F.C.|Gamba Osaka|Cong An Ha Noi FC" },
 ] as const;
 
 const ADDITIONAL_VERIFIED_CUP_PACKS = [
@@ -734,6 +735,13 @@ const GROUPED_PACK_CONFIG: Record<string, { teams: string[]; groups: Array<{ nam
       { name: "Group A", legs: 2, teams: ["NEOM SC", "Al Duhail SC", "Al Shabab SC", "Shaab Hadhramaut SC"] },
       { name: "Group B", legs: 2, teams: ["Al Nasr SC", "Qatar SC", "Al Zawraa SC", "Al Riffa SC"] },
       { name: "Group C", legs: 2, teams: ["Al Ettifaq SC", "Ajman SC", "Erbil SC", "Kazma SC"] },
+    ],
+  },
+  "Asian Champions League 2027": {
+    teams: ["Al Ahli Saudi FC", "Al Ain FC", "Al Sadd SC", "Esteghlal FC", "PFC Neftchi", "Air Force SC", "Al Nassr Club", "Shabab Al Ahli", "Al Gharafa SC", "Tractor FC", "Al Hilal SFC", "Al Wasl FC", "Al Shamal SC", "Al Qadsiah Club", "Al Ittihad Club", "Pakhtakor", "Kashima Antlers", "Jeonbuk Hyundai Motors FC", "Buriram United", "Shanghai Port FC", "Newcastle Jets FC", "Johor Darul Ta'zim", "Vissel Kobe", "Daejeon Hana Citizen", "Port FC", "Beijing FC", "Kashiwa Reysol", "FC Pohang Steelers", "Ratchaburi FC", "Kyoto Sanga F.C.", "Gamba Osaka", "Cong An Ha Noi FC"],
+    groups: [
+      { name: "West", legs: 1, teams: ["Al Ahli Saudi FC", "Al Ain FC", "Al Sadd SC", "Esteghlal FC", "PFC Neftchi", "Air Force SC", "Al Nassr Club", "Shabab Al Ahli", "Al Gharafa SC", "Tractor FC", "Al Hilal SFC", "Al Wasl FC", "Al Shamal SC", "Al Qadsiah Club", "Al Ittihad Club", "Pakhtakor"], columns: [["Al Ahli Saudi FC", "Al Nassr Club", "Al Sadd SC", "Al Gharafa SC"], ["Al Ain FC", "Shabab Al Ahli", "Esteghlal FC", "PFC Neftchi"], ["Al Hilal SFC", "Al Qadsiah Club", "Al Ittihad Club", "Al Shamal SC"], ["Al Wasl FC", "Tractor FC", "Pakhtakor", "Air Force SC"]] },
+      { name: "East", legs: 1, teams: ["Kashima Antlers", "Jeonbuk Hyundai Motors FC", "Buriram United", "Shanghai Port FC", "Newcastle Jets FC", "Johor Darul Ta'zim", "Vissel Kobe", "Daejeon Hana Citizen", "Port FC", "Beijing FC", "Kashiwa Reysol", "FC Pohang Steelers", "Ratchaburi FC", "Kyoto Sanga F.C.", "Gamba Osaka", "Cong An Ha Noi FC"], columns: [["Kashima Antlers", "Vissel Kobe", "Kashiwa Reysol", "Jeonbuk Hyundai Motors FC"], ["Buriram United", "Port FC", "Shanghai Port FC", "Johor Darul Ta'zim"], ["Kyoto Sanga F.C.", "Gamba Osaka", "Daejeon Hana Citizen", "FC Pohang Steelers"], ["Ratchaburi FC", "Beijing FC", "Newcastle Jets FC", "Cong An Ha Noi FC"]] },
     ],
   },
 };
