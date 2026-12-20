@@ -4,6 +4,7 @@ import { addDays } from '../engine/storage';
 import { REAL_EPL_CLUB_TEMPLATES, REAL_EPL_FIXTURES } from './realEpl';
 import { REAL_CHAMPIONSHIP_CLUB_TEMPLATES, REAL_CHAMPIONSHIP_FIXTURES } from './realChampionship';
 import { REAL_EUROPE_LEAGUES } from './realEurope';
+import { FM27_PACK_ROWS, FM27_CLUB_ROWS, FM27_COMP_ROWS } from './fm27Packs';
 import type {
   BoardObjective,
   CareerSettings,
@@ -48,6 +49,86 @@ interface ClubTemplate {
   formation: FormationId;
   preset: TacticalPresetId;
 }
+
+const fm27PackId = (name: string) => `fm27_pack_${name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}`;
+
+export const FM27_PACK_CATALOG = FM27_PACK_ROWS.map(([name, country, type, clubCount, competitionCount]) => ({
+  id: fm27PackId(name),
+  name,
+  country,
+  type: type as Competition['type'],
+  clubCount,
+  competitionCount,
+}));
+
+// Source-derived club identities; stadium/city defaults and financial/tactical values are game estimates.
+const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
+  ([sourceId, name, shortName, country, stadiumName, _competitionUid, packName], index) => {
+    const palette = [
+      ['#1D4ED8', '#FFFFFF', '#D4AF37'],
+      ['#15803D', '#FFFFFF', '#FACC15'],
+      ['#B91C1C', '#FFFFFF', '#111827'],
+      ['#0F766E', '#F8FAFC', '#D4AF37'],
+      ['#7C3AED', '#FFFFFF', '#F59E0B'],
+    ][index % 5];
+    const pack = FM27_PACK_CATALOG.find((item) => item.name === packName);
+    return {
+      id: `fm27_club_${sourceId}`,
+      name,
+      shortName: shortName.trim().slice(0, 10) || name.slice(0, 3).toUpperCase(),
+      country,
+      city: 'Unknown',
+      stadiumName: stadiumName || 'Home Ground',
+      capacity: 20_000,
+      leagueId: pack?.id ?? fm27PackId(packName),
+      category: 'league',
+      rep: 48 + (index % 18),
+      primary: palette[0],
+      secondary: palette[1],
+      accent: palette[2],
+      pattern: 'solid',
+      budget: 1.5,
+      wage: 12,
+      formation: '4-2-3-1',
+      preset: 'Possession',
+    };
+  }
+);
+
+const FM27_IMPORTED_COMPETITIONS: Competition[] = FM27_COMP_ROWS.map(
+  ([sourceId, name, shortName, country, type]) => {
+    const id = `fm27_comp_${sourceId}`;
+    const teamIds = FM27_CLUB_ROWS
+      .filter((row) => row[5] === sourceId)
+      .map((row) => `fm27_club_${row[0]}`);
+    return {
+      id,
+      name,
+      shortName: shortName.slice(0, 8),
+      type: type as Competition['type'],
+      country,
+      teamIds,
+      prizePool: 0,
+      tier: 3,
+    };
+  }
+);
+
+const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG
+  .filter((pack) => pack.clubCount >= 2)
+  .map((pack) => ({
+    id: pack.id,
+    name: pack.name,
+    shortName: pack.name.replace(/[^A-Za-z]/g, '').slice(0, 8).toUpperCase(),
+    type: pack.type,
+    country: pack.country,
+    teamIds: FM27_CLUB_ROWS
+      .filter((row) => row[6] === pack.name)
+      .map((row) => `fm27_club_${row[0]}`),
+    prizePool: 0,
+    tier: 3,
+  }));
+
 
 export const CLUB_TEMPLATES: ClubTemplate[] = [
   // Albion Premier (England)
@@ -118,6 +199,7 @@ export const CLUB_TEMPLATES: ClubTemplate[] = [
   ...REAL_EPL_CLUB_TEMPLATES,
   ...REAL_CHAMPIONSHIP_CLUB_TEMPLATES,
   ...REAL_EUROPE_LEAGUES.flatMap((league) => league.clubs),
+  ...FM27_IMPORTED_CLUB_TEMPLATES,
 ];
 
 export const FIRST_NAMES_BY_REGION: Record<ScoutRegion, string[]> = {
@@ -571,6 +653,8 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 17)));
     } else if (comp.id === 'cup_world') {
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 112)));
+    } else if (comp.type !== 'league' && comp.teamIds.length >= 2) {
+      fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 30)));
     }
   }
   fixtures.sort((a, b) => a.date.localeCompare(b.date));
@@ -613,6 +697,8 @@ export function createNewCareer(
     }
     activeTemplates.push(...base);
   }
+  // Include every decoded club identity from the 236 FM27 packs.
+  activeTemplates.push(...FM27_IMPORTED_CLUB_TEMPLATES);
   // Always include 8 national teams
   activeTemplates.push(...CLUB_TEMPLATES.filter((t) => t.category === 'national'));
 
@@ -730,6 +816,8 @@ export function createNewCareer(
 
 
     ...REAL_EUROPE_LEAGUES.map((league) => ({ id: league.id, name: league.name, shortName: league.shortName, type: 'league' as const, country: league.country, teamIds: leagueTeams(league.id), prizePool: league.prizePool, tier: league.tier })),
+    ...FM27_IMPORTED_COMPETITIONS,
+    ...FM27_PACK_COMPETITIONS,
     { id: 'cup_champions', name: 'Continental Champions Cup', shortName: 'CCC', type: 'continental', country: 'Europe', teamIds: topClubs.slice(0, 8).map((c) => c.id), prizePool: 65_000_000, tier: 1 },
     { id: 'cup_europa', name: 'Continental Europa Shield', shortName: 'CES', type: 'continental', country: 'Europe', teamIds: topClubs.slice(8, 16).map((c) => c.id), prizePool: 24_000_000, tier: 2 },
     { id: 'cup_fa', name: 'Domestic FA Trophy', shortName: 'FAT', type: 'cup', country: clubs[userClubId].country, teamIds: leagueTeams(userLeague), prizePool: 12_000_000, tier: 2 },
