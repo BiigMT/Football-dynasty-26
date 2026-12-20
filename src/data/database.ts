@@ -56,14 +56,18 @@ interface ClubTemplate {
 
 const fm27PackId = (name: string) => `fm27_pack_${name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}`;
 
-export const FM27_PACK_CATALOG = FM27_PACK_ROWS.map(([name, country, type, clubCount, competitionCount]) => ({
-  id: fm27PackId(name),
-  name,
-  country,
-  type: type as Competition['type'],
-  clubCount,
-  competitionCount,
-}));
+export const FM27_PACK_CATALOG = FM27_PACK_ROWS.map(([name, country, type, clubCount, competitionCount]) => {
+  const verifiedClubs = VERIFIED_PACK_CLUB_ROWS.filter((club) => club.packName === name).length;
+  const verifiedCompetitions = VERIFIED_PACK_COMPETITIONS.some((competition) => competition.packName === name) ? 1 : 0;
+  return {
+    id: fm27PackId(name),
+    name,
+    country,
+    type: type as Competition['type'],
+    clubCount: clubCount + verifiedClubs,
+    competitionCount: competitionCount + verifiedCompetitions,
+  };
+});
 
 // Source-derived club identities; stadium/city defaults and financial/tactical values are game estimates.
 const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
