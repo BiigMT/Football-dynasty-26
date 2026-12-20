@@ -265,3 +265,10 @@ test('Central American Games and CAC Games resolve all U21 national teams', () =
     assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
   }
 });
+
+test('WAFF U23 pack resolves eight national-team participants', () => {
+  const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === 'fm27_pack_west_asian_football_federation_u23_championship_2027');
+  assert.ok(competition, 'WAFF U23 pack must be playable');
+  assert.equal(competition.teamIds.length, 8);
+  assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
+});
