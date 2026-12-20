@@ -254,6 +254,30 @@ const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
       { name: "Group B", legs: 1 as const, teams: ["Brazil U23", "United States U23", "Colombia U23", "Honduras U23"] },
     ],
   },
+  {
+    packName: "Central American Games 2027",
+    name: "Central American Games Men's Football (2025 reference)",
+    shortName: "Central Am",
+    country: "International",
+    type: "international" as const,
+    teams: ["Guatemala U21", "El Salvador U21", "Nicaragua U21", "Panama U21", "Costa Rica U21", "Honduras U21"],
+    groups: [
+      { name: "Group A", legs: 1 as const, teams: ["Guatemala U21", "El Salvador U21", "Nicaragua U21"] },
+      { name: "Group B", legs: 1 as const, teams: ["Panama U21", "Costa Rica U21", "Honduras U21"] },
+    ],
+  },
+  {
+    packName: "Central American & Caribbean Games 2027",
+    name: "Central American and Caribbean Games Men's Football (2026 reference)",
+    shortName: "CAC Games",
+    country: "International",
+    type: "international" as const,
+    teams: ["Mexico U21", "Guatemala U21", "Dominican Republic U21", "Venezuela U21", "Panama U21", "Cuba U21", "Costa Rica U21", "Colombia U21"],
+    groups: [
+      { name: "Group A", legs: 1 as const, teams: ["Mexico U21", "Guatemala U21", "Dominican Republic U21", "Venezuela U21"] },
+      { name: "Group B", legs: 1 as const, teams: ["Panama U21", "Cuba U21", "Costa Rica U21", "Colombia U21"] },
+    ],
+  },
 ];
 
 const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
