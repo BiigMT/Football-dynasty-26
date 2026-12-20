@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 173 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
-- The other 63 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 174 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
+- The other 62 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -172,6 +172,7 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Dominican Rep. Liga Dominicana  2027 | Copa LDF | 12 | 66 |
 | CONCACAF Champions League 2027 | Concacaf Champions Cup | 27 | 22 |
 | Caribbean Club Shield 2027 | CFU Club Shield | 22 | 6 |
+| Gulf Cup of Nations 2027 | Khaleeji 27 (2026 field) | 8 | 12 |
 | Mayotte 2027 | Mayotte Regional 1 Cup Pool | 12 | 4 |
 | Liechtenstein 2027 | Interum FL-Cup | 18 | 2 |
 | Maldives 2027 | Dhivehi Premier League Cup Pool | 10 | 2 |
@@ -518,3 +519,6 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 
 - Bosnia and Herzegovina Leauge 2027 pack: mapped to the 2026/27 Wwin Premier League's ten confirmed clubs. The current 10-team format has 36 matchdays, so the in-game schedule uses four meetings per opponent (180 fixtures). The duplicate pack shares the existing canonical club identities rather than creating duplicate teams. Sources: https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League_of_Bosnia_and_Herzegovina and https://stadiro.com/leagues/bosnia-and-herzegovina/wwin-liga-bih/
+
+
+- Gulf Cup of Nations 2027 pack: eight national teams and the official two-group draw for Khaleeji 27 — Group A: Saudi Arabia, Iraq, Oman, Kuwait; Group B: United Arab Emirates, Qatar, Bahrain, Yemen. The archive labels this pack 2027, but the sourced Khaleeji 27 tournament was held in September–October 2026; this is the latest confirmed field, not a claim of a separate 2027 edition. The game creates the 12 single-round-robin group fixtures. Sources: https://agcff.com/en/13865/ and https://agcff.com/en/13889/
