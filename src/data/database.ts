@@ -561,14 +561,24 @@ function generateKnockoutQuarterFinals(
   teamIds: string[],
   startDate: string
 ): Fixture[] {
-  const selected = teamIds.slice(0, 8);
+  const count = teamIds.length;
+  if (count < 2) return [];
+  const bracketSize = 2 ** Math.floor(Math.log2(count));
+  const preliminaryMatches = count - bracketSize;
+  const selected = preliminaryMatches > 0 ? teamIds.slice(count - preliminaryMatches * 2) : teamIds;
+  const roundName = preliminaryMatches > 0
+    ? 'Preliminary Round'
+    : count === 8 ? 'Quarter-Final'
+      : count === 4 ? 'Semi-Final'
+        : count === 2 ? 'Final' : `Round of ${count}`;
+  const idPrefix = preliminaryMatches > 0 ? 'prelim' : count === 8 ? 'qf' : `r${count}`;
   const fixtures: Fixture[] = [];
   for (let i = 0; i < selected.length - 1; i += 2) {
     fixtures.push({
-      id: `${compId}_qf_${i / 2 + 1}`,
+      id: `${compId}_${idPrefix}_${i / 2 + 1}`,
       competitionId: compId,
       competitionName: compName,
-      round: 'Quarter-Final',
+      round: roundName,
       matchday: 1,
       date: startDate,
       homeClubId: selected[i],
