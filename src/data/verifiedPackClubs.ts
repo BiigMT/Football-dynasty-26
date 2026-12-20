@@ -150,7 +150,7 @@ const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
     name: "Khaleeji 27",
     shortName: "Gulf Cup",
     country: "International",
-    type: "international" as const,
+    type: "cup" as const,
     teams: ["Saudi Arabia", "Iraq", "Oman", "Kuwait", "United Arab Emirates", "Qatar", "Bahrain", "Yemen"],
     groups: [
       { name: "Group A", legs: 1 as const, teams: ["Saudi Arabia", "Iraq", "Oman", "Kuwait"] },
