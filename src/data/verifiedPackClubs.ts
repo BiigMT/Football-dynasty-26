@@ -81,6 +81,10 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "mg", country: "Madagascar", packName: "Madagascar League 2027", name: "Pro League", shortName: "PL", teams: "Ajesaia Bongolava|AS Fanalamanga|AS Saint-Michel Elgeco Plus|CFF Andoharanofotsy|COSFA Analamanga|Disciples FC Antsirabe|Fosa Juniors Boeny|Inate FC Rouge|Mama FCA|USCA Foot Antananarivo" },
   { code: "sc", country: "Seychelles", packName: "Seychelles League 2027", name: "Absa Premier League", shortName: "APL", teams: "Anse Reunion FC|Bel Air FC|Cote d'Or FC|Foresters Mont Fleuri FC|La Passe FC|Light Stars FC|PTL Bazar Brothers FC|Real Maldive FC|Rovers FC|Saint Louis FC" },
   { code: "dj", country: "Djibouti", packName: "Djibouti League 2027", name: "Championnat National de Premiere Division", shortName: "D1", teams: "AS Port|Garde-Cotes|ASAS/Djibouti Telecom|SDC Groupe|Arta Solar7|CF Gendarmerie Nationale|Tadjourah|FC Dikhil/FCGT|FC Arta/Shid|CF GR/SIAF" },
+  { code: "mo", country: "Macau", packName: "Macau First Division 2027", name: "Macau League - D1", shortName: "D1", teams: "Benfica|Cheng Fung|Gala|Chiba|Must IPO|Shao Jiang|U.M.|Hang Sai|Artilheiros|Sunco G. Universe" },
+  { code: "tv", country: "Tuvalu", packName: "Tuvalu Division 2027", name: "Tuvalu A-Division", shortName: "A-Div", teams: "Lakena United|Manu Laeva|FC Ha'apai United|Nauti|Tamanuku|Tofaga|Vaoloa|Niutao" },
+  { code: "tc", country: "Turks and Caicos Islands", packName: "Turks and Caicos Islands Premier League 2027", name: "TCIFA Premier League", shortName: "TCIFA", teams: "Academy Realists FC|Forbes Academy|Teachers FC|Beaches FC|Swasharks FC|Cheshire Hall FC|Young Strikers|Provo United SC" },
+  { code: "pr", country: "Puerto Rico", packName: "Puerto Rico Soccer League 2027", name: "Liga Puerto Rico Pro", shortName: "LPR", teams: "Academia Quintana|Caguas Sporting FC|DS Edusoccer Puerto Rico|EF Taurinos de Cayey|Guaynabo FC|Metropolitan FA|Ponce FC|Puerto Rico Surf SC|San Juan FC" },
 ] as const;
 
 const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
