@@ -120,7 +120,6 @@ for club in clubs:
     club_id=club.get("club_id","").strip()
     if not club_id: continue
     last=club.get("last_season","").strip()
-    if last.isdigit() and int(last)<2025: continue
     country=country_norm(competitions.get(club.get("domestic_competition_id",""),""))
     candidates=set()
     for v in variants(club.get("name","")):
