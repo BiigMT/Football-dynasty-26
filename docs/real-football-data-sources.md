@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 163 of the 236 archive packs have verified participant lists, covering 2,090 club rows.
-- The other 73 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 164 of the 236 archive packs have verified participant lists, covering 2,093 club rows.
+- The other 72 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -469,3 +469,6 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 
 - Saint Barthélemy 2027: four active senior clubs (FC Arawak, FC Diables Rouges, ASPSB, AS Gustavia) from the 2026 championship, represented as a cup pool. Source: https://www.journaldesaintbarth.com/en/actualites/sport/football-les-arawaks-arrachent-le-titre-de-champion--202605231646.html and https://www.journaldesaintbarth.com/en/actualites/sport/football-deux-matches-pour-la-1ere-journee-de-la-coupe-de-saint-barthelemy-202601231911.html
+
+
+- Comoros 2027: the three island champions from the 2026 Championnat des Comores (Fomboni FC, Volcan Club and Gombessa Sport). The in-game competition uses a single round-robin, matching the three-team national finals format. Source: https://www.rsssf.org/tablesc/como2026.html
