@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 179 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
-- The other 57 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 181 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
+- The other 55 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -178,6 +178,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Baltic Cup 2027 | Baltic Cup (2026 field) | 4 | 4 |
 | Baltic Cup U19 2027 | Baltic Cup U19 (2026 field) | 3 | 3 |
 | Baltic Cup U21 2027 | Baltic Cup U21 (2026 field) | 3 | 3 |
+| South East Asian Under 23 Championship 2027 | ASEAN U23 Championship (2025 field) | 10 | 12 |
+| South East Asian Under 19 Championship 2027 | ASEAN U19 Championship (2026 field) | 11 | 15 |
 | Mayotte 2027 | Mayotte Regional 1 Cup Pool | 12 | 4 |
 | Liechtenstein 2027 | Interum FL-Cup | 18 | 2 |
 | Maldives 2027 | Dhivehi Premier League Cup Pool | 10 | 2 |
@@ -536,3 +538,7 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 - Baltic Cup 2027 pack: four national teams from the latest published 2026 edition — Lithuania, Latvia, Estonia and Faroe Islands. The game carries forward the 2026 semifinal/final/third-place bracket as the latest known format; this is not a confirmed 2027 draw. Sources: https://fcilevadia.ee/en/peetson-and-liivak-called-up-to-the-estonia-national-team/ and https://news.err.ee/1610051407/13-yellow-cards-shown-as-estonia-beats-lithuania-1-0-to-retain-baltic-cup
 - Baltic Cup U19 2027 pack: the 2026 tournament field was Estonia, Latvia and Lithuania; the game schedules the three single-round-robin fixtures. Source: https://www.lff.lt/vaikinu-u19-rinktine-pergalingai-startavo-baltijos-taures-turnyre/
 - Baltic Cup U21 2027 pack: the 2026 field was Estonia, Latvia and Lithuania; the game schedules the three single-round-robin fixtures. Source: https://www.lff.lt/patvirtinta-u21-rinktines-sudėtis-baltijos-taures-turnyrui/
+
+
+- South East Asian Under 23 Championship 2027 pack: the latest published 2025 ASEAN U23 field had 10 national teams. Group A: Indonesia, Malaysia, Philippines, Brunei; Group B: Vietnam, Cambodia, Laos; Group C: Thailand, Myanmar, Timor-Leste. The game schedules the 12 group-stage matches. Source: https://aseanutdfc.com/ms/asean-u23-championship/2025/news/indonesia-to-host-asean-u-23-mandiri-cup-2025
+- South East Asian Under 19 Championship 2027 pack: the latest published 2026 ASEAN U19 field had 11 teams. Group A: Indonesia, Timor-Leste, Myanmar, Vietnam; Group B: Thailand, Malaysia, Singapore, Brunei; Group C: Australia, Cambodia, Philippines. The game schedules the 15 group-stage matches. Source: https://en.vff.org.vn/u19-vietnam-drawn-in-the-same-group-as-hosts-indonesia-at-the-2026-asean-u19-championship/
