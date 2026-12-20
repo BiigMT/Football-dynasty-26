@@ -71,7 +71,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
   assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2220);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 187);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 188);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -266,6 +266,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_central_american_caribbean_games_2027', 8, 12],
     ['fm27_pack_west_asian_football_federation_u23_championship_2027', 8, 4],
     ['fm27_pack_arab_nations_cup_2027', 16, 24],
+    ['fm27_pack_indian_ocean_island_games_2027', 6, 6],
     ['fm27_pack_saint_martin_championship_2027', 6, 30],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
@@ -735,5 +736,15 @@ test('Arab Nations Cup pack uses the 16-team FIFA Arab Cup 2025 group draw', () 
   assert.equal(competition.teamIds.length, 16);
   assert.deepEqual(competition.groups?.map((group) => group.teamIds.length), [4, 4, 4, 4]);
   assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === competition.id).length, 24);
+  assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
+});
+
+test('Indian Ocean Island Games pack uses the six-team 2023 football field', () => {
+  const career = createQuickDemoCareer(0);
+  const competition = career.competitions.find((item) => item.id === 'fm27_pack_indian_ocean_island_games_2027');
+  assert.ok(competition, 'Indian Ocean Island Games must be included');
+  assert.equal(competition.teamIds.length, 6);
+  assert.deepEqual(competition.groups?.map((group) => group.teamIds.length), [3, 3]);
+  assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === competition.id).length, 6);
   assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
 });
