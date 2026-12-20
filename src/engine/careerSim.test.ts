@@ -70,8 +70,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2144);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 168);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2176);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 169);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -247,6 +247,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_comoros_leauge_2027', 3, 3],
     ['fm27_pack_asean_club_championship_2027', 14, 42],
     ['fm27_pack_gulf_club_champions_league_2027', 12, 36],
+    ['fm27_pack_asian_champions_league_2027', 32, 128],
     ['fm27_pack_saint_martin_championship_2027', 6, 30],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
@@ -513,4 +514,26 @@ test('Concacaf Champions Cup includes 27 clubs and schedules two-leg preliminary
   assert.equal(ties.size, 11);
   assert.ok([...ties.values()].every((tie) => tie.length === 2 && tie[0].homeClubId === tie[1].awayClubId));
   assert.equal(competition.teamIds.filter((id) => !participants.has(id)).length, 5);
+});
+
+test('AFC Champions League Elite regional league stages give every club eight games, four home and four away', () => {
+  const career = createQuickDemoCareer(0);
+  const competition = career.competitions.find((item) => item.id === 'fm27_pack_asian_champions_league_2027');
+  assert.ok(competition, 'AFC Champions League Elite must be included');
+  assert.equal(competition.teamIds.length, 32);
+  assert.deepEqual(competition.groups?.map((group) => group.teamIds.length), [16, 16]);
+  assert.ok(competition.groups?.every((group) => group.columns?.length === 4 && group.columns.every((column) => column.length === 4)));
+  const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === competition.id);
+  assert.equal(fixtures.length, 128);
+  for (const group of competition.groups ?? []) {
+    const groupFixtures = fixtures.filter((fixture) => group.teamIds.includes(fixture.homeClubId));
+    assert.equal(groupFixtures.length, 64);
+    for (const teamId of group.teamIds) {
+      const teamFixtures = groupFixtures.filter((fixture) => fixture.homeClubId === teamId || fixture.awayClubId === teamId);
+      assert.equal(teamFixtures.length, 8);
+      assert.equal(teamFixtures.filter((fixture) => fixture.homeClubId === teamId).length, 4);
+      assert.equal(teamFixtures.filter((fixture) => fixture.awayClubId === teamId).length, 4);
+      assert.equal(new Set(teamFixtures.map((fixture) => fixture.homeClubId === teamId ? fixture.awayClubId : fixture.homeClubId)).size, 8);
+    }
+  }
 });
