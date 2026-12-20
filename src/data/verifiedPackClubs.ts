@@ -474,4 +474,9 @@ export const VERIFIED_PACK_COMPETITIONS = [
   { packName: 'Tanzania 2027', name: 'NBC Premier League', shortName: 'NBCPL', country: 'Tanzania' },
   { packName: 'Uganda 2027', name: 'Uganda Premier League', shortName: 'UPL', country: 'Uganda' },
   { packName: 'Zimbabwe Premier Division 2027', name: 'Zimbabwe Premier Soccer League', shortName: 'ZPSL', country: 'Zimbabwe' },
+  { packName: 'Algeria League & Data Updates 2027', name: 'Algerian Ligue 1', shortName: 'L1DZ', country: 'Algeria' },
+  { packName: 'Angolan Championship 2027', name: 'Liga Unitel Girabola', shortName: 'GIR', country: 'Angola' },
+  { packName: 'Botswana League 2027', name: 'Botswana Premier League', shortName: 'BPL', country: 'Botswana' },
+  { packName: 'Kenya First Division 2027', name: 'FKF National Super League', shortName: 'FKN', country: 'Kenya' },
+  { packName: 'Senegal 2027', name: 'Senegal Ligue 1', shortName: 'SNL1', country: 'Senegal' },
 ] as const;
