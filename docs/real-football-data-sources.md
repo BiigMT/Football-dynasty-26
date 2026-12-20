@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 35 league packs have verified current club lists and generated round-robin schedules.
-- 56 of the 236 pack competitions currently have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
+- 60 league packs have verified current club lists and generated round-robin schedules.
+- 81 of the 236 pack competitions currently have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
 ## Verified league packs
@@ -49,6 +49,59 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Tunisian League 2027 | Tunisian Ligue Professionnelle 1 | 16 | 240 |
 | Rwanda First Division 2027 | BK Pro League | 18 | 306 |
 | Gambia First Division 2027 | GFF First Division League | 16 | 240 |
+| Azerbaijan Premier League 2027 | Azerbaijan Premier League | 12 | 132 |
+| Cambodia League 2027 | Cambodian Premier League | 11 | 110 |
+| Ecuadorian Serie 2027 | LigaPro Serie A | 16 | 240 |
+| Gabon League 2027 | Championnat D1 | 14 | 182 |
+| Iraq League & Data Updates 2027 | Iraq Stars League | 20 | 380 |
+| Ivorian Premier Division 2027 | Ligue 1 | 14 | 182 |
+| Japanese League 2027 | J1 League | 20 | 380 |
+| Jordanian Professional League 2027 | Jordan Pro League | 10 | 90 |
+| Kuwait League & Data Updates 2027 | Zain Premier League | 12 | 132 |
+| Malta 2027 | Maltese Premier League | 12 | 132 |
+| Moldovan Divizia 2027 | Liga 7777 | 8 | 56 |
+| Montenegro 2027 | MeridianBet First League | 10 | 90 |
+| Mozambic Premier Division 2027 | Mocambola | 14 | 182 |
+| Myanmar National League 2027 | Myanmar National League | 12 | 132 |
+| Panama 2027 | Liga Panameña de Fútbol | 12 | 132 |
+| Peru 2027 | Liga 1 | 18 | 306 |
+| Philippines Football League 2027 | Philippines Football League | 10 | 90 |
+| South Sudan League 2027 | South Sudan Premier League | 14 | 182 |
+| Togo League 2027 | Championnat National de Première Division | 12 | 132 |
+| Lesotho First Division 2027 | Lesotho Premier League | 14 | 182 |
+| Oman 2027 | Oman Professional League | 14 | 182 |
+| Bangladesh Premier League 2027 | Bangladesh Premier League | 13 | 156 |
+| Liberia Premier League 2027 | Liberia First Division | 18 | 306 |
+| Sierra Leone League 2027 | Sierra Leone Premier League | 16 | 240 |
+| Bahrain League & Data Updates 2027 | Bahraini Premier League | 12 | 132 |
+
+### Sources for the 25 latest league additions
+
+- Azerbaijan: AFFA licensing and 2026/27 12-club Premier League lineup: https://www.affa.az/index.php/news/the-meeting-of-the-licensing-commission-held/80843 and https://operativmm.az/en/post/draw-for-20262027-azerbaijan-premier-league-season-to-be-held/75528
+- Cambodia: Cambodian Premier League official club directory and 2026/27 season participants: https://cpl-cambodia.com/premier-league/clubs
+- Ecuador: 2026 LigaPro Serie A 16-club list: https://www.national-football-teams.com/old/leagues/56/2026_2/Primera_Categoria_Serie_A.html
+- Gabon: 2026/27 Championnat D1 14-club list: https://www.lalertefoot.com/championnat-d1-gabon/2026-2027
+- Iraq: 2026/27 Iraq Stars League 20-club list: https://en.wikipedia.org/wiki/Iraq_Stars_League
+- Ivory Coast: 2026/27 Ligue 1 club list: https://www.national-football-teams.com/old/leagues/209/2026_1/Ligue_1.html
+- Japan: J.League official 2026/27 club composition: https://www.jleague.jp/news/article/32852/
+- Jordan: Jordan News Agency report of the 2026/27 ten-club Pro League: https://petra.gov.jo/adm_program/index.php/en/news/jordan-pro-league-draw-pits-al-faisaly-against-al-wehdat-in-opening-round
+- Kuwait: Kuwait Football Association-approved 12-club Zain Premier League: https://www.arabtimesonline.com/news/kuwait-approves-historic-12-team-zain-premier-league-for-2026-27/
+- Malta: 2026/27 VBET Malta Premier 12-club list: https://www.superprof.com.mt/blog/malta-top-football-league-guide/
+- Moldova: Moldovan Football Federation 2026/27 Liga 7777 participants: https://fmf.md/noutate/17823/comitetul-executiv-din-19-iunie?lang=en
+- Montenegro: 2026/27 MeridianBet First League ten clubs: https://en.wikipedia.org/wiki/2026%E2%80%9327_Montenegrin_First_League
+- Mozambique: RSSSF 2026 Moçambola club list: https://www.rsssf.org/tablesm/moz2026.html
+- Myanmar: Myanmar National League official-season reporting and 12 clubs: https://www.gnlm.com.mm/myanmar-national-league-expands-to-12-teams/
+- Panama: LPF 2026 competition regulation club list: https://lpf.com.pa/wp-content/uploads/2026/01/Reglamento-de-Competencias-Enero-2026-v2.pdf
+- Peru: official Liga 1 2026 competition regulation and 18 club list: https://liga1.pe/wp-content/uploads/2026/03/Reglamento-Liga1-Te-Apuesto-2026.pdf
+- Philippines: 2026/27 PFL ten-club season list: https://en.wikipedia.org/wiki/2026%E2%80%9327_Philippines_Football_League
+- South Sudan: 2026/27 Premier League club list and federation fixture announcement: https://www.rsssf.org/tablesz/zsoed2027.html and https://ssff.ss/news/2026/ssff-releases-official-first-round-fixtures-for-202627-south-sudan-premier-league
+- Togo: December 2026 confirmed 12-club professional first division lineup: https://sosports.tg/exclutogo-une-nouvelle-date-pour-le-coup-denvoi-du-championnat-professionnel/
+- Lesotho: 2026/27 Lesotho Premier League club list: https://www.national-football-teams.com/old/leagues/104/2026_1/Lesotho_Premier_League.html
+- Oman: Oman Football Association club directory and 2026/27 Omani League participants: https://new.ofa.om/allclubs.aspx and https://www.national-football-teams.com/old/leagues/139/2026_1/Omani_League.html
+- Bangladesh: 2026/27 Bangladesh Premier League 13-club season: https://www.footballtransfers.com/en/leagues-cups/national/bd/bangladesh-premier-league
+- Liberia: RSSSF and current 2026/27 First Division 18-club listings: https://www.rsssf.org/tablesl/liber2027.html
+- Sierra Leone: RSSSF 2026/27 Premier League table and 16-team competition reporting: https://www.rsssf.org/tabless/sier2027.html
+- Bahrain: 2026/27 Bahraini Premier League 12-club list: https://www.spinobahrain.com/en/bahraini-premier-league/
 
 ### Sources for the ten latest league additions
 
