@@ -39,6 +39,10 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
   assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 31);
+  const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
+  assert.equal(saudiLeaguePack?.clubCount, 18);
+  const egyptLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Egyptian League Football Manager 2027');
+  assert.equal(egyptLeaguePack?.clubCount, 20);
   assert.equal(Object.values(career.clubs).filter((club) => club.id.startsWith('verified_')).length, 94);
   const verifiedPackCounts = [
     ['fm27_pack_egyptian_league_football_manager_2027', 20, 380],
