@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 105 of the 236 archive packs have verified current club lists, covering 1,420 club rows.
-- The other 131 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 110 of the 236 archive packs have verified current club lists, covering 1,468 club rows.
+- The other 126 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -120,6 +120,11 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Anguilla League 2027 | AFA Senior Male League | 10 | 90 |
 | Dominican League 2027 | Liga Dominicana de Fútbol | 8 | 56 |
 | St Lucia First Division 2027 | SLFA First Division | 9 | 72 |
+| Cayman Islands Premier League 2027 | CIFA Premier League | 10 | 90 |
+| Aruba League 2027 | Division di Honor | 10 | 90 |
+| Bahamas BFA Senior League 2027 | BFA Senior League | 8 | 56 |
+| Bermuda Premier Division 2027 | Bermuda Premier Division | 10 | 90 |
+| Grenads Premier Division 2027 | GFA Premier League | 10 | 90 |
 
 ### Sources for the 25 latest league additions
 
@@ -286,3 +291,12 @@ The following league memberships are based on published 2026/27 or 2026 season c
 
 - Dominican Republic: Liga Dominicana de Fútbol's official 2026/27 eight-club participant list and season format: https://www.elcaribe.com.do/deportes/futbol/futbol-nacional/torneo-ldf-2026-27-se-inicia-22-de-agosto/ and https://www.fedofutbol.do/fdf-efectuo-taller-de-revision-del-reglamento-y-requisitos-para-licencia-de-clubes-2026-2027/
 - Saint Lucia: 2026 SLFA First Division nine-club participant list: https://www.national-football-teams.com/leagues/155/2026/Saint_Lucia.html
+
+
+### Sources for five more verified Caribbean league additions
+
+- Cayman Islands: RSSSF's current 2026/27 CIFA Premier League table and ten active clubs: https://www.rsssf.org/tablesc/cayman2027.html
+- Aruba: 2026/27 Division di Honor ten-club list: https://www.national-football-teams.com/old/leagues/11/2026_1/Division_Di_Honor.html
+- Bahamas: RSSSF's 2026/27 BFA Senior League table, reflecting eight active entrants after withdrawals/non-entry: https://www.rsssf.org/tablesb/bahama2027.html
+- Bermuda: RSSSF's 2026/27 Premier Division table and ten clubs: https://www.rsssf.org/tablesb/berm2027.html
+- Grenada: 2026 GFA Premier League ten-club list: https://en.wikipedia.org/wiki/GFA_Premier_League
