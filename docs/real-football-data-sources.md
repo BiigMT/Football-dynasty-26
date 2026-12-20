@@ -466,3 +466,6 @@ Sources: Vanuatu 2026/27 league participants https://www.national-football-teams
 
 - Additional verified cup pools: Mongolia (10 clubs) and Timor-Leste (10 clubs), based on the 2026/27 top-flight participants.
 Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/single-post/2026-interim-league-matchday-1-concludes ; Timor-Leste 2026/27 Liga Futebol Timor-Leste participant list https://rafa.tl/lftl-epoka-2026-2027-assalam-f-c-sei-kontrata-jogador-estranjeiru-nain-hitu/
+
+
+- Saint Barthélemy 2027: four active senior clubs (FC Arawak, FC Diables Rouges, ASPSB, AS Gustavia) from the 2026 championship, represented as a cup pool. Source: https://www.journaldesaintbarth.com/en/actualites/sport/football-les-arawaks-arrachent-le-titre-de-champion--202605231646.html and https://www.journaldesaintbarth.com/en/actualites/sport/football-deux-matches-pour-la-1ere-journee-de-la-coupe-de-saint-barthelemy-202601231911.html
