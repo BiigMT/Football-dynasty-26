@@ -68,9 +68,9 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 535);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 35);
-  assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 56);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 873);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 60);
+  assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 81);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
   const egyptLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Egyptian League Football Manager 2027');
@@ -131,6 +131,31 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_tunisian_league_2027', 16, 240],
     ['fm27_pack_rwanda_first_division_2027', 18, 306],
     ['fm27_pack_gambia_first_division_2027', 16, 240],
+    ['fm27_pack_azerbaijan_premier_league_2027', 12, 132],
+    ['fm27_pack_cambodia_league_2027', 11, 110],
+    ['fm27_pack_ecuadorian_serie_2027', 16, 240],
+    ['fm27_pack_gabon_league_2027', 14, 182],
+    ['fm27_pack_iraq_league_data_updates_2027', 20, 380],
+    ['fm27_pack_ivorian_premier_division_2027', 14, 182],
+    ['fm27_pack_japanese_league_2027', 20, 380],
+    ['fm27_pack_jordanian_professional_league_2027', 10, 90],
+    ['fm27_pack_kuwait_league_data_updates_2027', 12, 132],
+    ['fm27_pack_malta_2027', 12, 132],
+    ['fm27_pack_moldovan_divizia_2027', 8, 56],
+    ['fm27_pack_montenegro_2027', 10, 90],
+    ['fm27_pack_mozambic_premier_division_2027', 14, 182],
+    ['fm27_pack_myanmar_national_league_2027', 12, 132],
+    ['fm27_pack_panama_2027', 12, 132],
+    ['fm27_pack_peru_2027', 18, 306],
+    ['fm27_pack_philippines_football_league_2027', 10, 90],
+    ['fm27_pack_south_sudan_league_2027', 14, 182],
+    ['fm27_pack_togo_league_2027', 12, 132],
+    ['fm27_pack_lesotho_first_division_2027', 14, 182],
+    ['fm27_pack_oman_2027', 14, 182],
+    ['fm27_pack_bangladesh_premier_league_2027', 13, 156],
+    ['fm27_pack_liberia_premier_league_2027', 18, 306],
+    ['fm27_pack_sierra_leone_league_2027', 16, 240],
+    ['fm27_pack_bahrain_league_data_updates_2027', 12, 132],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
     const competition = career.competitions.find((item) => item.id === id);
