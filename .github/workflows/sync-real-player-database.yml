@@ -9,6 +9,9 @@ on:
       - 'scripts/build_fc26_player_module.py'
       - 'scripts/build_transfermarkt_player_module.py'
       - 'scripts/inspect_squad_archive.py'
+concurrency:
+  group: player-data-refresh-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -45,6 +48,12 @@ jobs:
             echo "Player database already current"
           else
             git commit -m "Refresh FC26 and Transfermarkt real player squads"
-            git pull --rebase origin ${GITHUB_REF_NAME}
-            git push origin HEAD:${GITHUB_REF_NAME}
+            for attempt in 1 2 3; do
+              git pull --rebase origin ${GITHUB_REF_NAME}
+              if git push origin HEAD:${GITHUB_REF_NAME}; then
+                exit 0
+              fi
+              sleep 2
+            done
+            exit 1
           fi
