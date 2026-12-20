@@ -189,12 +189,6 @@ const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
     "KRL": "Pakistan", "Hazara Coal Company": "Pakistan", "Army": "Pakistan", "Railways": "Pakistan",
     "International Supply Company": "Pakistan", "SA Gardens": "Pakistan", "PACA": "Pakistan", "NIMSO": "Pakistan",
   },
-  "Macedonian First League 2027": {
-    teams: ["Arsimi", "Bashkimi", "Bregalnica", "Shkëndija", "Shkëndija 77", "Sileks", "Skopje", "Struga Trim-Lum", "Tikvesh", "Vardar"],
-  },
-  "Bosnia and Herzegovina Leauge 2027": {
-    teams: ["FK Borac Banja Luka", "FK BSK", "NK Čelik", "FK Radnik", "FK Sarajevo", "FK Sloga Doboj", "NK Široki Brijeg", "FK Velež Mostar", "HŠK Zrinjski Mostar", "FK Željezničar"],
-  },
 };
 
 const additionalClubRows = [...ADDITIONAL_VERIFIED_PACKS, ...ADDITIONAL_VERIFIED_CUP_PACKS].flatMap((league) => league.teams.split('|').map((name, index) => ({
@@ -785,6 +779,12 @@ const GROUPED_PACK_CONFIG: Record<string, { teams: string[]; groups?: Array<{ na
     groups: [
       { name: "Regular Stage", legs: 1, teams: ["Atlético San Cristóbal", "Atlético Vega Real", "Cibao FC", "Club Atlético Pantoja", "Delfines del Este FC", "Moca FC", "O&M FC", "Atlántico FC", "Jarabacoa FC", "Santa Fe FC", "Salcedo FC", "CBA Santo Domingo"] },
     ],
+  },
+  "Macedonian First League 2027": {
+    teams: ["Arsimi", "Bashkimi", "Bregalnica", "Shkëndija", "Shkëndija 77", "Sileks", "Skopje", "Struga Trim-Lum", "Tikvesh", "Vardar"],
+  },
+  "Bosnia and Herzegovina Leauge 2027": {
+    teams: ["FK Borac Banja Luka", "FK BSK", "NK Čelik", "FK Radnik", "FK Sarajevo", "FK Sloga Doboj", "NK Široki Brijeg", "FK Velež Mostar", "HŠK Zrinjski Mostar", "FK Željezničar"],
   },
 };
 
