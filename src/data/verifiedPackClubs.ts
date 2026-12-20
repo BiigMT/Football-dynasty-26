@@ -61,6 +61,10 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "sm", country: "San Marino", packName: "San Marino League 2027", name: "Campionato Sammarinese", shortName: "CS", teams: "Folgore|Cosmos|Libertas|Pennarossa|Faetano|Tre Penne|San Marino Academy|Cailungo|Juvenes/Dogana|Domagnano|Virtus|Murata|Fiorentino|San Giovanni|La Fiorita|Tre Fiori" },
   { code: "lb", country: "Lebanon", packName: "Lebanese Premier League 2027", name: "Lebanese Premier League", shortName: "LPL", teams: "Al Ahed|Al Akhaa Al Ahli|Al Ansar|Al Hikma|Jwaya SC|Al Nejmeh|Riyadi Abbasiyah|Safa|Shabab Al Ghazieh|Shabab Al Sahel|Tadamon Sour|Tripoli SC" },
   { code: "ni", country: "Nicaragua", packName: "Nicaraguan Primera Division 2027", name: "Liga Primera", shortName: "LP", teams: "ART Jalapa|Diriangen|HyH Export Sebaco|Managua FC|Matagalpa FC|Rancho Santana FC|Real Esteli FC|Real Madriz|UNAN Managua|Walter Ferretti" },
+  { code: "bz", country: "Belize", packName: "Belize Premier Football League 2027", name: "Premier League of Belize", shortName: "PLB", teams: "Napoles FC|Port Layola FC|Verdes FC|Progresso FC|San Pedro Pirates FC|Benque Viejo United FC|Wagiya SC" },
+  { code: "gu", country: "Guam", packName: "Guam Soccer League 2027", name: "Guam Soccer League", shortName: "GSL", teams: "Guam Shipyard|Quality Distributors FC|Rovers FC Guam|Strykers FC|Wings FC Guam" },
+  { code: "as", country: "American Samoa", packName: "American Samoan Senior League 2027", name: "FFAS Senior League", shortName: "FFAS", teams: "Black Roses|Green Bay Faga'alu|Ilaoa & To'omata|Lion Heart|Pago Youth A|PanSa East|Royal Puma|Utulei Youth|Vaiala Tonga" },
+  { code: "ye", country: "Yemen", packName: "Yemen First Division 2027", name: "Yemen League Division 1", shortName: "D1", teams: "Al-Ahli Sana'a|Al-Hilal Al-Sahely Hudayda|Al-Ittihad Ibb|Al-Oruba Zabid|Al-Sha'ab Hadramawt|Al-Sha'ab Ibb|Al-Tadamun Hadramawt|Al-Wahda Sana'a|Al-Yarmuk Al-Rawda Sana'a|Fahman Abyan|Salam Al-Garfa" },
 ] as const;
 
 const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
