@@ -63,9 +63,9 @@ export function CompetitionsView({ career }: CompetitionsViewProps) {
   };
 
   return (
-    <div className="space-y-5 max-w-[1400px] mx-auto">
+    <div className="space-y-2.5 max-w-[1400px] mx-auto">
       {/* Trophy Hero Banner */}
-      <section className="relative overflow-hidden rounded-[2px] border border-white/12 bg-[#0C1017] min-h-[156px] flex items-end">
+      <section className="relative overflow-hidden rounded-[2px] border border-white/12 bg-[#0C1017] min-h-[100px] flex items-end">
         <EditorialImage
           src={ASSETS.trophySpotlight}
           alt="Championship silver trophy under dark spotlight"
@@ -290,7 +290,7 @@ export function CompetitionsView({ career }: CompetitionsViewProps) {
             </div>
           ))}
           {knockoutRounds.length < 3 && (
-            <div className="bg-[#0C1017] border border-dashed border-white/10 rounded-[2px] p-6 flex items-center justify-center text-xs text-slate-500 text-center">
+            <div className="bg-[#0C1017] border border-dashed border-white/10 rounded-[2px] p-3 flex items-center justify-center text-xs text-slate-500 text-center">
               Subsequent knockout rounds draw automatically once all ties in the current round conclude.
             </div>
           )}
