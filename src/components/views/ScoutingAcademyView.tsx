@@ -39,8 +39,8 @@ export function ScoutingAcademyView({
 
   if (mode === 'academy') {
     return (
-      <div className="max-w-[1400px] mx-auto space-y-5">
-        <div className="relative rounded-[2px] overflow-hidden border border-white/12 bg-[#0C1017] min-h-[150px] flex items-end">
+      <div className="max-w-[1400px] mx-auto space-y-2.5">
+        <div className="relative rounded-[2px] overflow-hidden border border-white/12 bg-[#0C1017] min-h-[104px] flex items-end">
           <EditorialImage
             src={ASSETS.trainingGround}
             alt="Club academy training pitch at sunrise"
@@ -53,7 +53,7 @@ export function ScoutingAcademyView({
                 'linear-gradient(95deg, rgba(7,9,13,0.97) 0%, rgba(7,9,13,0.82) 55%, rgba(7,9,13,0.4) 100%)',
             }}
           />
-          <div className="relative z-10 w-full px-6 py-5 flex flex-wrap items-end justify-between gap-4">
+          <div className="relative z-10 w-full px-6 py-5 flex flex-wrap items-end justify-between gap-2.5">
             <div>
               <div className="text-[11px] uppercase tracking-[0.2em] text-[#14D392] font-bold">
                 {club.name} Development Pathway
@@ -184,7 +184,7 @@ export function ScoutingAcademyView({
 
   return (
     <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 bg-[#0C1017] border border-white/10 rounded-[2px] divide-y lg:divide-y-0 lg:divide-x divide-white/10">
-      <section className="lg:col-span-5 p-5 space-y-5">
+      <section className="lg:col-span-5 p-3 space-y-3">
         <h2 className="font-display italic text-2xl font-extrabold uppercase tracking-wider text-white pb-2 border-b border-white/10">
           Global Scouting Network
         </h2>
@@ -274,7 +274,7 @@ export function ScoutingAcademyView({
         </div>
       </section>
 
-      <section className="lg:col-span-7 p-5">
+      <section className="lg:col-span-7 p-3">
         <h2 className="font-display italic text-2xl font-extrabold uppercase tracking-wider text-white pb-2 border-b border-white/10">
           Scouted Reports ({discovered.length})
         </h2>
