@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 133 of the 236 archive packs have verified current club lists, covering 1,763 club rows.
-- The other 103 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 134 of the 236 archive packs have verified current club lists, covering 1,770 club rows.
+- The other 102 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -145,6 +145,7 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Tahiti First Division 2027 | Tahiti Ligue 1 | 17 | 272 |
 | North Korean Premier Football League 2027 | DPR Korea Premier Football League | 12 | 132 |
 | Tajikistan High League 2027 | Ligai Olii | 12 | 132 |
+| Tonga Leauge 2027 | Tonga Major League | 7 | 42 |
 | Eritrea Division 2027 | Eritrean Club Championship | 14 | 182 |
 | British Virgin Premier League 2027 | BVIFA National Football League | 9 | 72 |
 | Crimea League 2027 | CFU Premier League | 7 | 42 |
@@ -390,3 +391,6 @@ The following league memberships are based on published 2026/27 or 2026 season c
 
 - British Virgin Islands: 2026 BVIFA National Football League participant list: https://www.national-football-teams.com/app.php/leagues/29/2026/British_Virgin_Islands.html
 - Crimea: 2026 CFU Premier League final table and seven clubs: https://www.rsssf.org/tablesz/zooekr2026.html
+
+
+- Tonga: 2026 Tonga Major League seven-club participant list, matched to the archive's exact pack spelling "Tonga Leauge 2027": https://www.national-football-teams.com/old/leagues/188/2026_2/Untitled.html and https://matangitonga.to/2026/12/08/folaha-named-premier-mens-major-league-football-champions-2026
