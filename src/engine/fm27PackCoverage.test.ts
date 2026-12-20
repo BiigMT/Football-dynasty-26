@@ -53,6 +53,8 @@ test('newly researched 2026/27 leagues are present and playable', () => {
     ['Guatemala Liga Nacional de 2027', 12],
     ['Venezuelan Premier Division 2027', 14],
     ['Trinidad & Tobago Pro League 2027', 13],
+    ['Fiji National Football League 2027', 10],
+    ['Guyana League 2027', 10],
   ] as const;
   for (const [name, clubCount] of expected) {
     assert.ok(FM27_PACK_ROWS.some((row) => row[0] === name), `Archive catalogue is missing ${name}`);
