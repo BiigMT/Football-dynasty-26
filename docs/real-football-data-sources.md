@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 103 of the 236 archive packs have verified current club lists, covering 1,403 club rows.
-- The other 133 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 105 of the 236 archive packs have verified current club lists, covering 1,420 club rows.
+- The other 131 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -118,6 +118,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | ST Kitts & Nevis Super League 2027 | SKNFA Premier League | 10 | 90 |
 | Samoa League 2027 | Samoa National League | 9 | 72 |
 | Anguilla League 2027 | AFA Senior Male League | 10 | 90 |
+| Dominican League 2027 | Liga Dominicana de Fútbol | 8 | 56 |
+| St Lucia First Division 2027 | SLFA First Division | 9 | 72 |
 
 ### Sources for the 25 latest league additions
 
@@ -278,3 +280,9 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - St Kitts and Nevis: SKNFA's 2025/26 final ten-club Premier League participant list and current 2026/27 competition updates: https://sknfa.com/sknfa-confirms-disbursement-of-2025-2026-prize-monies-to-all-clubs/ and https://sknfa.com/2026/
 - Samoa: 2026 Samoa National League participant list: https://www.national-football-teams.com/leagues/158/2026_2/Samoa.html
 - Anguilla: 2026 AFA Senior Male League ten-club participant list: https://www.national-football-teams.com/leagues/7/2026/Anguilla.html
+
+
+### Sources for two further verified league additions
+
+- Dominican Republic: Liga Dominicana de Fútbol's official 2026/27 eight-club participant list and season format: https://www.elcaribe.com.do/deportes/futbol/futbol-nacional/torneo-ldf-2026-27-se-inicia-22-de-agosto/ and https://www.fedofutbol.do/fdf-efectuo-taller-de-revision-del-reglamento-y-requisitos-para-licencia-de-clubes-2026-2027/
+- Saint Lucia: 2026 SLFA First Division nine-club participant list: https://www.national-football-teams.com/leagues/155/2026/Saint_Lucia.html
