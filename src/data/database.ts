@@ -65,7 +65,7 @@ export const FM27_PACK_CATALOG = FM27_PACK_ROWS.map(([name, country, type, clubC
 
 // Source-derived club identities; stadium/city defaults and financial/tactical values are game estimates.
 const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
-  ([sourceId, name, shortName, country, stadiumName, _competitionUid, packName], index) => {
+  ([sourceId, name, shortName, country, stadiumName, _competitionUid, packNames], index) => {
     const palette = [
       ['#1D4ED8', '#FFFFFF', '#D4AF37'],
       ['#15803D', '#FFFFFF', '#FACC15'],
@@ -73,7 +73,8 @@ const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
       ['#0F766E', '#F8FAFC', '#D4AF37'],
       ['#7C3AED', '#FFFFFF', '#F59E0B'],
     ][index % 5];
-    const pack = FM27_PACK_CATALOG.find((item) => item.name === packName);
+    const primaryPackName = packNames[0] ?? '';
+    const pack = FM27_PACK_CATALOG.find((item) => item.name === primaryPackName);
     return {
       id: `fm27_club_${sourceId}`,
       name,
@@ -82,7 +83,7 @@ const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
       city: 'Unknown',
       stadiumName: stadiumName || 'Home Ground',
       capacity: 20_000,
-      leagueId: pack?.id ?? fm27PackId(packName),
+      leagueId: pack?.id ?? fm27PackId(primaryPackName),
       category: 'league',
       rep: 48 + (index % 18),
       primary: palette[0],
@@ -123,7 +124,7 @@ export const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG
     type: pack.type,
     country: pack.country,
     teamIds: FM27_CLUB_ROWS
-      .filter((row) => pack.name !== 'Zambian Premier League 2027' && row[6] === pack.name)
+      .filter((row) => pack.name !== 'Zambian Premier League 2027' && row[6].includes(pack.name))
       .map((row) => `fm27_club_${row[0]}`),
     prizePool: 0,
     tier: 3,
