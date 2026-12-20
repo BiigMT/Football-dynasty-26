@@ -12,10 +12,10 @@ import {
 } from './careerSim';
 import { quickSimulateFixture } from './matchSim';
 
-test('database generates 7 leagues, national teams, and valid 20-player club squads', () => {
+test('database generates 13 leagues, national teams, and valid 20-player club squads', () => {
   const career = createQuickDemoCareer(0);
   const leagues = career.competitions.filter((c) => c.type === 'league');
-  assert.equal(leagues.length, 7);
+  assert.equal(leagues.length, 13);
   const premier = leagues.find((c) => c.id === 'lg_premier');
   assert.ok(premier);
   assert.equal(premier.teamIds.length, 20);
