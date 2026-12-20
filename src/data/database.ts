@@ -743,8 +743,8 @@ export function createNewCareer(
     const baseOvr = tpl.rep - 4;
     const isNat = tpl.category === 'national';
     const realRoster = FC26_PLAYERS_BY_CLUB.get(tpl.name) ?? [];
-    const squadSize = isNat ? 18 : 20;
-    const squadRows = realRoster.length >= 11 ? selectRealSquad(realRoster, squadSize) : null;
+    const squadSize = isNat ? 18 : realRoster.length >= 20 ? Math.min(25, realRoster.length) : 20;
+    const squadRows = realRoster.length >= 11 ? selectRealSquad(realRoster, Math.min(squadSize, realRoster.length)) : null;
     const usedNums = new Set<number>();
     const pickNum = (pos: Position, idx: number) => {
       const pref = pos === 'GK' ? (idx === 0 ? 1 : 13) : idx < 11 ? idx + 1 : rng.int(12, 44);
