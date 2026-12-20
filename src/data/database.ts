@@ -5,7 +5,7 @@ import { REAL_EPL_CLUB_TEMPLATES, REAL_EPL_FIXTURES } from './realEpl';
 import { REAL_CHAMPIONSHIP_CLUB_TEMPLATES, REAL_CHAMPIONSHIP_FIXTURES } from './realChampionship';
 import { REAL_EUROPE_LEAGUES } from './realEurope';
 import { REAL_ZAMBIA_LEAGUES } from './realZambia';
-import { FM27_PACK_ROWS, FM27_CLUB_ROWS } from './fm27Packs';
+import { FM27_PACK_ROWS, FM27_SUPPLEMENTAL_PACK_ROWS, FM27_CLUB_ROWS } from './fm27Packs';
 import { FM27_COMPETITION_ROWS } from './fm27CompetitionNames';
 import { FC26_REAL_PLAYERS, type FC26RealPlayerRecord } from './fc26RealPlayers';
 import { TRANSFERMARKT_REAL_PLAYERS } from './transfermarktRealPlayers';
@@ -59,7 +59,7 @@ const fm27PackId = (name: string) => `fm27_pack_${(name === 'Central American an
 
 const verifiedPackClubCount = (packName: string) => VERIFIED_PACK_CLUB_ROWS.filter((club) => club.packName === packName).length;
 
-export const FM27_PACK_CATALOG = FM27_PACK_ROWS.map(([name, country, type, clubCount, competitionCount]) => {
+export const FM27_PACK_CATALOG = [...FM27_PACK_ROWS, ...FM27_SUPPLEMENTAL_PACK_ROWS].map(([name, country, type, clubCount, competitionCount]) => {
   const verifiedClubs = verifiedPackClubCount(name);
   const verifiedCompetition = VERIFIED_PACK_COMPETITIONS.find((competition) => competition.packName === name);
   const sourceClubs = FM27_CLUB_ROWS.filter((row) => row[6].includes(name)).length;
