@@ -116,6 +116,7 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "vg", country: "British Virgin Islands", packName: "British Virgin Premier League 2027", name: "BVIFA National Football League", shortName: "BVIFA", teams: "Islanders FC|Lion Heart FC|Old Madrid|One Love United|Panthers FC|Rebels FC|Sugar Boys|The Wolues FC|Virgin Gorda United" },
   { code: "cr", country: "Crimea", packName: "Crimea League 2027", name: "CFU Premier League", shortName: "CFU", teams: "Tavriya Simferopol|MFC Yalta|FC Qamaci|MAK|Ocean Kerch|Sparta-KT|FC Theodosia" },
   { code: "km", country: "Comoros", packName: "Comoros  Leauge 2027", name: "Championnat des Comores", shortName: "CDC", teams: "Fomboni FC|Volcan Club|Gombessa Sport" },
+  { code: "smf", country: "Saint Martin", packName: "Saint-Martin Championship 2027", name: "Saint-Martin Senior League", shortName: "SMSL", teams: "Concordia|Phoenicks|Junior Stars|Orléans Attackers|Saint-Louis Stars|Flamingo" },
 ] as const;
 
 const ADDITIONAL_VERIFIED_CUP_PACKS = [
