@@ -78,6 +78,7 @@ const explicitAliases = new Map(Object.entries({
   'PT Prachuap FC':'PT Prachuap','Rasi Salai United':'Rasisalai United',
   'Hanoi Police':'Cong An Ha Noi','Cong An Hanoi':'Cong An Ha Noi','Ho Chi Minh City Police':'Cong An TP Ho Chi Minh',
   'Thanh Hoa':'Dong A Thanh Hoa','Hanoi':'Hanoi FC','The Cong Viettel':'The Cong - Viettel','Nam Dinh':'Thep Xanh Nam Dinh',
+  'FC Twente':'FC Twente \'65',
   'Tottenham':'Tottenham Hotspur','Leeds':'Leeds United'
 }));
 const resolveGameClub = (teamName, alternateName) => {
