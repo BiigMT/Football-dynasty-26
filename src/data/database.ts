@@ -671,8 +671,15 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
       fixtures.push(...sourceLeague.fixtures.map((fixture) => ({ id: fixture.id, competitionId: comp.id, competitionName: comp.name, round: `Matchday ${fixture.matchday}`, matchday: fixture.matchday, date: fixture.date, homeClubId: fixture.homeClubId, awayClubId: fixture.awayClubId, played: false })));
     } else if (comp.type === 'league') {
       const competitionStart = comp.id.startsWith('lg_zambia_stream_') && seasonStart === '2026-08-08' ? '2026-10-03' : leagueStart;
-      // ANFA's 2026 National League regulations specify one meeting per opponent (17 clubs, 136 matches).
-      const legs = comp.id === 'fm27_pack_nepal_a_division_league_2027' ? 1 : 2;
+      // These competitions use single-leg scheduling in-game: Nepal's official 17-club round robin,
+      // plus large multi-region/group leagues whose exact group-stage fixtures are not yet represented.
+      const singleLegPackIds = new Set([
+        'fm27_pack_nepal_a_division_league_2027',
+        'fm27_pack_eq_guinea_first_division_2027',
+        'fm27_pack_libya_league_data_updates_2027',
+        'fm27_pack_sudan_premier_league_2027',
+      ]);
+      const legs = singleLegPackIds.has(comp.id) ? 1 : 2;
       fixtures.push(...generateRoundRobinFixtures(comp.id, comp.name, comp.teamIds, competitionStart, 7, legs));
     } else if (comp.id === 'cup_champions') {
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 24)));
