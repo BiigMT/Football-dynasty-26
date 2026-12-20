@@ -859,7 +859,7 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
     } else if (comp.id === 'cup_world') {
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 112)));
     } else if (comp.id === 'fm27_pack_baltic_cup_2027') {
-      fixtures.push(...generateBalticCupFixtures(comp.id, comp.name, comp.teamIds, competitionStart));
+      fixtures.push(...generateBalticCupFixtures(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 30)));
     } else if (comp.teamIds.length >= 2) {
       const knockoutLegs = comp.id === 'fm27_pack_concacaf_champions_league_2027' ? 2 : 1;
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 30), knockoutLegs));
