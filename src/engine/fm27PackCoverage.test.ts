@@ -40,3 +40,22 @@ test('audit source club coverage across the complete FM27 pack catalogue', () =>
   assert.equal(rows.length, 236, 'The uploaded archive catalogue should contain 236 packs.');
   assert.equal(new Set(rows.map((row) => row.name)).size, 236, 'Pack names must be unique.');
 });
+
+test('newly researched 2026/27 leagues are present and playable', () => {
+  const expected = [
+    ['Estonian First League 2027', 10],
+    ['Gibraltar First Division 2027', 11],
+    ['Jamaica League 2027', 14],
+    ['Haiti Championnat National 2027', 12],
+    ['Syrian Premier League 2027', 14],
+  ] as const;
+  for (const [name, clubCount] of expected) {
+    assert.ok(FM27_PACK_ROWS.some((row) => row[0] === name), `Archive catalogue is missing ${name}`);
+    const id = `fm27_pack_${name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}`;
+    const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === id);
+    assert.ok(competition, `Playable competition is missing for ${name}`);
+    assert.equal(competition.type, 'league', `${name} must be treated as a league`);
+    assert.equal(competition.teamIds.length, clubCount, `${name} should have ${clubCount} clubs`);
+    assert.equal(new Set(competition.teamIds).size, clubCount, `${name} must not contain duplicate clubs`);
+  }
+});
