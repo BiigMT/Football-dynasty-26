@@ -8,6 +8,7 @@ import { REAL_ZAMBIA_LEAGUES } from './realZambia';
 import { FM27_PACK_ROWS, FM27_CLUB_ROWS } from './fm27Packs';
 import { FM27_COMPETITION_ROWS } from './fm27CompetitionNames';
 import { FC26_REAL_PLAYERS, type FC26RealPlayerRecord } from './fc26RealPlayers';
+import { TRANSFERMARKT_REAL_PLAYERS } from './transfermarktRealPlayers';
 import { VERIFIED_PACK_CLUB_ROWS, VERIFIED_PACK_COMPETITIONS } from './verifiedPackClubs';
 import type {
   BoardObjective,
@@ -683,8 +684,19 @@ for (const player of FC26_REAL_PLAYERS) {
   FC26_PLAYERS_BY_CLUB.set(clubName, current);
 }
 
+const TRANSFERMARKT_PLAYERS_BY_CLUB = new Map<string, FC26RealPlayerRecord[]>();
+for (const player of TRANSFERMARKT_REAL_PLAYERS) {
+  const clubName = player.gameClubName.trim();
+  if (!clubName) continue;
+  const current = TRANSFERMARKT_PLAYERS_BY_CLUB.get(clubName) ?? [];
+  current.push(player);
+  TRANSFERMARKT_PLAYERS_BY_CLUB.set(clubName, current);
+}
+
 export const FC26_IMPORTED_PLAYER_COUNT = FC26_REAL_PLAYERS.length;
 export const FC26_IMPORTED_CLUB_COUNT = FC26_PLAYERS_BY_CLUB.size;
+export const TRANSFERMARKT_IMPORTED_PLAYER_COUNT = TRANSFERMARKT_REAL_PLAYERS.length;
+export const TRANSFERMARKT_IMPORTED_CLUB_COUNT = TRANSFERMARKT_PLAYERS_BY_CLUB.size;
 
 const SQUAD_POSITIONS: Position[] = [
   'GK', 'GK',
@@ -752,7 +764,7 @@ export function createNewCareer(
     const clubPlayers: Player[] = [];
     const baseOvr = tpl.rep - 4;
     const isNat = tpl.category === 'national';
-    const realRoster = FC26_PLAYERS_BY_CLUB.get(tpl.name.trim()) ?? [];
+    const realRoster = FC26_PLAYERS_BY_CLUB.get(tpl.name.trim()) ?? TRANSFERMARKT_PLAYERS_BY_CLUB.get(tpl.name.trim()) ?? [];
     const squadSize = isNat ? 18 : realRoster.length >= 20 ? Math.min(25, realRoster.length) : 20;
     const squadRows = realRoster.length >= 11 ? selectRealSquad(realRoster, Math.min(squadSize, realRoster.length)) : null;
     const usedNums = new Set<number>();
