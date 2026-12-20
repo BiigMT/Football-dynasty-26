@@ -55,7 +55,7 @@ interface ClubTemplate {
   preset: TacticalPresetId;
 }
 
-const fm27PackId = (name: string) => `fm27_pack_${name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}`;
+const fm27PackId = (name: string) => `fm27_pack_${(name === 'Central American and Caribbean Games 2027' ? 'central_american_caribbean_games_2027' : name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''))}`;
 
 const verifiedPackClubCount = (packName: string) => VERIFIED_PACK_CLUB_ROWS.filter((club) => club.packName === packName).length;
 
@@ -108,7 +108,7 @@ const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
   }
 );
 
-const SHARED_COMPETITION_PACK_NAMES = new Set(['Asean Club Championship 2027', 'Gulf Club Champions League 2027', 'CONCACAF Champions League 2027', 'Caribbean Club Shield 2027', 'Asian Champions League 2027', 'Pakistan 2027', 'Dominican Rep. Liga Dominicana  2027', 'Bosnia and Herzegovina Leauge 2027', 'Gulf Cup of Nations 2027', 'Gulf Cup of Nations U23 2027', 'Gulf Cup of Nations U19 2027', 'Baltic Cup 2027', 'Baltic Cup U19 2027', 'Baltic Cup U21 2027', 'South East Asian Under 23 Championship 2027', 'South East Asian Under 19 Championship 2027', 'Central Asian Under 19 Championship 2027', 'Pan American Games 2027', 'Central American Games 2027', 'Central American & Caribbean Games 2027', 'West Asian Football Federation U23 Championship 2027', 'Arab Nations Cup 2027', 'Indian Ocean Island Games 2027']);
+const SHARED_COMPETITION_PACK_NAMES = new Set(['Asean Club Championship 2027', 'Gulf Club Champions League 2027', 'CONCACAF Champions League 2027', 'Caribbean Club Shield 2027', 'Asian Champions League 2027', 'Pakistan 2027', 'Dominican Rep. Liga Dominicana  2027', 'Bosnia and Herzegovina Leauge 2027', 'Gulf Cup of Nations 2027', 'Gulf Cup of Nations U23 2027', 'Gulf Cup of Nations U19 2027', 'Baltic Cup 2027', 'Baltic Cup U19 2027', 'Baltic Cup U21 2027', 'South East Asian Under 23 Championship 2027', 'South East Asian Under 19 Championship 2027', 'Central Asian Under 19 Championship 2027', 'Pan American Games 2027', 'Central American Games 2027', 'Central American and Caribbean Games 2027', 'West Asian Football Federation U23 Championship 2027', 'Arab Nations Cup 2027', 'Indian Ocean Island Games 2027']);
 const NATIONAL_TEAM_PACK_IDS: Record<string, string> = {
   "Saudi Arabia": "nat_sau",
   "Iraq": "nat_irq",
