@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createQuickDemoCareer } from '../data/database';
+import { createQuickDemoCareer, FM27_PACK_CATALOG } from '../data/database';
 import {
   advanceToNextFixture,
   applyMatchResult,
@@ -14,8 +14,13 @@ import { quickSimulateFixture } from './matchSim';
 
 test('database generates 8 real leagues, national teams, and valid 20-player club squads', () => {
   const career = createQuickDemoCareer(0);
-  const leagues = career.competitions.filter((c) => c.type === 'league');
+  const leagues = career.competitions.filter((c) => c.id.startsWith('lg_') && c.type === 'league');
   assert.equal(leagues.length, 8);
+  assert.equal(FM27_PACK_CATALOG.length, 236);
+  const importedPacks = career.competitions.filter((c) => c.id.startsWith('fm27_pack_'));
+  assert.equal(importedPacks.length, 236);
+  assert.ok(importedPacks.some((c) => c.name === 'Zambian Premier League 2027'));
+  assert.equal(Object.values(career.clubs).filter((c) => c.id.startsWith('fm27_club_')).length, 201);
   const premier = leagues.find((c) => c.id === 'lg_premier');
   assert.ok(premier);
   assert.equal(premier.teamIds.length, 20);
