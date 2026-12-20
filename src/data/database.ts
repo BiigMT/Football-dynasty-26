@@ -6,6 +6,7 @@ import { REAL_CHAMPIONSHIP_CLUB_TEMPLATES, REAL_CHAMPIONSHIP_FIXTURES } from './
 import { REAL_EUROPE_LEAGUES } from './realEurope';
 import { REAL_ZAMBIA_LEAGUES } from './realZambia';
 import { FM27_PACK_ROWS, FM27_CLUB_ROWS, FM27_COMP_ROWS } from './fm27Packs';
+import { FM27_COMPETITION_ROWS } from './fm27CompetitionNames';
 import type {
   BoardObjective,
   CareerSettings,
@@ -96,16 +97,15 @@ const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
   }
 );
 
-const FM27_IMPORTED_COMPETITIONS: Competition[] = FM27_COMP_ROWS.map(
+const FM27_IMPORTED_COMPETITIONS: Competition[] = FM27_COMPETITION_ROWS.map(
   ([sourceId, name, shortName, country, type]) => {
-    const id = `fm27_comp_${sourceId}`;
     const teamIds = FM27_CLUB_ROWS
       .filter((row) => row[5] === sourceId)
       .map((row) => `fm27_club_${row[0]}`);
     return {
-      id,
+      id: `fm27_comp_${sourceId}`,
       name,
-      shortName: shortName.slice(0, 8),
+      shortName: shortName.slice(0, 16),
       type: type as Competition['type'],
       country,
       teamIds,
@@ -123,7 +123,7 @@ const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG
     type: pack.type,
     country: pack.country,
     teamIds: FM27_CLUB_ROWS
-      .filter((row) => pack.name !== 'Zambian Premier League 2027' && (row[6] === pack.name || row[3] === pack.country))
+      .filter((row) => pack.name !== 'Zambian Premier League 2027' && Array.isArray(row[6]) && row[6].includes(pack.name))
       .map((row) => `fm27_club_${row[0]}`),
     prizePool: 0,
     tier: 3,
