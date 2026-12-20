@@ -756,7 +756,7 @@ const GROUPED_PACK_CONFIG: Record<string, { teams: string[]; groups: Array<{ nam
   },
 };
 
-export const VERIFIED_PACK_COMPETITIONS: Array<{ packName: string; name: string; shortName: string; country: string; type?: 'league' | 'cup' | 'continental' | 'international'; teams?: string[]; groups?: Array<{ name: string; teams: string[]; legs: 1 | 2 }> }> = [
+export const VERIFIED_PACK_COMPETITIONS: Array<{ packName: string; name: string; shortName: string; country: string; type?: 'league' | 'cup' | 'continental' | 'international'; teams?: string[]; groups?: Array<{ name: string; teams: string[]; legs: 1 | 2; columns?: string[][] }> }> = [
   { packName: 'Egyptian League Football Manager 2027', name: 'Egyptian Premier League', shortName: 'EPL', country: 'Egypt' },
   { packName: 'Saudi League & Data Updates 2027', name: 'Saudi Pro League', shortName: 'SPL', country: 'Saudi Arabia' },
   { packName: 'Qatar League & Data Updates 2027', name: 'Qatar Stars League', shortName: 'QSL', country: 'Qatar' },
