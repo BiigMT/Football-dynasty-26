@@ -109,6 +109,7 @@ test('newly researched 2026/27 leagues are present and playable', () => {
     ['Eritrea Division 2027', 14],
     ['British Virgin Premier League 2027', 9],
     ['Crimea League 2027', 7],
+    ['Comoros  Leauge 2027', 3],
     ['Tonga Leauge 2027', 7],
     ['Canada 2027', 8],
     ['Chinese Taipei 2027', 8],
