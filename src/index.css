@@ -242,3 +242,67 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Landscape phone dashboard: fit the match hub into one viewport. */
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 520px) {
+  .fd-home-view {
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(88px, 0.72fr) auto minmax(0, 1.28fr);
+    gap: 8px;
+  }
+
+  .fd-home-view > section:nth-of-type(2) {
+    display: none;
+  }
+
+  .fd-home-view > section:first-of-type {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .fd-home-view > div:nth-of-type(1) {
+    min-height: 0;
+  }
+
+  .fd-home-view > div:nth-of-type(2) {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .fd-home-view > div:nth-of-type(2) > section {
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: 1.1fr 1fr 0.9fr;
+    gap: 12px;
+    padding: 10px;
+    overflow: hidden;
+  }
+
+  .fd-home-view > div:nth-of-type(2) > section > div {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .fd-home-view > section:first-of-type > div {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .fd-home-view > section:first-of-type .font-display {
+    line-height: 0.95;
+  }
+
+  .fd-home-view > div:nth-of-type(1) button {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .fd-home-view > div:nth-of-type(2) > section > div > div.mt-1\.5 {
+    max-height: 100%;
+    overflow: hidden;
+  }
+}
