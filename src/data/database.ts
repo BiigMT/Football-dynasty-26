@@ -788,7 +788,7 @@ export function createNewCareer(
           vision: stat(sourcePlayer.vision, p.attributes.vision),
           crossing: stat(sourcePlayer.crossing, p.attributes.crossing),
           curve: stat(sourcePlayer.curve, p.attributes.curve),
-          tackling: stat(sourcePlayer.standingTackle, p.attributes.tackling),
+          tackling: stat(Math.round((sourcePlayer.standingTackle + sourcePlayer.slidingTackle) / 2), p.attributes.tackling),
           marking: stat(sourcePlayer.defensiveAwareness, p.attributes.marking),
           interceptions: stat(sourcePlayer.interceptions, p.attributes.interceptions),
           defensiveAwareness: stat(sourcePlayer.defensiveAwareness, p.attributes.defensiveAwareness),
@@ -802,14 +802,14 @@ export function createNewCareer(
           ballControl: stat(sourcePlayer.ballControl, p.attributes.ballControl),
           dribbling: stat(sourcePlayer.dribbling, p.attributes.dribbling),
           firstTouch: stat(sourcePlayer.ballControl, p.attributes.firstTouch),
-          balance: stat(sourcePlayer.agility, p.attributes.balance),
+          balance: p.attributes.balance,
           weakFoot: clamp(Number(sourcePlayer.weakFoot) || p.attributes.weakFoot, 1, 5),
           reflexes: stat(sourcePlayer.gkReflexes, p.attributes.reflexes),
           diving: stat(sourcePlayer.gkDiving, p.attributes.diving),
           handling: stat(sourcePlayer.gkHandling, p.attributes.handling),
           gkPositioning: stat(sourcePlayer.gkPositioning, p.attributes.gkPositioning),
           kicking: stat(sourcePlayer.gkKicking, p.attributes.kicking),
-          aerialAbility: stat(sourcePlayer.heading, p.attributes.aerialAbility),
+          aerialAbility: stat(sourcePlayer.jumping, p.attributes.aerialAbility),
         };
         const secondary = String(sourcePlayer.secondaryPosition ?? '') as Position;
         if (SQUAD_POSITIONS.includes(secondary)) p.secondaryPosition = secondary;
