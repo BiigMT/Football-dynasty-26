@@ -13,7 +13,6 @@ import {
 import { quickSimulateFixture } from './matchSim';
 import { FC26_REAL_PLAYERS } from '../data/fc26RealPlayers';
 import { TRANSFERMARKT_REAL_PLAYERS } from '../data/transfermarktRealPlayers';
-import { TRANSFERMARKT_REAL_PLAYERS } from '../data/transfermarktRealPlayers';
 
 test('real FC26 player database populates matched clubs with source identities and ratings', () => {
   const career = createQuickDemoCareer(0);
