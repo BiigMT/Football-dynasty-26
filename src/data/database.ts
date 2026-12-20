@@ -61,14 +61,15 @@ const verifiedPackClubCount = (packName: string) => VERIFIED_PACK_CLUB_ROWS.filt
 
 export const FM27_PACK_CATALOG = FM27_PACK_ROWS.map(([name, country, type, clubCount, competitionCount]) => {
   const verifiedClubs = verifiedPackClubCount(name);
-  const hasVerifiedCompetition = VERIFIED_PACK_COMPETITIONS.some((competition) => competition.packName === name);
+  const verifiedCompetition = VERIFIED_PACK_COMPETITIONS.find((competition) => competition.packName === name);
+  const sourceClubs = FM27_CLUB_ROWS.filter((row) => row[6].includes(name)).length;
   return {
     id: fm27PackId(name),
     name,
     country,
-    type: (hasVerifiedCompetition ? 'league' : type) as Competition['type'],
-    clubCount: hasVerifiedCompetition ? verifiedClubs : clubCount,
-    competitionCount: hasVerifiedCompetition ? Math.max(1, competitionCount) : competitionCount,
+    type: (verifiedCompetition?.type ?? (verifiedCompetition ? 'league' : type)) as Competition['type'],
+    clubCount: verifiedCompetition ? (verifiedClubs || sourceClubs) : clubCount,
+    competitionCount: verifiedCompetition ? Math.max(1, competitionCount) : competitionCount,
   };
 });
 
@@ -149,7 +150,7 @@ export const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG.map((pack
   const verifiedClubIds = REAL_VERIFIED_PACK_CLUB_TEMPLATES.filter((club) => club.leagueId === pack.id).map((club) => club.id);
   return { id: pack.id, name: verifiedLeague?.name ?? pack.name,
     shortName: verifiedLeague?.shortName ?? pack.name.replace(/[^A-Za-z]/g, '').slice(0, 8).toUpperCase(),
-    type: verifiedLeague ? 'league' : pack.type, country: verifiedLeague?.country ?? pack.country,
+    type: verifiedLeague?.type ?? (verifiedLeague ? 'league' : pack.type), country: verifiedLeague?.country ?? pack.country,
     teamIds: [...new Set([...sourceClubIds, ...verifiedClubIds])], prizePool: 0, tier: 2 };
 });
 
