@@ -152,6 +152,16 @@ const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
     "Al Nasr SC": "United Arab Emirates", "Qatar SC": "Qatar", "Al Zawraa SC": "Iraq", "Al Riffa SC": "Bahrain",
     "Al Ettifaq SC": "Saudi Arabia", "Ajman SC": "United Arab Emirates", "Erbil SC": "Iraq", "Kazma SC": "Kuwait",
   },
+  "Asian Champions League 2027": {
+    "Al Ahli Saudi FC": "Saudi Arabia", "Al Ain FC": "United Arab Emirates", "Al Sadd SC": "Qatar", "Esteghlal FC": "Iran",
+    "PFC Neftchi": "Uzbekistan", "Air Force SC": "Iraq", "Al Nassr Club": "Saudi Arabia", "Shabab Al Ahli": "United Arab Emirates",
+    "Al Gharafa SC": "Qatar", "Tractor FC": "Iran", "Al Hilal SFC": "Saudi Arabia", "Al Wasl FC": "United Arab Emirates",
+    "Al Shamal SC": "Qatar", "Al Qadsiah Club": "Saudi Arabia", "Al Ittihad Club": "Saudi Arabia", "Pakhtakor": "Uzbekistan",
+    "Kashima Antlers": "Japan", "Jeonbuk Hyundai Motors FC": "South Korea", "Buriram United": "Thailand", "Shanghai Port FC": "China",
+    "Newcastle Jets FC": "Australia", "Johor Darul Ta'zim": "Malaysia", "Vissel Kobe": "Japan", "Daejeon Hana Citizen": "South Korea",
+    "Port FC": "Thailand", "Beijing FC": "China", "Kashiwa Reysol": "Japan", "FC Pohang Steelers": "South Korea",
+    "Ratchaburi FC": "Thailand", "Kyoto Sanga F.C.": "Japan", "Gamba Osaka": "Japan", "Cong An Ha Noi FC": "Vietnam",
+  },
   "CONCACAF Champions League 2027": {
     "Deportivo Toluca FC": "Mexico", "LD Alajuelense": "Costa Rica", "Mount Pleasant FA": "Jamaica", "Vancouver Whitecaps FC": "Canada",
     "Nashville SC": "United States", "Forge FC": "Canada", "Cavalry FC": "Canada", "Atlético Ottawa": "Canada",
