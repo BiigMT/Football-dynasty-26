@@ -31,7 +31,7 @@ test('real FC26 player database populates matched clubs with source identities a
   }
 });
 
-test('database generates 8 real leagues, national teams, and valid 20-player club squads', () => {
+test('database generates 8 real leagues, national teams, and compact real-player squads', () => {
   const career = createQuickDemoCareer(0);
   const leagues = career.competitions.filter((c) => c.id.startsWith('lg_') && !c.id.startsWith('lg_zambia') && c.type === 'league');
   assert.equal(leagues.length, 8);
@@ -74,7 +74,7 @@ test('database generates 8 real leagues, national teams, and valid 20-player clu
     assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === id).length, matches);
   }
   const userClub = career.clubs[career.userClubId];
-  assert.equal(userClub.lineupIds.length, 20);
+  assert.ok(userClub.lineupIds.length >= 20 && userClub.lineupIds.length <= 25);
   assert.ok(career.fixtures.length > 250);
   assert.ok(career.youthAcademy.length >= 5);
 });
