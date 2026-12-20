@@ -96,7 +96,7 @@ export function TacticsView({ career, mode, onSaveTactics, onAutoPick }: Tactics
   const squadPlayers = lineupIds.map((id) => career.players[id]).filter(Boolean);
 
   return (
-    <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 bg-[#0C1017] border border-white/10 rounded-[2px] divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+    <div className="fd-tactics-view max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 bg-[#0C1017] border border-white/10 rounded-[2px] divide-y lg:divide-y-0 lg:divide-x divide-white/10">
       {/* Interactive Broadcast Pitch */}
       <section className="lg:col-span-7 p-3 sm:p-4 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
