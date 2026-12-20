@@ -108,7 +108,7 @@ const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
   }
 );
 
-const SHARED_COMPETITION_PACK_NAMES = new Set(['Asean Club Championship 2027', 'Gulf Club Champions League 2027', 'CONCACAF Champions League 2027', 'Caribbean Club Shield 2027', 'Asian Champions League 2027']);
+const SHARED_COMPETITION_PACK_NAMES = new Set(['Asean Club Championship 2027', 'Gulf Club Champions League 2027', 'CONCACAF Champions League 2027', 'Caribbean Club Shield 2027', 'Asian Champions League 2027', 'Pakistan 2027']);
 const normalizeClubIdentity = (name: string) => name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 
 const REAL_VERIFIED_PACK_CLUB_TEMPLATES: ClubTemplate[] = VERIFIED_PACK_CLUB_ROWS
