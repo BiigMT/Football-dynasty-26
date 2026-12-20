@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 187 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
-- The other 49 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 188 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
+- The other 48 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -186,6 +186,7 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Central American & Caribbean Games 2027 | CAC Games Men's Football (2026 reference) | 8 | 12 |
 | West Asian Football Federation U23 Championship 2027 | WAFF U23 Championship (2025 reference) | 8 | 4 |
 | Arab Nations Cup 2027 | FIFA Arab Cup (2025 reference) | 16 | 24 |
+| Indian Ocean Island Games 2027 | IOIG Men's Football (2023 reference) | 6 | 6 |
 | Mayotte 2027 | Mayotte Regional 1 Cup Pool | 12 | 4 |
 | Liechtenstein 2027 | Interum FL-Cup | 18 | 2 |
 | Maldives 2027 | Dhivehi Premier League Cup Pool | 10 | 2 |
@@ -564,3 +565,6 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 
 - Arab Nations Cup 2027 pack: uses the latest completed FIFA Arab Cup field (Qatar 2025), with 16 teams across four groups of four. The game schedules the 24 group-stage matches; knockout rounds are not yet modeled. FIFA confirms the 2025 teams and groups; the next FIFA Arab Cup is scheduled for 2029, so this is a historical reference field, not a confirmed 2027 edition. Source: https://www.fifa.com/en/tournaments/mens/arab-cup/qatar-2025/articles/arab-cup-everything-you-need-to-know
+
+
+- Indian Ocean Island Games 2027 pack: the latest published men's football field (Madagascar 2023) had six teams in two groups of three. Group A: Madagascar, Mauritius, Seychelles; Group B: Comoros, Réunion, Mayotte. The game schedules the six group-stage matches; the knockout phase is not yet modeled. Source: https://www.national-football-teams.com/matches/tournament/22/2023/0/Indian_Ocean_Games.html and https://www.africa-press.net/seychelles/all-news/11th-indian-ocean-islands-games-9
