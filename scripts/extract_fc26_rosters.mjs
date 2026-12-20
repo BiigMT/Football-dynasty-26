@@ -35,7 +35,7 @@ console.log(JSON.stringify({
   nations: nations.length,
   editedNames: editedNames.length,
   playerFields: report.playerFields?.length,
-  samplePlayer,
-  sampleTeam,
-  sampleLink,
+  samplePlayer: players[0] ?? null,
+  sampleTeam: teams[0] ?? null,
+  sampleLink: links[0] ?? null,
 }, null, 2));
