@@ -65,6 +65,10 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "gu", country: "Guam", packName: "Guam Soccer League 2027", name: "Guam Soccer League", shortName: "GSL", teams: "Guam Shipyard|Quality Distributors FC|Rovers FC Guam|Strykers FC|Wings FC Guam" },
   { code: "as", country: "American Samoa", packName: "American Samoan Senior League 2027", name: "FFAS Senior League", shortName: "FFAS", teams: "Black Roses|Green Bay Faga'alu|Ilaoa & To'omata|Lion Heart|Pago Youth A|PanSa East|Royal Puma|Utulei Youth|Vaiala Tonga" },
   { code: "ye", country: "Yemen", packName: "Yemen First Division 2027", name: "Yemen League Division 1", shortName: "D1", teams: "Al-Ahli Sana'a|Al-Hilal Al-Sahely Hudayda|Al-Ittihad Ibb|Al-Oruba Zabid|Al-Sha'ab Hadramawt|Al-Sha'ab Ibb|Al-Tadamun Hadramawt|Al-Wahda Sana'a|Al-Yarmuk Al-Rawda Sana'a|Fahman Abyan|Salam Al-Garfa" },
+  { code: "ag", country: "Antigua and Barbuda", packName: "Antigua and Barbuda Premier Division 2027", name: "ABFA Premier Division", shortName: "ABFA", teams: "All Saints United|Freemansville Scorpions|Garden Stars FC|Green City FC|Greenbay Hoppers FC|Grenades FC|Old Road FC|Pigotts SC|Potters Tigers FC|Villa Lions FC" },
+  { code: "kn", country: "Saint Kitts and Nevis", packName: "ST Kitts & Nevis Super League 2027", name: "SKNFA Premier League", shortName: "SKNFA", teams: "United Old Road Jets|Newtown United|Cayon Rockets|St Peters|St Paul's United|Village Superstars|Conaree FC|Dieppe Bay Eagles|Sandy Point|Bath United" },
+  { code: "ws", country: "Samoa", packName: "Samoa League 2027", name: "Samoa National League", shortName: "SNL", teams: "BSL Vaitele Uta SC|Fa'atoia United|Lepea FC|Lupe ole Soaga|Moata'a FC|Moaula FC|Vailima Kiwi FC|Vaipuna SC|Vaivase-tai" },
+  { code: "ai", country: "Anguilla", packName: "Anguilla League 2027", name: "AFA Senior Male League", shortName: "AFA", teams: "Attackers FC|Diamond FC|Doc's United|Eagle Claw FC|East Enders FC|Lymers FC|Roaring Lions|Spartans International|Uprising FC|West End Predators" },
 ] as const;
 
 const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
