@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 95 of the 236 archive packs have verified current club lists, covering 1,332 club rows.
-- The other 141 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 99 of the 236 archive packs have verified current club lists, covering 1,364 club rows.
+- The other 137 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -110,6 +110,10 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | San Marino League 2027 | Campionato Sammarinese | 16 | 240 |
 | Lebanese Premier League 2027 | Lebanese Premier League | 12 | 132 |
 | Nicaraguan Primera Division 2027 | Liga Primera | 10 | 90 |
+| Belize Premier Football League 2027 | Premier League of Belize | 7 | 42 |
+| Guam Soccer League 2027 | Guam Soccer League | 5 | 20 |
+| American Samoan Senior League 2027 | FFAS Senior League | 9 | 72 |
+| Yemen First Division 2027 | Yemen League Division 1 | 11 | 110 |
 
 ### Sources for the 25 latest league additions
 
@@ -254,3 +258,11 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - San Marino: official Federazione Sammarinese Giuoco Calcio 2026/27 match bulletin, listing all 16 teams through the eight matchday fixtures: https://www.fsgc.sm/assets/documents/1477.pdf
 - Lebanon: 2026/27 Lebanese Premier League participant list, reflecting the final 12-team season lineup after the Mabarra withdrawal and Shabab Al Ghazieh replacement: https://www.national-football-teams.com/old/leagues/103/2026_1/Untitled.html and https://www.thesportsdb.com/season/5243-lebanon-premier-league/season/season/2026-2027
 - Nicaragua: 2026/27 Primera División club list: https://www.national-football-teams.com/leagues/133/2026/Nicaragua.html
+
+
+### Sources for four additional verified league additions
+
+- Belize: Premier League of Belize's current 2026/27 opening-season table and club pages: https://plbd1.com/ and https://napolesfc.com/
+- Guam: Guam Football Association's 2026 top-flight league participant listing: https://www.national-football-teams.com/old/leagues/76/2026_2/Guam_Soccer_League.html
+- American Samoa: 2026 FFAS Senior League participant list: https://www.national-football-teams.com/leagues/4/2026_2/American_Samoa.html
+- Yemen: 2026/27 Division 1 club list: https://www.national-football-teams.com/old/leagues/206/2026_1/Untitled_10.html
