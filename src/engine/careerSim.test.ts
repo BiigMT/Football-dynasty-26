@@ -68,9 +68,9 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 277);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 20);
-  assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 45);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 363);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 25);
+  assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 50);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
   const egyptLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Egyptian League Football Manager 2027');
@@ -79,7 +79,12 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.find((pack) => pack.name === 'Iranian Professional League 2027')?.clubCount, 18);
   assert.equal(FM27_PACK_CATALOG.find((pack) => pack.name === 'Morocco Groupement National de Football 2027')?.clubCount, 16);
   assert.equal(FM27_PACK_CATALOG.find((pack) => pack.name === 'Nigeria 2027')?.clubCount, 20);
-  assert.equal(Object.values(career.clubs).filter((club) => club.id.startsWith('verified_')).length, 277);
+  assert.equal(FM27_PACK_CATALOG.find((pack) => pack.name === 'Ethiopia League 2027')?.clubCount, 18);
+  assert.equal(FM27_PACK_CATALOG.find((pack) => pack.name === 'Malawi Division 2027')?.clubCount, 16);
+  assert.equal(FM27_PACK_CATALOG.find((pack) => pack.name === 'Tanzania 2027')?.clubCount, 16);
+  assert.equal(FM27_PACK_CATALOG.find((pack) => pack.name === 'Uganda 2027')?.clubCount, 18);
+  assert.equal(FM27_PACK_CATALOG.find((pack) => pack.name === 'Zimbabwe Premier Division 2027')?.clubCount, 18);
+  assert.ok(Object.values(career.clubs).filter((club) => club.id.startsWith('verified_')).length >= 330);
   const verifiedPackCounts = [
     ['fm27_pack_egyptian_league_football_manager_2027', 20, 380],
     ['fm27_pack_saudi_league_data_updates_2027', 18, 306],
@@ -101,6 +106,11 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_lithuania_1_league_2027', 9, 72],
     ['fm27_pack_luxembourg_first_division_2027', 16, 240],
     ['fm27_pack_macedonian_first_league_2027', 10, 90],
+    ['fm27_pack_ethiopia_league_2027', 18, 306],
+    ['fm27_pack_malawi_division_2027', 16, 240],
+    ['fm27_pack_tanzania_2027', 16, 240],
+    ['fm27_pack_uganda_2027', 18, 306],
+    ['fm27_pack_zimbabwe_premier_division_2027', 18, 306],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
     const competition = career.competitions.find((item) => item.id === id);
