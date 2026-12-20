@@ -645,7 +645,8 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
       const sourceLeague = REAL_EUROPE_LEAGUES.find((league) => league.id === comp.id)!;
       fixtures.push(...sourceLeague.fixtures.map((fixture) => ({ id: fixture.id, competitionId: comp.id, competitionName: comp.name, round: `Matchday ${fixture.matchday}`, matchday: fixture.matchday, date: fixture.date, homeClubId: fixture.homeClubId, awayClubId: fixture.awayClubId, played: false })));
     } else if (comp.type === 'league') {
-      fixtures.push(...generateRoundRobinFixtures(comp.id, comp.name, comp.teamIds, leagueStart, 7));
+      const competitionStart = comp.id.startsWith('lg_zambia_stream_') && seasonStart === '2026-08-08' ? '2026-10-03' : leagueStart;
+      fixtures.push(...generateRoundRobinFixtures(comp.id, comp.name, comp.teamIds, competitionStart, 7));
     } else if (comp.id === 'cup_champions') {
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 24)));
     } else if (comp.id === 'cup_europa') {
