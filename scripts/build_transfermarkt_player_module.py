@@ -188,8 +188,12 @@ content=(
 )
 (ROOT/"src/data/transfermarktRealPlayers.ts").write_text(content,encoding="utf-8")
 print(json.dumps({
+    "gameClubCount":len(game_clubs),
+    "gameClubSamples":game_clubs[:12],
     "transfermarktClubs":len(club_candidates),
     "matchedGameClubs":len({row["gameClubName"] for row in result}),
+    "matchedClubNames":sorted({row["gameClubName"] for row in result}),
+    "transfermarktClubSamples":[{"name":row.get("name"),"country":competitions.get(row.get("domestic_competition_id",""),""),"last_season":row.get("last_season")} for row in clubs[:12]],
     "players":len(result),
     "moduleBytes":len(content.encode()),
     "compressedBytes":len(packed),
