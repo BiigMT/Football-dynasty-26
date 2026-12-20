@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 121 of the 236 archive packs have verified current club lists, covering 1,591 club rows.
-- The other 115 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 123 of the 236 archive packs have verified current club lists, covering 1,652 club rows.
+- The other 113 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -135,7 +135,9 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Turks and Caicos Islands Premier League 2027 | TCIFA Premier League | 8 | 56 |
 | Puerto Rico Soccer League 2027 | Liga Puerto Rico Pro | 9 | 72 |
 | Guadeloupe Division D'Honneur 2027 | Regional 1 | 14 | 182 |
-| Eq. Guinea First Division 2027 | LIFGE Primera Division | 24 | 552 |
+| Eq. Guinea First Division 2027 | LIFGE Primera Division | 24 | 276 |
+| Libya League & Data Updates 2027 | Libyan Premier League | 28 | 378 |
+| Sudan Premier League 2027 | Sudani Premier League | 33 | 528 |
 
 ### Sources for the 25 latest league additions
 
@@ -339,3 +341,10 @@ The following league memberships are based on published 2026/27 or 2026 season c
 
 - LIFGE / FEGUIFUT's official 2026/27 Primera División participants and team list: https://www.lifge.com/ and https://www.mialsport.com/competicion.php?id=1&season=1&view=equipos
 - Note: the federation competition has Insular and Continental regional phases followed by a national liguilla. The current game data has the verified club pool but its generic league scheduler does not yet reproduce that regional phase structure.
+
+
+### Sources for Libya and Sudan club pools
+
+- Libya: 2026/27 Libyan Premier League 28-club participant list and federation-approved two-group format: https://tribuna.com/en/league/libyan-premier-league/fixtures/ and https://libyaobserver.ly/sports/libyan-football-federation-approves-premier-league-format-new-season
+- Sudan: 2026/27 Sudani Premier League 33-club participant list: https://www.scorestv.com/en/league/sudanese-premier-league-1099/teams and https://www.sudanews.sd/en/story/26232
+- Both competitions are currently represented with a single-leg combined fixture schedule in-game. Their official group-stage and final-stage formats are not yet modeled.
