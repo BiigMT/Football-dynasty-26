@@ -150,6 +150,12 @@ test('verified cup packs retain cup type and all participants', () => {
     ['fm27_pack_mayotte_2027', 12],
     ['fm27_pack_liechtenstein_2027', 18],
     ['fm27_pack_maldives_2027', 10],
+    ['fm27_pack_vanuatu_2027', 8],
+    ['fm27_pack_el_salvador_primera_2027', 12],
+    ['fm27_pack_french_guiana_championnat_2027', 12],
+    ['fm27_pack_turkmenistan_2027', 8],
+    ['fm27_pack_bonaire_kampionato_2027', 10],
+    ['fm27_pack_curacao_kampionato_liga_2027', 10],
   ] as const;
   for (const [id, expectedTeams] of cups) {
     const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === id);
