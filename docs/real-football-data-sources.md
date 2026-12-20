@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 130 of the 236 archive packs have verified current club lists, covering 1,728 club rows.
-- The other 106 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 131 of the 236 archive packs have verified current club lists, covering 1,740 club rows.
+- The other 105 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -145,6 +145,7 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Sri Lankan Football Premier League 2027 | Sri Lanka Premier League | 9 | 72 |
 | Tahiti First Division 2027 | Tahiti Ligue 1 | 17 | 272 |
 | North Korean Premier Football League 2027 | DPR Korea Premier Football League | 12 | 132 |
+| Tajikistan High League 2027 | Ligai Olii | 12 | 132 |
 
 ### Sources for the 25 latest league additions
 
@@ -371,3 +372,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Tahiti: Fédération Tahitienne de Football's official 2026/27 senior men's championship regulations, Annex 3, listing 17 participants: https://www.ftf.pf/cms/wp-content/uploads/2026/09/Reglements-generaux-saison-2026-2027-annexe-3-Reglement-Championnats-seniors-hommes-de-Tahiti.pdf
 - North Korea: 2025/26 DPR Korea Premier Football League 12-club participant list: https://en.wikipedia.org/wiki/2025%E2%80%9326_DPR_Korea_Premier_Football_League
 - Note: the New Caledonia, Tahiti and North Korea competitions have special multi-stage/points formats that are not fully modeled by the current generic round-robin scheduler.
+
+
+### Source for Tajikistan 2027 addition
+
+- Tajikistan Football Federation's 2027 league lineup, including Khulbuk's direct promotion and Sardor's successful playoff retention: https://t.me/s/fft_official?q=%23TajikistanFootballLeague and https://eurasia.football/en/news-en/tajikistan-proposes-5-march-start-for-2027-league-and-retained-foreign-player-limits/
