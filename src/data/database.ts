@@ -131,6 +131,8 @@ const NATIONAL_TEAM_PACK_IDS: Record<string, string> = {
   "Indonesia U19": "nat_idn_u19", "Timor-Leste U19": "nat_tls_u19", "Myanmar U19": "nat_mmr_u19", "Vietnam U19": "nat_vie_u19",
   "Thailand U19": "nat_tha_u19", "Malaysia U19": "nat_mys_u19", "Singapore U19": "nat_sgp_u19", "Brunei U19": "nat_brn_u19",
   "Australia U19": "nat_aus_u19", "Cambodia U19": "nat_khm_u19", "Philippines U19": "nat_phl_u19",
+  "Afghanistan U20": "nat_afg_u20", "Kyrgyzstan U20": "nat_kgz_u20", "Tajikistan U20": "nat_tjk_u20",
+  "Turkmenistan U20": "nat_tkm_u20", "Uzbekistan U20": "nat_uzb_u20",
 };
 const normalizeClubIdentity = (name: string) => name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 
@@ -327,6 +329,11 @@ export const CLUB_TEMPLATES: ClubTemplate[] = [
   { id: 'nat_aus_u19', name: 'Australia U19', shortName: 'AUS U19', country: 'Australia', city: 'Sydney', stadiumName: 'Stadium Australia', capacity: 83500, leagueId: 'cup_world', category: 'national', rep: 77, primary: '#16A34A', secondary: '#FACC15', accent: '#FFFFFF', pattern: 'stripes', budget: 0, wage: 0, formation: '4-3-3', preset: 'High Press' },
   { id: 'nat_khm_u19', name: 'Cambodia U19', shortName: 'CAM U19', country: 'Cambodia', city: 'Phnom Penh', stadiumName: 'Morodok Techo National Stadium', capacity: 60000, leagueId: 'cup_world', category: 'national', rep: 50, primary: '#1D4ED8', secondary: '#DC2626', accent: '#FFFFFF', pattern: 'stripes', budget: 0, wage: 0, formation: '4-4-2', preset: 'Direct Football' },
   { id: 'nat_phl_u19', name: 'Philippines U19', shortName: 'PHI U19', country: 'Philippines', city: 'Manila', stadiumName: 'Rizal Memorial Stadium', capacity: 12000, leagueId: 'cup_world', category: 'national', rep: 52, primary: '#1D4ED8', secondary: '#DC2626', accent: '#FFFFFF', pattern: 'halves', budget: 0, wage: 0, formation: '4-2-3-1', preset: 'Direct Football' },
+  { id: 'nat_afg_u20', name: 'Afghanistan U20', shortName: 'AFG U20', country: 'Afghanistan', city: 'Kabul', stadiumName: 'National Stadium', capacity: 25000, leagueId: 'cup_world', category: 'national', rep: 54, primary: '#000000', secondary: '#DC2626', accent: '#16A34A', pattern: 'stripes', budget: 0, wage: 0, formation: '4-4-2', preset: 'Counterattack' },
+  { id: 'nat_kgz_u20', name: 'Kyrgyzstan U20', shortName: 'KGZ U20', country: 'Kyrgyzstan', city: 'Bishkek', stadiumName: 'Dolen Omurzakov Stadium', capacity: 23000, leagueId: 'cup_world', category: 'national', rep: 59, primary: '#DC2626', secondary: '#FACC15', accent: '#DC2626', pattern: 'halves', budget: 0, wage: 0, formation: '4-3-3', preset: 'Direct Football' },
+  { id: 'nat_tjk_u20', name: 'Tajikistan U20', shortName: 'TJK U20', country: 'Tajikistan', city: 'Dushanbe', stadiumName: 'Central Republican Stadium', capacity: 24000, leagueId: 'cup_world', category: 'national', rep: 60, primary: '#DC2626', secondary: '#FFFFFF', accent: '#16A34A', pattern: 'stripes', budget: 0, wage: 0, formation: '4-3-3', preset: 'Possession' },
+  { id: 'nat_tkm_u20', name: 'Turkmenistan U20', shortName: 'TKM U20', country: 'Turkmenistan', city: 'Ashgabat', stadiumName: 'Ashgabat Stadium', capacity: 45000, leagueId: 'cup_world', category: 'national', rep: 57, primary: '#16A34A', secondary: '#FFFFFF', accent: '#DC2626', pattern: 'halves', budget: 0, wage: 0, formation: '4-4-2', preset: 'Direct Football' },
+  { id: 'nat_uzb_u20', name: 'Uzbekistan U20', shortName: 'UZB U20', country: 'Uzbekistan', city: 'Tashkent', stadiumName: 'Pakhtakor Central Stadium', capacity: 35000, leagueId: 'cup_world', category: 'national', rep: 69, primary: '#1D4ED8', secondary: '#FFFFFF', accent: '#16A34A', pattern: 'stripes', budget: 0, wage: 0, formation: '4-3-3', preset: 'Possession' },
   ...REAL_EPL_CLUB_TEMPLATES,
   ...REAL_CHAMPIONSHIP_CLUB_TEMPLATES,
   ...REAL_EUROPE_LEAGUES.flatMap((league) => league.clubs),
