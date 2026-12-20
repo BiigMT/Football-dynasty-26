@@ -742,7 +742,8 @@ export function createNewCareer(
     for (let i = 0; i < squadSize; i++) {
       const sourcePlayer = squadRows?.[i];
       const sourcePosition = String(sourcePlayer?.position ?? SQUAD_POSITIONS[i]) as Position;
-      const pos = (SQUAD_POSITIONS.includes(sourcePosition) ? sourcePosition : SQUAD_POSITIONS[i]) as Position;
+      const fallbackPosition = SQUAD_POSITIONS[i % SQUAD_POSITIONS.length];
+      const pos = (SQUAD_POSITIONS.includes(sourcePosition) ? sourcePosition : sourcePosition === 'RM' ? 'RW' : sourcePosition === 'RWB' ? 'RB' : sourcePosition === 'LWB' ? 'LB' : fallbackPosition) as Position;
       const tierOffset = i < 11 ? rng.int(-1, 5) : i < 17 ? rng.int(-6, 1) : rng.int(-10, -2);
       const sourceNumber = Number(sourcePlayer?.jerseyNumber ?? 0);
       const jerseyNumber = sourceNumber >= 1 && sourceNumber <= 99 && !usedNums.has(sourceNumber)
