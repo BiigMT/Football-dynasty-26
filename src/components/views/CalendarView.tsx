@@ -74,7 +74,7 @@ export function CalendarView({
   return (
     <div className="space-y-5 max-w-[1400px] mx-auto">
       {/* Control Strip */}
-      <section className="bg-[#0C1017] border border-white/10 rounded-[2px] px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <section className="bg-[#0C1017] border border-white/10 rounded-[2px] px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
         <div>
           <div className="text-[11px] uppercase tracking-[0.18em] text-slate-400 font-semibold flex items-center gap-2">
             <CalendarIcon className="w-3.5 h-3.5 text-[#14D392]" strokeWidth={1.75} />
