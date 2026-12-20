@@ -85,6 +85,7 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "tv", country: "Tuvalu", packName: "Tuvalu Division 2027", name: "Tuvalu A-Division", shortName: "A-Div", teams: "Lakena United|Manu Laeva|FC Ha'apai United|Nauti|Tamanuku|Tofaga|Vaoloa|Niutao" },
   { code: "tc", country: "Turks and Caicos Islands", packName: "Turks and Caicos Islands Premier League 2027", name: "TCIFA Premier League", shortName: "TCIFA", teams: "Academy Realists FC|Forbes Academy|Teachers FC|Beaches FC|Swasharks FC|Cheshire Hall FC|Young Strikers|Provo United SC" },
   { code: "pr", country: "Puerto Rico", packName: "Puerto Rico Soccer League 2027", name: "Liga Puerto Rico Pro", shortName: "LPR", teams: "Academia Quintana|Caguas Sporting FC|DS Edusoccer Puerto Rico|EF Taurinos de Cayey|Guaynabo FC|Metropolitan FA|Ponce FC|Puerto Rico Surf SC|San Juan FC" },
+  { code: "gp", country: "Guadeloupe", packName: "Guadeloupe Division D'Honneur 2027", name: "Regional 1", shortName: "R1", teams: "AS Le Gosier|AS Le Moule|ASG Juventus de Sainte-Anne|Arsenal Club Petit-Bourg|CERFA FC|Dynamo Le Moule|Etoile de Morne-a-l'Eau|Jeunesse Evolution FC|La Gauloise|Racing Club|Siroco Les Abymes|Sporting Club Baie-Mahault|Vieux-Habitants|CS Le Moule" },
 ] as const;
 
 const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
