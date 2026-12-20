@@ -98,6 +98,8 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "kp", country: "North Korea", packName: "North Korean Premier Football League 2027", name: "DPR Korea Premier Football League", shortName: "DPRK", teams: "April 25 SC|Ryomyong|Sobaeksu|Rimyongsu|Hwaebul|Amrokkang|Kigwancha|Jebi|Wolmido|Pyongyang|Kyonggongopsong|Sonbong" },
   { code: "tj", country: "Tajikistan", packName: "Tajikistan High League 2027", name: "Ligai Olii", shortName: "LO", teams: "Istiklol|Vakhsh|CSKA Dushanbe|Ravshan|Khujand|Eskhata|Regar-TadAZ|Barkchi|Khosilot|Parvoz|Khulbuk|Sardor" },
   { code: "er", country: "Eritrea", packName: "Eritrea Division 2027", name: "Eritrean Club Championship", shortName: "ECC", teams: "Red Sea|Denden|Anseba|Al-Nasr|Senafe|Cemento|Dankalia|Agordat|Adulis|Dekemhare|Al-Hilal|LaSalle|May Adkemom|Al-Tahrir" },
+  { code: "vg", country: "British Virgin Islands", packName: "British Virgin Premier League 2027", name: "BVIFA National Football League", shortName: "BVIFA", teams: "Islanders FC|Lion Heart FC|Old Madrid|One Love United|Panthers FC|Rebels FC|Sugar Boys|The Wolues FC|Virgin Gorda United" },
+  { code: "cr", country: "Crimea", packName: "Crimea League 2027", name: "CFU Premier League", shortName: "CFU", teams: "Tavriya Simferopol|MFC Yalta|FC Qamaci|MAK|Ocean Kerch|Sparta-KT|FC Theodosia" },
 ] as const;
 
 const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
