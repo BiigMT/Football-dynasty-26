@@ -119,6 +119,9 @@ const ADDITIONAL_VERIFIED_PACKS = [
 const ADDITIONAL_VERIFIED_CUP_PACKS = [
   { code: "abcs", country: "International", packName: "ABCS Tournament 2027", name: "ABCS Tournament", shortName: "ABCS", type: "cup" as const, teams: "Anguilla Football Association Development Team|Lymers|ASV Black Eagles|ASV Buru|Dakota|Estrella|La Fama|RCA|SV Britannia" },
   { code: "vi", country: "United States Virgin Islands", packName: "US Virgin Islands FA Club Championship 2027", name: "USVIF National Club Championship", shortName: "USVIF", type: "cup" as const, teams: "Rovers FC Christiansted|Helenites SC Grove Place|La Raza FC Charlotte Amalie|New Vibes Charlotte Amalie" },
+  { code: "yt", country: "Mayotte", packName: "Mayotte 2027", name: "Mayotte Regional 1 Cup Pool", shortName: "R1", type: "cup" as const, teams: "Bandrele FC|AS Rosador|ACSJ M'liha|FC Mtsapere|AJM Jumeaux M'zoisia|Esperance d'Iloni|Diables Noirs de Combani|UCS Sada|FC Sohoa|AS Sada|Etincelles Hamjago|ASC Abeilles de Mtsamboro" },
+  { code: "li", country: "Liechtenstein", packName: "Liechtenstein 2027", name: "Interum FL-Cup", shortName: "FL-Cup", type: "cup" as const, teams: "FC Triesen 2|FC Vaduz 3|FC Triesen 1|FC Vaduz 2|FC Balzers 2|USV Eschen/Mauren 3|FC Balzers 3|FC Schaan 2|USV Eschen/Mauren 2|FC Triesenberg 1|FC Triesenberg 2|FC Ruggell 2|FC Ruggell 3|FC Schaan 1|FC Vaduz 1|FC Balzers 1|USV Eschen/Mauren 1|FC Ruggell 1" },
+  { code: "mv", country: "Maldives", packName: "Maldives 2027", name: "Dhivehi Premier League Cup Pool", shortName: "DPL", type: "cup" as const, teams: "Victory Sports Club|Maziya SRC|New Radiant SC|Odi Sports Club|Biss Buru SC|Club Eagles|Buru Sports Club|Dhidhdhoo Sports|TC Sports Club|Gadhdhoo RC" },
 ] as const;
 
 const additionalClubRows = [...ADDITIONAL_VERIFIED_PACKS, ...ADDITIONAL_VERIFIED_CUP_PACKS].flatMap((league) => league.teams.split('|').map((name, index) => ({
