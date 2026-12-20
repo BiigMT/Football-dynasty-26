@@ -107,6 +107,8 @@ test('newly researched 2026/27 leagues are present and playable', () => {
     ['North Korean Premier Football League 2027', 12],
     ['Tajikistan High League 2027', 12],
     ['Eritrea Division 2027', 14],
+    ['British Virgin Premier League 2027', 9],
+    ['Crimea League 2027', 7],
   ] as const;
   for (const [name, clubCount] of expected) {
     assert.ok(FM27_PACK_ROWS.some((row) => row[0] === name), `Archive catalogue is missing ${name}`);
