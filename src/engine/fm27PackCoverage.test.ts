@@ -125,3 +125,10 @@ test('newly researched 2026/27 leagues are present and playable', () => {
     assert.equal(new Set(competition.teamIds).size, clubCount, `${name} must not contain duplicate clubs`);
   }
 });
+
+test('ABCS cup exposes all nine archive-linked clubs', () => {
+  const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === 'fm27_pack_abcs_tournament_2027');
+  assert.ok(competition, 'ABCS Tournament pack must be present');
+  assert.equal(competition.type, 'cup');
+  assert.equal(competition.teamIds.length, 9);
+});
