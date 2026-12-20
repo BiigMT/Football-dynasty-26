@@ -731,7 +731,7 @@ export const VERIFIED_PACK_CLUB_ROWS = [
 ...additionalClubRows,
 ] as const;
 
-const GROUPED_PACK_CONFIG: Record<string, { teams: string[]; groups: Array<{ name: string; teams: string[]; legs: 1 | 2 }> }> = {
+const GROUPED_PACK_CONFIG: Record<string, { teams: string[]; groups: Array<{ name: string; teams: string[]; legs: 1 | 2; columns?: string[][] }> }> = {
   "Asean Club Championship 2027": {
     teams: ["Buriram United", "Ratchaburi FC", "Kuching City FC", "Tampines Rovers FC", "Ho Chi Minh City Police FC", "Borneo FC Samarinda", "Manila Digger FC", "Port FC", "Johor Darul Ta'zim FC", "Lion City Sailors FC", "Cong An Ha Noi FC", "Preah Khan Reach Svay Rieng FC", "Persib Bandung", "Shan United FC"],
     groups: [
