@@ -39,6 +39,8 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "mr", country: "Mauritania", packName: "Mauritania Division 2027", name: "Super D1", shortName: "SD1", teams: "AC Douane|Armee|Chemal FC|Gendrim|Kaedi FC|Kedia|N'Zidane FC|FC Nouadhibou|Nouakchott Academie|Nouakchott King's|Police|Pompiers|SNIM|Tevragh-Zeina" },
   { code: "gn", country: "Guinea", packName: "Guinea League 2027", name: "Guinea Ligue 1", shortName: "GL1", teams: "AS Kaloum Star|AS Mineurs Sangaredi|ASFAG Conakry|Ashanti GB Siguiri|Club Industriel Kamsar|Guinee Foot Elite|Hafia FC|Horoya AC|Loubha Temele|Milo FC Kankan|RCC Kamsar|Renaissance Conakry|Wakriya AC" },
   { code: "ml", country: "Mali", packName: "Mali Premier Division 2027", name: "Mali Ligue 1", shortName: "ML1", teams: "Afrique Football Elite|AS Kayes|AS Real Bamako|AS Bakaridjan|Binga FC|US Bougouba|CS Bamako|Derby Academie|Djoliba AC|FC Diarra|AS Korofina|Stade Malien|US Bougouni|USFAS Bamako|Onze Createurs" },
+  { code: "kg", country: "Kyrgyzstan", packName: "Kyrgyzstani League 2027", name: "Kyrgyz Higher League", shortName: "KHL", teams: "Abdysh-Ata|Asia|Asiagol|Alai|Alga|Bars|Bishkek City|Dordoi|Ilbirs|Kyrgyzaltyn|Muras United|Neftchi|OshMU|Talant|Toktogul|Ozgon" },
+  { code: "la", country: "Laos", packName: "Laos Premier League 2027", name: "Pepsi Lao League 1", shortName: "LL1", teams: "Army|BIS|Champasak HALG Avenir|Ezra|Chanthabouly Pinkeo Pakse|Luang Prabang FC|Mazda GB|Namtha United|Oudomxay Entremets|Salavan United|Savannakhet" },
 ] as const;
 
 const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
