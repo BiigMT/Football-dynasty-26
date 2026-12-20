@@ -175,3 +175,9 @@ test('verified cup packs retain cup type and all participants', () => {
     assert.equal(competition.teamIds.length, expectedTeams);
   }
 });
+
+test('Macedonian First League pack has ten official 2026/27 clubs', () => {
+  const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === 'fm27_pack_macedonian_first_league_2027');
+  assert.ok(competition, 'Macedonian First League pack must be playable');
+  assert.equal(competition.teamIds.length, 10);
+});
