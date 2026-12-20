@@ -207,6 +207,32 @@ const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
     teams: ["Estonia U21", "Latvia U21", "Lithuania U21"],
     groups: [{ name: "League Stage", legs: 1 as const, teams: ["Estonia U21", "Latvia U21", "Lithuania U21"] }],
   },
+  {
+    packName: "South East Asian Under 23 Championship 2027",
+    name: "ASEAN U23 Championship",
+    shortName: "ASEAN U23",
+    country: "International",
+    type: "international" as const,
+    teams: ["Indonesia U23", "Malaysia U23", "Philippines U23", "Brunei U23", "Vietnam U23", "Cambodia U23", "Laos U23", "Thailand U23", "Myanmar U23", "Timor-Leste U23"],
+    groups: [
+      { name: "Group A", legs: 1 as const, teams: ["Indonesia U23", "Malaysia U23", "Philippines U23", "Brunei U23"] },
+      { name: "Group B", legs: 1 as const, teams: ["Vietnam U23", "Cambodia U23", "Laos U23"] },
+      { name: "Group C", legs: 1 as const, teams: ["Thailand U23", "Myanmar U23", "Timor-Leste U23"] },
+    ],
+  },
+  {
+    packName: "South East Asian Under 19 Championship 2027",
+    name: "ASEAN U19 Championship",
+    shortName: "ASEAN U19",
+    country: "International",
+    type: "international" as const,
+    teams: ["Indonesia U19", "Timor-Leste U19", "Myanmar U19", "Vietnam U19", "Thailand U19", "Malaysia U19", "Singapore U19", "Brunei U19", "Australia U19", "Cambodia U19", "Philippines U19"],
+    groups: [
+      { name: "Group A", legs: 1 as const, teams: ["Indonesia U19", "Timor-Leste U19", "Myanmar U19", "Vietnam U19"] },
+      { name: "Group B", legs: 1 as const, teams: ["Thailand U19", "Malaysia U19", "Singapore U19", "Brunei U19"] },
+      { name: "Group C", legs: 1 as const, teams: ["Australia U19", "Cambodia U19", "Philippines U19"] },
+    ],
+  },
 ];
 
 const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
