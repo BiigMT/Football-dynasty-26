@@ -272,3 +272,10 @@ test('WAFF U23 pack resolves eight national-team participants', () => {
   assert.equal(competition.teamIds.length, 8);
   assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
 });
+
+test('Arab Nations Cup pack resolves all 16 national-team participants', () => {
+  const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === 'fm27_pack_arab_nations_cup_2027');
+  assert.ok(competition, 'Arab Nations Cup pack must be playable');
+  assert.equal(competition.teamIds.length, 16);
+  assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
+});
