@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 99 of the 236 archive packs have verified current club lists, covering 1,364 club rows.
-- The other 137 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 103 of the 236 archive packs have verified current club lists, covering 1,403 club rows.
+- The other 133 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -114,6 +114,10 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Guam Soccer League 2027 | Guam Soccer League | 5 | 20 |
 | American Samoan Senior League 2027 | FFAS Senior League | 9 | 72 |
 | Yemen First Division 2027 | Yemen League Division 1 | 11 | 110 |
+| Antigua and Barbuda Premier Division 2027 | ABFA Premier Division | 10 | 90 |
+| ST Kitts & Nevis Super League 2027 | SKNFA Premier League | 10 | 90 |
+| Samoa League 2027 | Samoa National League | 9 | 72 |
+| Anguilla League 2027 | AFA Senior Male League | 10 | 90 |
 
 ### Sources for the 25 latest league additions
 
@@ -266,3 +270,11 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Guam: Guam Football Association's 2026 top-flight league participant listing: https://www.national-football-teams.com/old/leagues/76/2026_2/Guam_Soccer_League.html
 - American Samoa: 2026 FFAS Senior League participant list: https://www.national-football-teams.com/leagues/4/2026_2/American_Samoa.html
 - Yemen: 2026/27 Division 1 club list: https://www.national-football-teams.com/old/leagues/206/2026_1/Untitled_10.html
+
+
+### Sources for four additional verified league additions
+
+- Antigua and Barbuda: Antigua and Barbuda Football Association official 2026/27 club directory, listing all ten Premier Division clubs: https://abfafootball.com/teams
+- St Kitts and Nevis: SKNFA's 2025/26 final ten-club Premier League participant list and current 2026/27 competition updates: https://sknfa.com/sknfa-confirms-disbursement-of-2025-2026-prize-monies-to-all-clubs/ and https://sknfa.com/2026/
+- Samoa: 2026 Samoa National League participant list: https://www.national-football-teams.com/leagues/158/2026_2/Samoa.html
+- Anguilla: 2026 AFA Senior Male League ten-club participant list: https://www.national-football-teams.com/leagues/7/2026/Anguilla.html
