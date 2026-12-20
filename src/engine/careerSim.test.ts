@@ -22,7 +22,7 @@ test('real FC26 player database populates matched clubs with source identities a
   assert.ok(importedPlayers.length > 3000, `expected 3,000+ real player identities, found ${importedPlayers.length}`);
   assert.ok(importedPlayers.every((player) => player.overall >= 40 && player.overall <= 99));
   for (const clubName of new Set(FC26_REAL_PLAYERS.map((player) => player.gameClubName))) {
-    const matchingClubs = Object.values(career.clubs).filter((club) => club.name === clubName);
+    const matchingClubs = Object.values(career.clubs).filter((club) => club.name.trim() === clubName);
     assert.ok(matchingClubs.length > 0, `missing game club for real roster: ${clubName}`);
     for (const club of matchingClubs) {
       const realSquad = Object.values(career.players).filter((player) => player.clubId === club.id && sourceNames.has(player.name));
