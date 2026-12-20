@@ -128,7 +128,7 @@ export function TransfersView({
   const sellerClub = negotiating?.clubId ? career.clubs[negotiating.clubId] : null;
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-2.5">
+    <div className="fd-transfers-view max-w-[1400px] mx-auto space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1 bg-[#0C1017] border border-white/10 rounded-[2px] p-1 overflow-x-auto">
           {[
