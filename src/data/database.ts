@@ -507,7 +507,8 @@ function generateRoundRobinFixtures(
   compName: string,
   teamIds: string[],
   startDate: string,
-  spacingDays: number
+  spacingDays: number,
+  legs = 2
 ): Fixture[] {
   const teams = [...teamIds];
   if (teams.length % 2 !== 0) teams.push('BYE');
@@ -518,7 +519,7 @@ function generateRoundRobinFixtures(
   const rot = teams.slice(1);
   let fxIdx = 1;
 
-  for (let leg = 0; leg < 2; leg++) {
+  for (let leg = 0; leg < legs; leg++) {
     for (let r = 0; r < rounds; r++) {
       const md = leg * rounds + r + 1;
       const date = addDays(startDate, (md - 1) * spacingDays);
@@ -663,7 +664,9 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
       fixtures.push(...sourceLeague.fixtures.map((fixture) => ({ id: fixture.id, competitionId: comp.id, competitionName: comp.name, round: `Matchday ${fixture.matchday}`, matchday: fixture.matchday, date: fixture.date, homeClubId: fixture.homeClubId, awayClubId: fixture.awayClubId, played: false })));
     } else if (comp.type === 'league') {
       const competitionStart = comp.id.startsWith('lg_zambia_stream_') && seasonStart === '2026-08-08' ? '2026-10-03' : leagueStart;
-      fixtures.push(...generateRoundRobinFixtures(comp.id, comp.name, comp.teamIds, competitionStart, 7));
+      // ANFA's 2026 National League regulations specify one meeting per opponent (17 clubs, 136 matches).
+      const legs = comp.id === 'fm27_pack_nepal_a_division_league_2027' ? 1 : 2;
+      fixtures.push(...generateRoundRobinFixtures(comp.id, comp.name, comp.teamIds, competitionStart, 7, legs));
     } else if (comp.id === 'cup_champions') {
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 24)));
     } else if (comp.id === 'cup_europa') {
