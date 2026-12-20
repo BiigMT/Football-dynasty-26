@@ -116,6 +116,9 @@ test('newly researched 2026/27 leagues are present and playable', () => {
     ['Papua Nueva Guinea 2027', 9],
     ['Bhutan Thimphu A Division 2027', 10],
     ['Afghanistan Premier League 2027', 10],
+    ['Congo Leauge 2027', 14],
+    ['Swaziland Division 2027', 16],
+    ['Mauritius Division 2027', 10],
   ] as const;
   for (const [name, clubCount] of expected) {
     assert.ok(FM27_PACK_ROWS.some((row) => row[0] === name), `Archive catalogue is missing ${name}`);
