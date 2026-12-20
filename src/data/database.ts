@@ -108,7 +108,7 @@ const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
   }
 );
 
-const SHARED_COMPETITION_PACK_NAMES = new Set(['Asean Club Championship 2027', 'Gulf Club Champions League 2027', 'CONCACAF Champions League 2027', 'Caribbean Club Shield 2027', 'Asian Champions League 2027', 'Pakistan 2027', 'Dominican Rep. Liga Dominicana  2027', 'Bosnia and Herzegovina Leauge 2027', 'Gulf Cup of Nations 2027', 'Gulf Cup of Nations U23 2027', 'Gulf Cup of Nations U19 2027']);
+const SHARED_COMPETITION_PACK_NAMES = new Set(['Asean Club Championship 2027', 'Gulf Club Champions League 2027', 'CONCACAF Champions League 2027', 'Caribbean Club Shield 2027', 'Asian Champions League 2027', 'Pakistan 2027', 'Dominican Rep. Liga Dominicana  2027', 'Bosnia and Herzegovina Leauge 2027', 'Gulf Cup of Nations 2027', 'Gulf Cup of Nations U23 2027', 'Gulf Cup of Nations U19 2027', 'Baltic Cup 2027', 'Baltic Cup U19 2027', 'Baltic Cup U21 2027']);
 const NATIONAL_TEAM_PACK_IDS: Record<string, string> = {
   "Saudi Arabia": "nat_sau",
   "Iraq": "nat_irq",
@@ -636,6 +636,23 @@ function generateRoundRobinFixtures(
   return fixtures;
 }
 
+function generateBalticCupFixtures(
+  compId: string,
+  compName: string,
+  teamIds: string[],
+  startDate: string
+): Fixture[] {
+  if (teamIds.length !== 4) return [];
+  const [lithuania, latvia, estonia, faroeIslands] = teamIds;
+  const finalDate = addDays(startDate, 3);
+  return [
+    { id: `${compId}_sf_1`, competitionId: compId, competitionName: compName, round: 'Semi-Final', matchday: 1, date: startDate, homeClubId: lithuania, awayClubId: latvia, played: false, knockout: true },
+    { id: `${compId}_sf_2`, competitionId: compId, competitionName: compName, round: 'Semi-Final', matchday: 1, date: startDate, homeClubId: estonia, awayClubId: faroeIslands, played: false, knockout: true },
+    { id: `${compId}_third_place`, competitionId: compId, competitionName: compName, round: 'Third Place', matchday: 2, date: finalDate, homeClubId: latvia, awayClubId: faroeIslands, played: false, knockout: true },
+    { id: `${compId}_final`, competitionId: compId, competitionName: compName, round: 'Final', matchday: 2, date: finalDate, homeClubId: estonia, awayClubId: lithuania, played: false, knockout: true },
+  ];
+}
+
 function generateAfcGridFixtures(
   compId: string,
   compName: string,
@@ -841,6 +858,8 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 17)));
     } else if (comp.id === 'cup_world') {
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 112)));
+    } else if (comp.id === 'fm27_pack_baltic_cup_2027') {
+      fixtures.push(...generateBalticCupFixtures(comp.id, comp.name, comp.teamIds, competitionStart));
     } else if (comp.teamIds.length >= 2) {
       const knockoutLegs = comp.id === 'fm27_pack_concacaf_champions_league_2027' ? 2 : 1;
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 30), knockoutLegs));
