@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 174 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
-- The other 62 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 176 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
+- The other 60 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -173,6 +173,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | CONCACAF Champions League 2027 | Concacaf Champions Cup | 27 | 22 |
 | Caribbean Club Shield 2027 | CFU Club Shield | 22 | 6 |
 | Gulf Cup of Nations 2027 | Khaleeji 27 (2026 field) | 8 | 12 |
+| Gulf Cup of Nations U23 2027 | Gulf Cup U23 (2025 field) | 8 | 12 |
+| Gulf Cup of Nations U19 2027 | Gulf Cup U20 (2025 field) | 8 | 12 |
 | Mayotte 2027 | Mayotte Regional 1 Cup Pool | 12 | 4 |
 | Liechtenstein 2027 | Interum FL-Cup | 18 | 2 |
 | Maldives 2027 | Dhivehi Premier League Cup Pool | 10 | 2 |
@@ -522,3 +524,7 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 
 - Gulf Cup of Nations 2027 pack: eight national teams and the official two-group draw for Khaleeji 27 — Group A: Saudi Arabia, Iraq, Oman, Kuwait; Group B: United Arab Emirates, Qatar, Bahrain, Yemen. The archive labels this pack 2027, but the sourced Khaleeji 27 tournament was held in September–October 2026; this is the latest confirmed field, not a claim of a separate 2027 edition. The game creates the 12 single-round-robin group fixtures. Sources: https://agcff.com/en/13865/ and https://agcff.com/en/13889/
+
+
+- Gulf Cup of Nations U23 2027 pack: the latest published U23 edition (Qatar 2025) featured all eight Gulf national teams. Group A: Qatar, Saudi Arabia, Bahrain, Kuwait; Group B: Iraq, UAE, Oman, Yemen. The game schedules the 12 single-round-robin group matches. Source: https://agcff.com/13668/ and https://www.olympic.qa/media-center/qatar-drawn-saudi-arabia-bahrain-and-kuwait-gulf-cup-u-23-group
+- Gulf Cup of Nations U19 2027 pack: the archive uses U19, while the latest official event located is the 2025 Gulf U20 Championship. Its eight-team field included Saudi Arabia, Qatar, Kuwait, Yemen, Oman, Iraq, Bahrain and invited Egypt (the UAE withdrew). The game uses that published two-group field as the latest age-group reference, not as a confirmed 2027 roster. Sources: https://www.saff.com.sa/en/news.php?id=3848 and https://www.qfa.qa/en/news/qatar-drawn-in-group-a-for-gulf-cup-u-20-championship
