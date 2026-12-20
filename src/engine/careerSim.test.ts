@@ -172,6 +172,16 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_kazakhstan_premier_league_2027', 16, 240],
     ['fm27_pack_uzbekistan_2027', 16, 240],
     ['fm27_pack_costa_rica_primera_div_2027', 10, 90],
+    ['fm27_pack_estonian_first_league_2027', 10, 90],
+    ['fm27_pack_gibraltar_first_division_2027', 11, 110],
+    ['fm27_pack_jamaica_league_2027', 14, 182],
+    ['fm27_pack_haiti_championnat_national_2027', 12, 132],
+    ['fm27_pack_syrian_premier_league_2027', 14, 182],
+    ['fm27_pack_honduras_liga_nacional_de_2027', 12, 132],
+    ['fm27_pack_bolivia_premier_division_2027', 16, 240],
+    ['fm27_pack_guatemala_liga_nacional_de_2027', 12, 132],
+    ['fm27_pack_venezuelan_premier_division_2027', 14, 182],
+    ['fm27_pack_trinidad_tobago_pro_league_2027', 13, 156],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
     const competition = career.competitions.find((item) => item.id === id);
