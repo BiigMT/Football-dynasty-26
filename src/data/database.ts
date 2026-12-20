@@ -5,7 +5,7 @@ import { REAL_EPL_CLUB_TEMPLATES, REAL_EPL_FIXTURES } from './realEpl';
 import { REAL_CHAMPIONSHIP_CLUB_TEMPLATES, REAL_CHAMPIONSHIP_FIXTURES } from './realChampionship';
 import { REAL_EUROPE_LEAGUES } from './realEurope';
 import { REAL_ZAMBIA_LEAGUES } from './realZambia';
-import { FM27_PACK_ROWS, FM27_CLUB_ROWS, FM27_COMP_ROWS } from './fm27Packs';
+import { FM27_PACK_ROWS, FM27_CLUB_ROWS } from './fm27Packs';
 import { FM27_COMPETITION_ROWS } from './fm27CompetitionNames';
 import type {
   BoardObjective,
@@ -97,7 +97,7 @@ const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
   }
 );
 
-const FM27_IMPORTED_COMPETITIONS: Competition[] = FM27_COMPETITION_ROWS.map(
+export const FM27_IMPORTED_COMPETITIONS: Competition[] = FM27_COMPETITION_ROWS.map(
   ([sourceId, name, shortName, country, type]) => {
     const teamIds = FM27_CLUB_ROWS
       .filter((row) => row[5] === sourceId)
@@ -115,7 +115,7 @@ const FM27_IMPORTED_COMPETITIONS: Competition[] = FM27_COMPETITION_ROWS.map(
   }
 );
 
-const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG
+export const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG
   .map((pack) => ({
     id: pack.id,
     name: pack.name,
