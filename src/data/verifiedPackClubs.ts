@@ -278,6 +278,20 @@ const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
       { name: "Group B", legs: 1 as const, teams: ["Panama U21", "Cuba U21", "Costa Rica U21", "Colombia U21"] },
     ],
   },
+  {
+    packName: "West Asian Football Federation U23 Championship 2027",
+    name: "WAFF U23 Championship (2025 reference)",
+    shortName: "WAFF U23",
+    country: "International",
+    type: "international" as const,
+    teams: ["Oman U23", "Saudi Arabia U23", "Bahrain U23", "United Arab Emirates U23", "Lebanon U23", "Syria U23", "Jordan U23", "Kuwait U23"],
+    groups: [
+      { name: "Group A", legs: 1 as const, teams: ["Oman U23", "Saudi Arabia U23"] },
+      { name: "Group B", legs: 1 as const, teams: ["Bahrain U23", "United Arab Emirates U23"] },
+      { name: "Group C", legs: 1 as const, teams: ["Lebanon U23", "Syria U23"] },
+      { name: "Group D", legs: 1 as const, teams: ["Jordan U23", "Kuwait U23"] },
+    ],
+  },
 ];
 
 const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
