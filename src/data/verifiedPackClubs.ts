@@ -144,6 +144,21 @@ const ADDITIONAL_VERIFIED_CUP_PACKS = [
   { code: "ldfcup", country: "Dominican Republic", packName: "Dominican Rep. Liga Dominicana  2027", name: "Copa LDF", shortName: "Copa LDF", type: "cup" as const, teams: "Atlético San Cristóbal|Atlético Vega Real|Cibao FC|Club Atlético Pantoja|Delfines del Este FC|Moca FC|O&M FC|Atlántico FC|Jarabacoa FC|Santa Fe FC|Salcedo FC|CBA Santo Domingo" },
 ] as const;
 
+const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
+  {
+    packName: "Gulf Cup of Nations 2027",
+    name: "Khaleeji 27",
+    shortName: "Gulf Cup",
+    country: "International",
+    type: "cup" as const,
+    teams: ["Saudi Arabia", "Iraq", "Oman", "Kuwait", "United Arab Emirates", "Qatar", "Bahrain", "Yemen"],
+    groups: [
+      { name: "Group A", legs: 1 as const, teams: ["Saudi Arabia", "Iraq", "Oman", "Kuwait"] },
+      { name: "Group B", legs: 1 as const, teams: ["United Arab Emirates", "Qatar", "Bahrain", "Yemen"] },
+    ],
+  },
+] as const;
+
 const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
   "Asean Club Championship 2027": {
     "Buriram United": "Thailand", "Ratchaburi FC": "Thailand", "Kuching City FC": "Malaysia", "Tampines Rovers FC": "Singapore",
@@ -826,4 +841,5 @@ export const VERIFIED_PACK_COMPETITIONS: Array<{ packName: string; name: string;
   { packName: 'Gambia First Division 2027', name: 'GFF First Division League', shortName: 'GFF1', country: 'Gambia' },
   ...ADDITIONAL_VERIFIED_PACKS.map(({ packName, name, shortName, country }) => ({ packName, name, shortName, country, ...(GROUPED_PACK_CONFIG[packName] ?? {}) })),
   ...ADDITIONAL_VERIFIED_CUP_PACKS.map(({ packName, name, shortName, country, type, teams }) => ({ packName, name, shortName, country, type, teams: teams.split('|'), ...(GROUPED_PACK_CONFIG[packName] ?? {}) })),
+  ...ADDITIONAL_NATIONAL_TEAM_COMPETITIONS,
 ];
