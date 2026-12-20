@@ -164,6 +164,7 @@ test('verified cup packs retain cup type and all participants', () => {
     ['fm27_pack_east_timor_primeira_divisaun_2027', 10],
     ['fm27_pack_saint_barth_lemy_ligue_2027', 4],
     ['fm27_pack_concacaf_champions_league_2027', 27],
+    ['fm27_pack_caribbean_club_shield_2027', 22],
   ] as const;
   for (const [id, expectedTeams] of cups) {
     const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === id);
