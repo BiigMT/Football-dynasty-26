@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 168 of the 236 archive packs have verified participant lists, covering 2,144 club rows.
-- The other 68 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 169 of the 236 archive packs have verified participant lists, covering 2,176 club rows.
+- The other 67 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -487,3 +487,6 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 
 - Caribbean Club Shield 2027 pack: 22 clubs from the latest published 2026 CFU Club Shield field. The in-game first round contains six ties and ten byes into the Round of 16. This is the latest published participant reference, not a claim that the 2027 field has been announced. Source: https://caribbean-football-union.euwest01.umbraco.io/cfu-club-shield/news/cfu-announces-matchups-for-2026-cfu-club-shield/
+
+
+- Asian Champions League 2027 pack: 32 confirmed AFC Champions League Elite 2026/27 clubs split into West and East regions. Each club receives eight distinct league-stage opponents, four home and four away (128 fixtures total). The opponent grid is generated in-game to match the AFC format; it is not a reproduction of the official draw pairings. Sources: https://www.the-afc.com/en/more/afc_competitions.html/news/202627-line-ups-confirmed-for-afc-men%E2%80%99s-club-competitions and https://www.the-afc.com/en/club/afc_champions_league_elite.html/news/expanded-aclelite-set-league-stage-draw/
