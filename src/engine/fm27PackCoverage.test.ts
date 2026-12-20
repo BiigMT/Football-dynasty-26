@@ -144,12 +144,17 @@ test('ABCS cup exposes all nine archive-linked clubs', () => {
 });
 
 test('verified cup packs retain cup type and all participants', () => {
-  const abcs = FM27_PACK_COMPETITIONS.find((item) => item.id === 'fm27_pack_abcs_tournament_2027');
-  const usvi = FM27_PACK_COMPETITIONS.find((item) => item.id === 'fm27_pack_us_virgin_islands_fa_club_championship_2027');
-  assert.ok(abcs, 'ABCS Tournament must be present');
-  assert.ok(usvi, 'US Virgin Islands FA Club Championship must be present');
-  assert.equal(abcs.type, 'cup');
-  assert.equal(abcs.teamIds.length, 9);
-  assert.equal(usvi.type, 'cup');
-  assert.equal(usvi.teamIds.length, 4);
+  const cups = [
+    ['fm27_pack_abcs_tournament_2027', 9],
+    ['fm27_pack_us_virgin_islands_fa_club_championship_2027', 4],
+    ['fm27_pack_mayotte_2027', 12],
+    ['fm27_pack_liechtenstein_2027', 18],
+    ['fm27_pack_maldives_2027', 10],
+  ] as const;
+  for (const [id, expectedTeams] of cups) {
+    const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === id);
+    assert.ok(competition, `${id} must be present`);
+    assert.equal(competition.type, 'cup');
+    assert.equal(competition.teamIds.length, expectedTeams);
+  }
 });
