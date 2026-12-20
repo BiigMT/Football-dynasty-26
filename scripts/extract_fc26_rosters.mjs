@@ -93,7 +93,10 @@ const explicitAliases = new Map(Object.entries({
   'Shooting Stars Sports Club (3SC)':'Shooting Stars','Kun Khalifat Football Club':'Kun Khalifat FC',
   'Kwara United FC':'Kwara United','Nasarawa United FC':'Nasarawa United','Niger Tornadoes FC':'Niger Tornadoes',
   'Bendel Insurance FC':'Bendel Insurance','Plateau United FC':'Plateau United','Warri Wolves FC':'Warri Wolves',
-  'FC Twente':'FC Twente \'65',
+    'Al Ain FC (UAE)':'Al-Ain SC','Borussia M\'gladbach':'Borussia Mönchengladbach',
+  'Bologna':'Bologna FC 1909','Cagliari':'Cagliari Calcio','Udinese':'Udinese Calcio',
+  'Parma':'Parma Calcio 1913','Sassuolo':'US Sassuolo Calcio',
+'FC Twente':'FC Twente \'65',
   'Tottenham':'Tottenham Hotspur','Leeds':'Leeds United'
 }));
 const resolveGameClub = (teamName, alternateName) => {
