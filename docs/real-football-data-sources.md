@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 172 of the 236 archive packs have verified participant lists, covering 2,210 club rows.
-- The other 64 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 173 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
+- The other 63 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -499,3 +499,6 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 
 - Macedonian First League 2027: 10 official 2026/27 clubs. The league uses four meetings per opponent (36 rounds), so the in-game schedule creates 180 fixtures, with each club playing 18 home and 18 away. Source: https://macedonianfootball.com/schedule-for-26-27-season-in-1-mfl-revealed/ and the FFM 2026/27 competition regulations: https://www.ffm.mk/wp-content/uploads/2026/07/propozicii-prva-mfl-sezona-2026-2027.pdf
+
+
+- Bosnia and Herzegovina Leauge 2027 pack: mapped to the 2026/27 Wwin Premier League's ten confirmed clubs. The current 10-team format has 36 matchdays, so the in-game schedule uses four meetings per opponent (180 fixtures). The duplicate pack shares the existing canonical club identities rather than creating duplicate teams. Sources: https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League_of_Bosnia_and_Herzegovina and https://stadiro.com/leagues/bosnia-and-herzegovina/wwin-liga-bih/
