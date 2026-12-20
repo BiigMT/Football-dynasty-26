@@ -51,7 +51,7 @@ export function SettingsView({
     <div className="space-y-2.5 max-w-5xl mx-auto">
       <section className="grid grid-cols-1 lg:grid-cols-2 bg-[#0C1017] border border-white/10 rounded-[2px] divide-y lg:divide-y-0 lg:divide-x divide-white/10">
         {/* Graphics */}
-        <div className="p-3 sm:p-4 space-y-2.5 text-sm">
+        <div className="p-2.5 sm:p-3 space-y-2 text-sm">
           <h2 className="font-display italic text-xl font-extrabold uppercase tracking-wider text-white border-b border-white/10 pb-2">
             3D Match Graphics
           </h2>
