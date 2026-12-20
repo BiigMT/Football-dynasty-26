@@ -166,8 +166,6 @@ for player in players:
     club_id=player.get("current_club_id","").strip()
     club=club_candidates.get(club_id)
     if not club or not player.get("name","").strip(): continue
-    last=player.get("last_season","").strip()
-    if last.isdigit() and int(last)<2025: continue
     position=POSITION_MAP.get(player.get("sub_position",""),"")
     if not position:
         position=POSITION_MAP.get(player.get("position",""),"CM")
@@ -230,6 +228,9 @@ print(json.dumps({
     "gameClubCount":len(game_clubs),
     "gameClubSamples":game_clubs[:12],
     "transfermarktClubs":len(club_candidates),
+    "candidateClubNames":sorted({v["gameClubName"] for v in club_candidates.values()}),
+    "knownGameNames":[club for club in game_clubs if club["name"] in {"Arsenal","Liverpool","Real Madrid CF","FC Barcelona","Paris FC","US Lecce"}],
+    "knownSourceNames":[row.get("name") for row in clubs if any(token in (row.get("name") or "").lower() for token in ["arsenal","liverpool","real madrid","barcelona","paris","lecce","manchester"])],
     "matchedGameClubs":len({row["gameClubName"] for row in result}),
     "matchedClubNames":sorted({row["gameClubName"] for row in result}),
     "transfermarktClubSamples":[{"name":row.get("name"),"country":competitions.get(row.get("domestic_competition_id",""),""),"last_season":row.get("last_season")} for row in clubs[:12]],
