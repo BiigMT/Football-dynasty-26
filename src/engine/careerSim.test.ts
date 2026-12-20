@@ -244,6 +244,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_eritrea_division_2027', 14, 182],
     ['fm27_pack_british_virgin_premier_league_2027', 9, 72],
     ['fm27_pack_crimea_league_2027', 7, 42],
+    ['fm27_pack_comoros_leauge_2027', 3, 3],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
     const competition = career.competitions.find((item) => item.id === id);
