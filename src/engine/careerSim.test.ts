@@ -70,8 +70,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 1403);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 103);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 1420);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 105);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -199,6 +199,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_st_kitts_nevis_super_league_2027', 10, 90],
     ['fm27_pack_samoa_league_2027', 9, 72],
     ['fm27_pack_anguilla_league_2027', 10, 90],
+    ['fm27_pack_dominican_league_2027', 8, 56],
+    ['fm27_pack_st_lucia_first_division_2027', 9, 72],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
     const competition = career.competitions.find((item) => item.id === id);
