@@ -233,6 +233,15 @@ const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
       { name: "Group C", legs: 1 as const, teams: ["Australia U19", "Cambodia U19", "Philippines U19"] },
     ],
   },
+  {
+    packName: "Central Asian Under 19 Championship 2027",
+    name: "CAFA U20 Championship (2026 reference)",
+    shortName: "CAFA U20",
+    country: "International",
+    type: "international" as const,
+    teams: ["Afghanistan U20", "Kyrgyzstan U20", "Tajikistan U20", "Turkmenistan U20", "Uzbekistan U20"],
+    groups: [{ name: "League Stage", legs: 1 as const, teams: ["Afghanistan U20", "Kyrgyzstan U20", "Tajikistan U20", "Turkmenistan U20", "Uzbekistan U20"] }],
+  },
 ];
 
 const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
