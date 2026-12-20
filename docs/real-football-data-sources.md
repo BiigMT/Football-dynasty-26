@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 123 of the 236 archive packs have verified current club lists, covering 1,652 club rows.
-- The other 113 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 125 of the 236 archive packs have verified current club lists, covering 1,664 club rows.
+- The other 111 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -138,6 +138,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Eq. Guinea First Division 2027 | LIFGE Primera Division | 24 | 276 |
 | Libya League & Data Updates 2027 | Libyan Premier League | 28 | 378 |
 | Sudan Premier League 2027 | Sudani Premier League | 33 | 528 |
+| Central African First Division 2027 | Première Division | 9 | 72 |
+| St Pierre & Miquelon Division 2027 | Ligue de Football de Saint-Pierre-et-Miquelon | 3 | 6 |
 
 ### Sources for the 25 latest league additions
 
@@ -348,3 +350,9 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Libya: 2026/27 Libyan Premier League 28-club participant list and federation-approved two-group format: https://tribuna.com/en/league/libyan-premier-league/fixtures/ and https://libyaobserver.ly/sports/libyan-football-federation-approves-premier-league-format-new-season
 - Sudan: 2026/27 Sudani Premier League 33-club participant list: https://www.scorestv.com/en/league/sudanese-premier-league-1099/teams and https://www.sudanews.sd/en/story/26232
 - Both competitions are currently represented with a single-leg combined fixture schedule in-game. Their official group-stage and final-stage formats are not yet modeled.
+
+
+### Sources for Central African Republic and Saint Pierre & Miquelon
+
+- Central African Republic: 2025/26 Première Division nine-club participant list: https://www.national-football-teams.com/old/leagues/39/2025_1/Central_African_Republic.html
+- Saint Pierre & Miquelon: 2026 three-club league participant list: https://www.national-football-teams.com/old/leagues/231/2026_2/Untitled.html
