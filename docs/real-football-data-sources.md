@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 115 of the 236 archive packs have verified current club lists, covering 1,518 club rows.
-- The other 121 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 119 of the 236 archive packs have verified current club lists, covering 1,553 club rows.
+- The other 117 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -130,6 +130,10 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Madagascar League 2027 | Pro League | 10 | 90 |
 | Seychelles League 2027 | Absa Premier League | 10 | 90 |
 | Djibouti League 2027 | Championnat National de Première Division | 10 | 90 |
+| Macau First Division 2027 | Macau League - D1 | 10 | 90 |
+| Tuvalu Division 2027 | Tuvalu A-Division | 8 | 56 |
+| Turks and Caicos Islands Premier League 2027 | TCIFA Premier League | 8 | 56 |
+| Puerto Rico Soccer League 2027 | Liga Puerto Rico Pro | 9 | 72 |
 
 ### Sources for the 25 latest league additions
 
@@ -314,3 +318,11 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Madagascar: 2026/27 Pro League ten-club participant list: https://www.national-football-teams.com/old/leagues/112/2026_1/Pro_League.html
 - Seychelles: 2026/27 Absa Premier League ten-club participant list: https://www.scoresway.com/en_GB/soccer/premier-league-2026-2027/2lg6ddqhkfwxf9t0xn6btpslw/teams and https://www.rsssf.org/tabless/sey2027.html
 - Djibouti: Djibouti Football Federation's official 2026/27 Division 1 calendar, naming all ten clubs: https://djibsports.com/championnat-djibouti-d1-2026-2027-calendrier-coup-envoi/
+
+
+### Sources for four additional verified league additions
+
+- Macau: Macau Football Association's official 2026 D1 ten-team list: https://www.macaufootball.com/eng/league-d1/2026/team
+- Tuvalu: 2026 A-Division eight-club list: https://en.wikipedia.org/wiki/Tuvalu_A-Division and https://www.national-football-teams.com/old/leagues/194/2025_2/Tuvalu.html
+- Turks and Caicos Islands: 2026/27 TCIFA Premier League eight-club season and participant list: https://www.newslinetci.com/post/provo-premier-league-set-to-kick-off-november-7-with-exciting-doubleheader and https://www.sofascore.com/football/tournament/turks-and-caicos-islands/tcifa-premier-league/21450
+- Puerto Rico: 2026 Apertura / 2026/27 Liga Puerto Rico Pro nine-club participant list: https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_Puerto_Rico_Pro_season
