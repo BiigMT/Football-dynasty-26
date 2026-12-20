@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 131 of the 236 archive packs have verified current club lists, covering 1,740 club rows.
-- The other 105 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 132 of the 236 archive packs have verified current club lists, covering 1,754 club rows.
+- The other 104 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -146,6 +146,7 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Tahiti First Division 2027 | Tahiti Ligue 1 | 17 | 272 |
 | North Korean Premier Football League 2027 | DPR Korea Premier Football League | 12 | 132 |
 | Tajikistan High League 2027 | Ligai Olii | 12 | 132 |
+| Eritrea Division 2027 | Eritrean Club Championship | 14 | 182 |
 
 ### Sources for the 25 latest league additions
 
@@ -377,3 +378,9 @@ The following league memberships are based on published 2026/27 or 2026 season c
 ### Source for Tajikistan 2027 addition
 
 - Tajikistan Football Federation's 2027 league lineup, including Khulbuk's direct promotion and Sardor's successful playoff retention: https://t.me/s/fft_official?q=%23TajikistanFootballLeague and https://eurasia.football/en/news-en/tajikistan-proposes-5-march-start-for-2027-league-and-retained-foreign-player-limits/
+
+
+### Source for Eritrea addition
+
+- RSSSF's 2026 Eritrean Club Championship list of eight direct qualifiers and six qualification-playoff participants: https://www.rsssf.org/tablese/erit2026.html; the Eritrean National Football Federation confirmed the 2026 champion: https://enff-online.com/altahrir-crowned-eritrean-club-champions-in-keren/
+- The game currently treats the 14 championship entrants as one playable competition; it does not reproduce the regional qualification rounds.
