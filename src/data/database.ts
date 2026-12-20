@@ -1,6 +1,7 @@
 import { createDefaultTactics, FORMATIONS, POSITION_GROUP, positionCompatibility } from './formations';
 import { clamp, createPRNG, type PRNG } from '../engine/prng';
 import { addDays } from '../engine/storage';
+import { REAL_EPL_CLUB_TEMPLATES, REAL_EPL_FIXTURES } from './realEpl';
 import type {
   BoardObjective,
   CareerSettings,
@@ -112,6 +113,7 @@ export const CLUB_TEMPLATES: ClubTemplate[] = [
   { id: 'nat_bra', name: 'Brazil', shortName: 'BRA', country: 'Brazil', city: 'Rio de Janeiro', stadiumName: 'Estadio Tropical', capacity: 78800, leagueId: 'cup_world', category: 'national', rep: 89, primary: '#FACC15', secondary: '#15803D', accent: '#1D4ED8', pattern: 'solid', budget: 0, wage: 0, formation: '4-3-3', preset: 'Wing Play' },
   { id: 'nat_arg', name: 'Argentina', shortName: 'ARG', country: 'Argentina', city: 'Buenos Aires', stadiumName: 'Monumental Sur', capacity: 83000, leagueId: 'cup_world', category: 'national', rep: 91, primary: '#38BDF8', secondary: '#FFFFFF', accent: '#D4AF37', pattern: 'stripes', budget: 0, wage: 0, formation: '4-3-3', preset: 'Possession' },
   { id: 'nat_por', name: 'Portugal', shortName: 'POR', country: 'Portugal', city: 'Lisbon', stadiumName: 'Estadio Atlantico', capacity: 65000, leagueId: 'cup_world', category: 'national', rep: 87, primary: '#991B1B', secondary: '#15803D', accent: '#FACC15', pattern: 'halves', budget: 0, wage: 0, formation: '4-3-3', preset: 'Possession' },
+  ...REAL_EPL_CLUB_TEMPLATES,
 ];
 
 export const FIRST_NAMES_BY_REGION: Record<ScoutRegion, string[]> = {
@@ -528,7 +530,19 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
   const fixtures: Fixture[] = [];
   const leagueStart = addDays(seasonStart, 7);
   for (const comp of competitions) {
-    if (comp.type === 'league') {
+    if (comp.id === 'lg_premier' && seasonStart === '2026-08-08') {
+      fixtures.push(...REAL_EPL_FIXTURES.map((fixture) => ({
+        id: fixture.id,
+        competitionId: comp.id,
+        competitionName: comp.name,
+        round: `Matchday ${fixture.matchday}`,
+        matchday: fixture.matchday,
+        date: fixture.date,
+        homeClubId: fixture.homeClubId,
+        awayClubId: fixture.awayClubId,
+        played: false,
+      })));
+    } else if (comp.type === 'league') {
       fixtures.push(...generateRoundRobinFixtures(comp.id, comp.name, comp.teamIds, leagueStart, 7));
     } else if (comp.id === 'cup_champions') {
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 24)));
@@ -570,7 +584,7 @@ export function createNewCareer(
 
   // Pick 40 league clubs (swap out lowest-rep in that league if user chose a fictional expansion club)
   const activeTemplates: ClubTemplate[] = [];
-  const leagueIds = ['lg_albion', 'lg_iberia', 'lg_rhein', 'lg_azzurra', 'lg_gallia'];
+  const leagueIds = ['lg_premier', 'lg_albion', 'lg_iberia', 'lg_rhein', 'lg_azzurra', 'lg_gallia'];
   for (const lid of leagueIds) {
     const base = CLUB_TEMPLATES.filter((t) => t.leagueId === lid && t.category === 'league');
     if (isFictional && selectedTemplate.leagueId === lid) {
@@ -689,6 +703,7 @@ export function createNewCareer(
   const userLeague = clubs[userClubId].leagueId;
 
   const competitions: Competition[] = [
+    { id: 'lg_premier', name: 'Premier League', shortName: 'EPL', type: 'league', country: 'England', teamIds: leagueTeams('lg_premier'), prizePool: 80_000_000, tier: 1 },
     { id: 'lg_albion', name: 'Albion Premier', shortName: 'APL', type: 'league', country: 'England', teamIds: leagueTeams('lg_albion'), prizePool: 45_000_000, tier: 1 },
     { id: 'lg_iberia', name: 'Iberia Primera', shortName: 'IBP', type: 'league', country: 'Spain', teamIds: leagueTeams('lg_iberia'), prizePool: 40_000_000, tier: 1 },
     { id: 'lg_rhein', name: 'Rheinland Liga', shortName: 'RHL', type: 'league', country: 'Germany', teamIds: leagueTeams('lg_rhein'), prizePool: 36_000_000, tier: 1 },
