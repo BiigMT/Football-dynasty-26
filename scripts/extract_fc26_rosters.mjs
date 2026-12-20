@@ -141,17 +141,24 @@ for (const player of compactPlayers) {
   if (!byClub.has(player.gameClubName)) byClub.set(player.gameClubName, []);
   byClub.get(player.gameClubName).push(player);
 }
+const completeClubNames = new Set([...byClub.entries()].filter(([, rows]) => rows.length >= 20).map(([name]) => name));
+const finalPlayers = compactPlayers.filter((player) => completeClubNames.has(player.gameClubName));
+const finalByClub = new Map();
+for (const player of finalPlayers) {
+  if (!finalByClub.has(player.gameClubName)) finalByClub.set(player.gameClubName, []);
+  finalByClub.get(player.gameClubName).push(player);
+}
 const report = {
   sourceBytes: bytes.length,
   tableCounts: Object.fromEntries(tables.map((table) => [table.name, table.records.length])),
   nameIndexRows: nameRows.length,
   nameMatches: players.filter((player) => names.has(Number(player.playerid))).length,
-  matchedGameClubs: matchedGameClubs.size,
-  matchedPlayers: compactPlayers.length,
+  matchedGameClubs: finalByClub.size,
+  matchedPlayers: finalPlayers.length,
   unmatchedNamedTeams: [...new Set(teams.map((team) => team.teamname).filter((name) => name && !resolveGameClub(name, name)))].length,
   unmatchedTeamNames: [...new Set(teams.map((team) => team.teamname).filter((name) => name && !resolveGameClub(name, name)))].sort(),
-  players: compactPlayers,
-  clubs: [...byClub.entries()].map(([name, rows]) => ({ name, playerCount: rows.length })),
+  players: finalPlayers,
+  clubs: [...finalByClub.entries()].map(([name, rows]) => ({ name, playerCount: rows.length })),
 };
 await writeFile('fc26-real-player-index.json', JSON.stringify(report));
 
