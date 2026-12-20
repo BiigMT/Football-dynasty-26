@@ -115,7 +115,6 @@ const FM27_IMPORTED_COMPETITIONS: Competition[] = FM27_COMP_ROWS.map(
 );
 
 const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG
-  .filter((pack) => pack.clubCount >= 2)
   .map((pack) => ({
     id: pack.id,
     name: pack.name,
@@ -123,7 +122,7 @@ const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG
     type: pack.type,
     country: pack.country,
     teamIds: FM27_CLUB_ROWS
-      .filter((row) => row[6] === pack.name)
+      .filter((row) => row[6] === pack.name || row[3] === pack.country)
       .map((row) => `fm27_club_${row[0]}`),
     prizePool: 0,
     tier: 3,
