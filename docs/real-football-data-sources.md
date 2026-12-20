@@ -1,42 +1,92 @@
 # Real football data integration
 
-## Playable 2026/27 leagues
+## Current database coverage
 
-The career database includes 8 real-world league competitions:
+- All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
+- The decoded archive contributes 201 source club identities and 309 named competition records.
+- 30 league packs have verified current club lists and generated round-robin schedules.
+- 55 of the 236 pack competitions currently have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
+- Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
-- English Premier League: 20 clubs, 380 fixtures.
-- EFL Championship: 24 clubs, 552 fixtures.
-- Spain La Liga.
-- Germany Bundesliga.
-- Italy Serie A.
-- France Ligue 1.
-- Netherlands Eredivisie.
-- Portugal Primeira Liga.
+## Verified league packs
 
-The six additional European first divisions use the 2026/27 OpenFootball football.json datasets: `es.1.json`, `de.1.json`, `it.1.json`, `fr.1.json`, `nl.1.json`, and `pt.1.json` in the `2026-27` directory. OpenFootball describes football.json as public-domain match fixture/result data: https://github.com/openfootball/football.json
+The following league memberships are based on published 2026/27 or 2026 season club lists. Fixtures are generated as a double round-robin calendar from the verified membership, not copied as real-world match dates.
 
-Club identities, fixture dates, opponents and matchday numbers are source-derived. All source scores are discarded so each career begins with unplayed fixtures. Player squads, ratings, budgets, wages, tactical presets, colours, city/stadium placeholders and capacities for the six new leagues are game-generated estimates, not verified real-world data.
+| Pack | Competition | Clubs | Generated fixtures |
+|---|---|---:|---:|
+| Egyptian League Football Manager 2027 | Egyptian Premier League | 20 | 380 |
+| Saudi League & Data Updates 2027 | Saudi Pro League | 18 | 306 |
+| Qatar League & Data Updates 2027 | Qatar Stars League | 12 | 132 |
+| UAE League & Data Updates 2027 | UAE Pro League | 14 | 182 |
+| Vietnam V-League Division One 2027 | V.League 1 | 14 | 182 |
+| Thai League 2027 | Thai League 1 | 16 | 240 |
+| Ghanaian Premier Division 2027 | Ghana Premier League | 18 | 306 |
+| Iranian Professional League 2027 | Persian Gulf Pro League | 18 | 306 |
+| Morocco Groupement National de Football 2027 | Botola Pro | 16 | 240 |
+| Nigeria 2027 | Nigeria Premier Football League | 20 | 380 |
+| Albania Superleague 2027 | Abissnet Superiore | 10 | 90 |
+| Armenia High League 2027 | Armenian Premier League | 12 | 132 |
+| Bosnian Premier League 2027 | WWIN League BiH | 10 | 90 |
+| Cyprus First Division 2027 | Cyprus League by Stoiximan | 14 | 182 |
+| Georgian National League 2027 | Erovnuli Liga | 10 | 90 |
+| Kosovo League 2027 | ALBI MALL Superliga | 10 | 90 |
+| Latvia Higher League 2027 | Tonybet Virsliga | 10 | 90 |
+| Lithuania 1 League 2027 | TOPLYGA | 9 | 72 |
+| Luxembourg First Division 2027 | BGL Ligue | 16 | 240 |
+| Macedonian First League 2027 | Prva MFL | 10 | 90 |
+| Ethiopia League 2027 | CBE Ethiopian Premier League | 18 | 306 |
+| Malawi Division 2027 | TNM Super League | 16 | 240 |
+| Tanzania 2027 | NBC Premier League | 16 | 240 |
+| Uganda 2027 | Uganda Premier League | 18 | 306 |
+| Zimbabwe Premier Division 2027 | Zimbabwe Premier Soccer League | 18 | 306 |
+| Algeria League & Data Updates 2027 | Algerian Ligue 1 | 16 | 240 |
+| Angolan Championship 2027 | Liga Unitel Girabola | 16 | 240 |
+| Botswana League 2027 | Botswana Premier League | 15 | 210 |
+| Kenya First Division 2027 | FKF National Super League (second tier) | 20 | 380 |
+| Senegal 2027 | Senegal Ligue 1 | 16 | 240 |
 
-## Existing England data
+### Sources for the ten latest league additions
 
-### English Premier League 2026/27
+- Ethiopia: 2026/27 league format and 18 participating clubs, including promoted Halaba Ketema and Gamo Chencha: https://www.boleza.com/ethiopia-premier-league/
+- Malawi: Football Association of Malawi licensing announcement for 14 fully licensed clubs and two clubs licensed with sanctions for 2026/27: https://fam.mw/fam-grants-full-licences-to-14-super-league-clubs/
+- Tanzania: 2026/27 NBC Premier League list of 16 clubs: https://blog.sportpesa.co.tz/2026/10/22/tanzania-premier-league-2026-27/
+- Uganda: Uganda Premier League 2026/27 fixtures and final participating-club updates: https://upl.co.ug/202627-season-fixtures/
+- Zimbabwe: 2026 Zimbabwe Castle Lager Premier Soccer League list of 18 clubs: https://www.zimfootballdata.com/tournament_teams.php?t=uftn0001
+- Algeria: 2026/27 Ligue 1 list of 16 clubs: https://tusportnews.com/leagues/algerian-ligue-1/
+- Angola: official 2026/27 Liga Unitel Girabola competition: https://www.ligaunitelgirabola.com/competicao/2026-27?tab=geral
+- Botswana: 2026/27 Botswana Premier League club list: https://www.national-football-teams.com/old/leagues/27/2026_1/Untitled.html
+- Kenya: Football Kenya Federation's 2026/27 National Super League club list and league tier description: https://footballkenya.org/media/brand-kit
+- Senegal: 2026/27 Ligue 1 club list: https://www.national-football-teams.com/old/leagues/163/2026_1/Untitled.html
 
-- 20 clubs and 380 scheduled fixtures across 38 matchdays.
-- Source: OpenFootball `england/2026-27/1-premierleague.txt`.
-- Club names, stadium identities and colours are in `src/data/realEpl.ts`; financials and some capacities are game estimates.
+### Sources for the first twenty verified league packs
 
-### EFL Championship 2026/27
+- Egypt: 2026/27 Egyptian Premier League club list.
+- Saudi Arabia: Saudi Pro League official club and transfer information for the 2026/27 season.
+- Qatar: Qatar Stars League official 2026/27 season and participating clubs.
+- United Arab Emirates: 2026/27 UAE Pro League club list.
+- Vietnam: Vietnam Football Federation 2026/27 V.League 1 season.
+- Thailand: Thai League 1 official 2026/27 club list.
+- Ghana: Ghana Football Association confirmation of the 18-club Premier League.
+- Iran: 2026/27 Persian Gulf Pro League club list.
+- Morocco: Ligue Nationale de Football Professionnel and 2026/27 Botola Pro club list.
+- Nigeria: Nigeria Premier Football League official club list and 2026/27 team list.
+- Albania, Armenia, Bosnia and Herzegovina, Cyprus, Georgia, Kosovo, Latvia, Lithuania, Luxembourg and North Macedonia: published 2026/27 top-flight club lists for each national league.
 
-- 24 clubs and 552 scheduled fixtures across 46 matchdays.
-- Source: OpenFootball `england/2026-27/2-championship.txt`.
-- Club names and fixture pairings are in `src/data/realChampionship.ts`; stadium details, capacities, reputation, budgets, presets and colours are estimates.
+## Real-player sources and limitations
 
-## Data integrity and exclusions
+- The FC26 community squad archive is parsed into source player identities, club mappings, positions, ages, nationalities and available game ratings/attributes.
+- The Transfermarkt fallback uses a CC0 dataset from https://github.com/ngeorgea/transfermarkt-player-scores to add identities for clubs not covered by the FC26 source.
+- Transfermarkt rows do not contain EA-style attributes; the game estimates ratings and detailed attributes for those players from age and club strength.
+- Where neither source provides a reliable squad, the game still creates playable squads using generated players. Those generated identities must not be described as real players.
+- The current player-source totals and matched-club coverage are exported from the data modules and checked by the simulation tests.
 
-- Stable Football Dynasty IDs are used for clubs and fixtures.
-- Real fixture scores are removed; all imported matches begin unplayed.
-- Imported schedules are used for careers starting 2026-08-08; other start dates use generated schedules.
-- Legacy fictional club templates remain in source for compatibility but are no longer active leagues in new careers.
-- Player names, attributes, contracts, wages and market values remain generated; no verified real-player database is integrated.
-- The uploaded Leagues Megapack 2027 contains binary `.fmf` files and is not imported without a compatible documented parser/export.
+## Fixture and data integrity
+
+- Double round-robin fixture counts are calculated as N × (N − 1) for N clubs.
+- Verified league packs use the verified club membership list as the competition membership source. Existing .fmf club rows are retained only when they match that league's verified membership.
+- Imported Football Manager competition names and club identities remain separate from the verified league membership overlays.
+- The archive's filenames refer to a 2027 megapack, but embedded database metadata can describe older seasons. The game does not assume every embedded record is current 2027 data.
+- The generated round-robin schedules are game schedules. They are not claimed to reproduce official real-world fixture dates.
+- Stable Football Dynasty IDs are used for imported clubs and competitions.
+- Real fixture scores are not imported into new careers; matches begin unplayed.
 - Footbe crest images are not bundled because redistribution rights are unclear.
