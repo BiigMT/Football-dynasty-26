@@ -53,7 +53,7 @@ export function ClubFinancesView({
     return (
       <div className="space-y-2.5 max-w-[1400px] mx-auto">
         {/* Boardroom Banner */}
-        <section className="relative overflow-hidden rounded-[2px] border border-white/12 bg-[#0C1017] min-h-[164px] flex items-end">
+        <section className="relative overflow-hidden rounded-[2px] border border-white/12 bg-[#0C1017] min-h-[104px] flex items-end">
           <EditorialImage
             src={ASSETS.clubBoardroom}
             alt="Club executive boardroom"
@@ -108,7 +108,7 @@ export function ClubFinancesView({
 
         {/* Board Objectives */}
         <section className="bg-[#0C1017] border border-white/10 rounded-[2px] overflow-hidden">
-          <div className="px-5 py-3 bg-[#121722] border-b border-white/10">
+          <div className="px-4 py-2 bg-[#121722] border-b border-white/10">
             <h2 className="font-display italic text-xl font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
               <Building2 className="w-4 h-4 text-[#14D392]" strokeWidth={1.75} />
               <span>Board Expectations</span>
@@ -116,7 +116,7 @@ export function ClubFinancesView({
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
             {career.objectives.map((obj) => (
-              <div key={obj.id} className="p-4 sm:p-5 space-y-2.5 border-b border-white/[0.06] last:border-b-0">
+              <div key={obj.id} className="p-3 sm:p-4 space-y-2 border-b border-white/[0.06] last:border-b-0">
                 <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400">
                   <span>{obj.category} · {obj.priority}</span>
                   <span
