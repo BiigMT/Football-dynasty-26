@@ -1,4 +1,43 @@
 // Verified 2026/27 and calendar-year 2026 club lists added to playable league packs. Club finance and game ratings remain balancing estimates.
+const ADDITIONAL_VERIFIED_PACKS = [
+  { code: "az", country: "Azerbaijan", packName: "Azerbaijan Premier League 2027", name: "Azerbaijan Premier League", shortName: "APL", teams: "Araz-Nakhchivan|Imishli|Kapaz|Neftchi|Qabala|Qarabag|Sabah|Shafa|Shamakhi|Sumgayit|Turan Tovuz|Zira" },
+  { code: "kh", country: "Cambodia", packName: "Cambodia League 2027", name: "Cambodian Premier League", shortName: "CPL", teams: "Angkor Tiger|Boeung Ket|ISI Dangkor Senchey|Kirivong Sok Sen Chey|LIFE FC Sihanoukville|MOI Kampong Dewa|NagaWorld|Phnom Penh Crown|Preah Khan Reach Svay Rieng|Royal Cambodian Armed Forces|Visakha" },
+  { code: "ec", country: "Ecuador", packName: "Ecuadorian Serie 2027", name: "LigaPro Serie A", shortName: "LPSA", teams: "Aucas|Barcelona SC|Delfin|Deportivo Cuenca|Emelec|Guayaquil City|Independiente del Valle|LDU Quito|Leones del Norte|Libertad|Macara|Manta FC|Mushuc Runa|Orense|Tecnico Universitario|Universidad Catolica" },
+  { code: "ga", country: "Gabon", packName: "Gabon League 2027", name: "Championnat D1", shortName: "D1", teams: "Bitam|Cercle Mberi|FC 105|Lozo|Mangasport|Missile|Mounana|Ogooue FC|Oyem AC|Pelican|Stade Mandji|Stade Migoveen|US Oyem|Vautour Club" },
+  { code: "iq", country: "Iraq", packName: "Iraq League & Data Updates 2027", name: "Iraq Stars League", shortName: "ISL", teams: "Al-Gharraf|Al-Jolan|Al-Kahrabaa|Al-Karkh|Al-Karma|Al-Minaa|Al-Mosul|Al-Naft|Al-Quwa Al-Jawiya|Al-Shorta|Al-Talaba|Al-Zawraa|Diyala|Duhok|Erbil|Ghaz Al-Shamal|Karbala|Naft Maysan|Newroz|Zakho" },
+  { code: "ci", country: "Ivory Coast", packName: "Ivorian Premier Division 2027", name: "Ligue 1", shortName: "L1", teams: "AF Amadou Diallo Djekanou|ASEC Mimosas|Bouake FC|CO Korhogo|FC San-Pedro|Inova SCA|Mouna Aupoue|Olympique Sport Abobo|Racing Club Abidjan|SO Armee|SOL Abobo|Stade Abidjan|Stella Adjame|Zoman FC" },
+  { code: "jp", country: "Japan", packName: "Japanese League 2027", name: "J1 League", shortName: "J1", teams: "Avispa Fukuoka|Cerezo Osaka|Fagiano Okayama|Gamba Osaka|JEF United Chiba|Kashima Antlers|Kashiwa Reysol|Kawasaki Frontale|Kyoto Sanga|Machida Zelvia|Mito HollyHock|Nagoya Grampus|Sanfrecce Hiroshima|Shimizu S-Pulse|FC Tokyo|Tokyo Verdy|Urawa Red Diamonds|V-Varen Nagasaki|Vissel Kobe|Yokohama F. Marinos" },
+  { code: "jo", country: "Jordan", packName: "Jordanian Professional League 2027", name: "Jordan Pro League", shortName: "JPL", teams: "Al Hussein Irbid|Al-Faisaly|Al-Wehdat|Ramtha|Salt|Al-Jazira|Shabab Al-Urdon|Al-Baqaa|Al-Arabi|Douqara" },
+  { code: "kw", country: "Kuwait", packName: "Kuwait League & Data Updates 2027", name: "Zain Premier League", shortName: "ZPL", teams: "Kuwait SC|Al-Qadsia|Al-Arabi|Al-Shabab|Kazma|Al-Salmiya|Al-Jahra|Al-Tadamon|Al-Fahaheel|Al-Nasr|Al-Sulaibikhat|Al-Sahel" },
+  { code: "mt", country: "Malta", packName: "Malta 2027", name: "Maltese Premier League", shortName: "MPL", teams: "Balzan|Birkirkara|Birzebbuga St Peters|Floriana|Gzira United|Hamrun Spartans|Hibernians|Marsaxlokk|Mosta|Sliema Wanderers|Valletta|Zabbar St Patrick" },
+  { code: "md", country: "Moldova", packName: "Moldovan Divizia 2027", name: "Liga 7777", shortName: "L7777", teams: "FC Petrocub|FC Sheriff|FC Zimbru|FC Milsami|CSF Balti|Dacia Buiucani|FC Politehnica UTM|FC Real Sireti" },
+  { code: "me", country: "Montenegro", packName: "Montenegro 2027", name: "MeridianBet First League", shortName: "1CFL", teams: "Arsenal Tivat|Bokelj|Buducnost|Decic|Jezero|Mladost DG|Mornar|Petrovac|Sutjeska|Otrant" },
+  { code: "mz", country: "Mozambique", packName: "Mozambic Premier Division 2027", name: "Mocambola", shortName: "MOC", teams: "AD Pemba|Baia de Pemba FC|Ferroviario de Nampula|Ferroviario de Nacala|Ferroviario de Lichinga|UD Songo|CD Chingale|Ferroviario da Beira|Liga Desportiva de Sofala|AD Vilanculo|Costa do Sol|Maxaquene|Ferroviario de Maputo|Black Bulls" },
+  { code: "mm", country: "Myanmar", packName: "Myanmar National League 2027", name: "Myanmar National League", shortName: "MNL", teams: "Shan United|Yangon United|Dagon Star United|ISPE FC|Yadanabon FC|Thitsa Arman FC|Ayeyawady United|Maha United|Hanthawady United|Myawady FC|Chinland FC|Yangon City FC" },
+  { code: "pa", country: "Panama", packName: "Panama 2027", name: "Liga Panamena de Futbol", shortName: "LPF", teams: "Alianza FC|Plaza Amador|UMECIT FC|Sporting San Miguelito|Tauro FC|Deportivo Arabe Unido|Club Atletico Independiente|San Francisco FC|CD Universitario|Union Cocle FC|Herrera FC|Veraguas United" },
+  { code: "pe", country: "Peru", packName: "Peru 2027", name: "Liga 1", shortName: "L1", teams: "ADT|Alianza Atletico|Alianza Lima|Atletico Grau|Cienciano|Comerciantes Unidos|Cusco FC|Deportivo Garcilaso|Deportivo Moquegua|FC Cajamarca|Juan Pablo II College|Los Chankas|FBC Melgar|Sport Boys|Sport Huancayo|Sporting Cristal|Universitario|UTC Cajamarca" },
+  { code: "ph", country: "Philippines", packName: "Philippines Football League 2027", name: "Philippines Football League", shortName: "PFL", teams: "Aguilas-UMak|Azkals Development Club|Dynamic Herb Cebu|Kaya-Iloilo|Maharlika|Manila Digger|Philippine Army|Stallion Laguna|Tuloy FC|Mendiola 1991" },
+  { code: "ss", country: "South Sudan", packName: "South Sudan League 2027", name: "South Sudan Premier League", shortName: "SSPL", teams: "Al-Ghazala FC|Al-Hilal Wau|Malakia SC|El-Merriekh Bentiu|Atlabara FC|Holy Family FC|Jamus SC|Kator FC|Koryom FC|Munuki SC|Olympic FC Renk|Salam FC Aweil|Super Stars Bor|Wajuma SC" },
+  { code: "tg", country: "Togo", packName: "Togo League 2027", name: "Championnat National de Premiere Division", shortName: "D1", teams: "ASCK|ASKO|Etoile Filante|Entente 2|Tambo|Unisport|Gomido|Sara Sport|JCA|Semassi|Gbohloe Su|AS Binah" },
+  { code: "ls", country: "Lesotho", packName: "Lesotho First Division 2027", name: "Lesotho Premier League", shortName: "LPL", teams: "Bantu|LCS|LDF|Lifofane|Lijabatho|Limkokwing University|Linare|Lioli|Liphakhoe|LMPS|Machokha|Majantja|Manonyane|Matlama" },
+  { code: "om", country: "Oman", packName: "Oman 2027", name: "Oman Professional League", shortName: "OPL", teams: "Al-Khaboora|Al-Nahda|Al-Nasr Salalah|Al-Rustaq|Al-Seeb|Al-Shabab|Bahla|Dhofar|Ibri|Oman Club|Saham|Samail|Sohar|Sur" },
+  { code: "bd", country: "Bangladesh", packName: "Bangladesh Premier League 2027", name: "Bangladesh Premier League", shortName: "BPL", teams: "Abahani Limited Dhaka|Arambagh KS|Bangladesh Police FC|Bashundhara Kings|Brothers Union|Chattogram City FC|City Club|Dhaka Wanderers|Fakirerpool Young Mens Club|Fortis FC|Mohammedan SC Dhaka|PWD Sports Club|Rahmatganj MFS" },
+  { code: "lr", country: "Liberia", packName: "Liberia Premier League 2027", name: "Liberia First Division", shortName: "LFD", teams: "Bea Mountain FC|Freeport FC|FC Fassell|NPA Anchors FC|Paynesville FC|Heaven Eleven FC|Borough FC|Wologizi FC|Black Man Warrior FC|Discoveries SA FC|LPRC Oilers|LISCR FC|Downtown FC|Watanga FC|District-17 Academy|Gardnersville FC|Golden Dream FC|Shaita FC" },
+  { code: "sl", country: "Sierra Leone", packName: "Sierra Leone League 2027", name: "Sierra Leone Premier League", shortName: "SLPL", teams: "Wilberforce Strikers|Bhantal FC|Bo Rangers|Waterloo FC|FC Kallon|Bai Bureh Warriors|Kamboi Eagles|Old Edwardians|Star Sport Academy|Western United|Ports Authority|Wusum Stars|East End Lions|Mighty Blackpool|Diamond Stars|Bullom Stars" },
+  { code: "bh", country: "Bahrain", packName: "Bahrain League & Data Updates 2027", name: "Bahraini Premier League", shortName: "BPL", teams: "Al Muharraq|Al Khaldiya|Riffa|Malkiya|Aali|Al Hidd|Al Ahli|Sitra|Al Najma|Manama|Al Ettifaq|East Riffa" },
+...ADDITIONAL_VERIFIED_PACKS.map(({ packName, name, shortName, country }) => ({ packName, name, shortName, country })),
+] as const;
+
+const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
+  id: `${league.code}_${name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}_${index + 1}`,
+  name,
+  shortName: name.replace(/[^A-Za-z0-9]/g, '').slice(0, 3).toUpperCase(),
+  country: league.country,
+  city: 'Unknown',
+  packName: league.packName,
+  reputation: 58 + (index % 23),
+})));
+
 export const VERIFIED_PACK_CLUB_ROWS = [
   { id: 'eg_abu_qir', name: 'Abu Qir Semad', shortName: 'ABQ', country: 'Egypt', city: 'Alexandria', packName: 'Egyptian League Football Manager 2027', reputation: 56 },
   { id: 'eg_as_yut', name: 'Asyut Petrol', shortName: 'ASP', country: 'Egypt', city: 'Asyut', packName: 'Egyptian League Football Manager 2027', reputation: 55 },
@@ -535,6 +574,7 @@ export const VERIFIED_PACK_CLUB_ROWS = [
   { id: 'gm_real_banjul', name: 'Real de Banjul FC', shortName: 'RDB', country: 'Gambia', city: 'Unknown', packName: 'Gambia First Division 2027', reputation: 75 },
   { id: 'gm_team_rhino', name: 'Team Rhino FC', shortName: 'TRH', country: 'Gambia', city: 'Unknown', packName: 'Gambia First Division 2027', reputation: 61 },
   { id: 'gm_tmt', name: 'TMT FC', shortName: 'TMT', country: 'Gambia', city: 'Unknown', packName: 'Gambia First Division 2027', reputation: 59 },
+...additionalClubRows,
 ] as const;
 
 export const VERIFIED_PACK_COMPETITIONS = [
