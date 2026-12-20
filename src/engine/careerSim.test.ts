@@ -14,13 +14,20 @@ import { quickSimulateFixture } from './matchSim';
 
 test('database generates 8 real leagues, national teams, and valid 20-player club squads', () => {
   const career = createQuickDemoCareer(0);
-  const leagues = career.competitions.filter((c) => c.id.startsWith('lg_') && c.type === 'league');
+  const leagues = career.competitions.filter((c) => c.id.startsWith('lg_') && !c.id.startsWith('lg_zambia') && c.type === 'league');
   assert.equal(leagues.length, 8);
   assert.equal(FM27_PACK_CATALOG.length, 236);
   const importedPacks = career.competitions.filter((c) => c.id.startsWith('fm27_pack_'));
   assert.equal(importedPacks.length, 236);
   assert.ok(importedPacks.some((c) => c.name === 'Zambian Premier League 2027'));
   assert.equal(Object.values(career.clubs).filter((c) => c.id.startsWith('fm27_club_')).length, 201);
+  assert.equal(Object.values(career.clubs).filter((c) => c.id.startsWith('zpl_')).length, 20);
+  for (const [id, expectedMatches] of [['lg_zambia_stream_a', 90], ['lg_zambia_stream_b', 90]] as const) {
+    const zambiaLeague = career.competitions.find((competition) => competition.id === id);
+    assert.ok(zambiaLeague, `missing ${id}`);
+    assert.equal(zambiaLeague.teamIds.length, 10);
+    assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === id).length, expectedMatches);
+  }
   const premier = leagues.find((c) => c.id === 'lg_premier');
   assert.ok(premier);
   assert.equal(premier.teamIds.length, 20);
