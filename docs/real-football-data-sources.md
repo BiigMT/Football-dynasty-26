@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 167 of the 236 archive packs have verified participant lists, covering 2,122 club rows.
-- The other 69 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 168 of the 236 archive packs have verified participant lists, covering 2,144 club rows.
+- The other 68 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -484,3 +484,6 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 
 - CONCACAF Champions League 2027 pack: 27 qualified clubs for the 2027 Concacaf Champions Cup. The game schedules 11 two-legged preliminary ties and leaves five entrants on byes; this is a generated in-game draw, not the official bracket (the official draw is scheduled for 21 December 2026). Source: https://www.concacaf.com/competitions/champions-cup/news/2027-concacaf-champions-cup-qualified-clubs
+
+
+- Caribbean Club Shield 2027 pack: 22 clubs from the latest published 2026 CFU Club Shield field. The in-game first round contains six ties and ten byes into the Round of 16. This is the latest published participant reference, not a claim that the 2027 field has been announced. Source: https://caribbean-football-union.euwest01.umbraco.io/cfu-club-shield/news/cfu-announces-matchups-for-2026-cfu-club-shield/
