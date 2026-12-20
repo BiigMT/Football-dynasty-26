@@ -128,6 +128,8 @@ const ADDITIONAL_VERIFIED_CUP_PACKS = [
   { code: "tm", country: "Turkmenistan", packName: "Turkmenistan 2027", name: "Yokary Liga Cup Pool", shortName: "YL", type: "cup" as const, teams: "Arkadag|Ahal|Altyn Asyr|Ashgabat|Kopetdag|Merw|Nebitci|Shagadam" },
   { code: "bq", country: "Bonaire", packName: "Bonaire Kampionato 2027", name: "Kampionato", shortName: "K", type: "cup" as const, teams: "ASCD Arriba Peru|Atletiko Flamingo|Estrellas Nort Salina|Real Rincon|SV Atletiko Tera Kora|SV Juventus Antriol|SV Uruguay Antriol|SV Vespo Rincon|SV Vitesse Antriol|SV Young Boys Kralendijk" },
   { code: "cw", country: "Curacao", packName: "Curacao Kampionato Liga 2027", name: "Liga MCB First Division Cup Pool", shortName: "LMCB", type: "cup" as const, teams: "RKSV Centro Dominguito|Centro Social Dep Barber|CRKSV Jong Colombia|Jong Holland|SC Atletiko Salina|Scherpenheuvel|Sport Unie Brion Trappers|SV UNDEBA|SV Victory Boys|Inter Willemstad" },
+  { code: "mn", country: "Mongolia", packName: "Mongolia 2027", name: "Mongolian Premier League Cup Pool", shortName: "MPL", type: "cup" as const, teams: "Amtat FC|Central Stallions|Deren FC|Erchim FC|Hunters FC|Khangarid FC|Khovd FC|Khovd Western FC|Ulaanbaatar FC|Ulaangom City FC" },
+  { code: "tl", country: "Timor-Leste", packName: "East Timor 2027", name: "Liga Futebol Timor-Leste Cup Pool", shortName: "LFTL", type: "cup" as const, teams: "AD SLB|Santa Cruz FC|Karketu Dili FC|Emmanuel FC|Coracao FC|DIT FC|FC Portu Taibese|AD Santo Antonio|Hibers FC|Assalam FC" },
 ] as const;
 
 const additionalClubRows = [...ADDITIONAL_VERIFIED_PACKS, ...ADDITIONAL_VERIFIED_CUP_PACKS].flatMap((league) => league.teams.split('|').map((name, index) => ({
