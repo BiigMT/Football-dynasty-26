@@ -57,16 +57,18 @@ interface ClubTemplate {
 
 const fm27PackId = (name: string) => `fm27_pack_${name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}`;
 
+const verifiedPackClubCount = (packName: string) => VERIFIED_PACK_CLUB_ROWS.filter((club) => club.packName === packName).length;
+
 export const FM27_PACK_CATALOG = FM27_PACK_ROWS.map(([name, country, type, clubCount, competitionCount]) => {
-  const verifiedClubs = VERIFIED_PACK_CLUB_ROWS.filter((club) => club.packName === name).length;
-  const verifiedCompetitions = VERIFIED_PACK_COMPETITIONS.some((competition) => competition.packName === name) ? 1 : 0;
+  const verifiedClubs = verifiedPackClubCount(name);
+  const hasVerifiedCompetition = VERIFIED_PACK_COMPETITIONS.some((competition) => competition.packName === name);
   return {
     id: fm27PackId(name),
     name,
     country,
-    type: type as Competition['type'],
-    clubCount: clubCount + verifiedClubs,
-    competitionCount: competitionCount + verifiedCompetitions,
+    type: (hasVerifiedCompetition ? 'league' : type) as Competition['type'],
+    clubCount: hasVerifiedCompetition ? verifiedClubs : clubCount,
+    competitionCount: hasVerifiedCompetition ? Math.max(1, competitionCount) : competitionCount,
   };
 });
 
@@ -105,7 +107,9 @@ const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
   }
 );
 
-const REAL_VERIFIED_PACK_CLUB_TEMPLATES: ClubTemplate[] = VERIFIED_PACK_CLUB_ROWS.map((row, index) => {
+const REAL_VERIFIED_PACK_CLUB_TEMPLATES: ClubTemplate[] = VERIFIED_PACK_CLUB_ROWS
+  .filter((row) => !FM27_CLUB_ROWS.some((sourceRow) => sourceRow[6].includes(row.packName) && sourceRow[1].trim().toLocaleLowerCase() === row.name.trim().toLocaleLowerCase()))
+  .map((row, index) => {
   const palette = [['#0F766E','#F8FAFC','#D4AF37'],['#B91C1C','#FFFFFF','#111827'],['#1D4ED8','#FFFFFF','#D4AF37'],['#15803D','#FFFFFF','#FACC15'],['#7C3AED','#FFFFFF','#F59E0B']][index % 5];
   return { id: `verified_${row.id}`, name: row.name, shortName: row.shortName, country: row.country, city: row.city,
     stadiumName: 'Home Ground', capacity: 15_000, leagueId: fm27PackId(row.packName), category: 'league',
@@ -133,7 +137,8 @@ export const FM27_IMPORTED_COMPETITIONS: Competition[] = FM27_COMPETITION_ROWS.m
 
 export const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG.map((pack) => {
   const verifiedLeague = VERIFIED_PACK_COMPETITIONS.find((item) => item.packName === pack.name);
-  const sourceClubIds = FM27_CLUB_ROWS.filter((row) => pack.name !== 'Zambian Premier League 2027' && row[6].includes(pack.name)).map((row) => `fm27_club_${row[0]}`);
+  const verifiedPackRows = VERIFIED_PACK_CLUB_ROWS.filter((row) => row.packName === pack.name);
+  const sourceClubIds = FM27_CLUB_ROWS.filter((row) => pack.name !== 'Zambian Premier League 2027' && row[6].includes(pack.name) && (!verifiedLeague || verifiedPackRows.some((verified) => verified.name.trim().toLocaleLowerCase() === row[1].trim().toLocaleLowerCase()))).map((row) => `fm27_club_${row[0]}`);
   const verifiedClubIds = REAL_VERIFIED_PACK_CLUB_TEMPLATES.filter((club) => club.leagueId === pack.id).map((club) => club.id);
   return { id: pack.id, name: verifiedLeague?.name ?? pack.name,
     shortName: verifiedLeague?.shortName ?? pack.name.replace(/[^A-Za-z]/g, '').slice(0, 8).toUpperCase(),
