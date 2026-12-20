@@ -113,8 +113,11 @@ const normalizeClubIdentity = (name: string) => name.toLowerCase().normalize('NF
 
 const REAL_VERIFIED_PACK_CLUB_TEMPLATES: ClubTemplate[] = VERIFIED_PACK_CLUB_ROWS
   .filter((row) => !FM27_CLUB_ROWS.some((sourceRow) => sourceRow[6].includes(row.packName) && sourceRow[1].trim().toLocaleLowerCase() === row.name.trim().toLocaleLowerCase()))
-  .filter((row) => !SHARED_COMPETITION_PACK_NAMES.has(row.packName) || !VERIFIED_PACK_CLUB_ROWS.some((other) =>
-    !SHARED_COMPETITION_PACK_NAMES.has(other.packName) && other.country === row.country && normalizeClubIdentity(other.name) === normalizeClubIdentity(row.name)))
+  .filter((row) => !SHARED_COMPETITION_PACK_NAMES.has(row.packName) || (
+    !FM27_CLUB_ROWS.some((sourceRow) => normalizeClubIdentity(sourceRow[1]) === normalizeClubIdentity(row.name))
+    && !VERIFIED_PACK_CLUB_ROWS.some((other) =>
+      !SHARED_COMPETITION_PACK_NAMES.has(other.packName) && other.country === row.country && normalizeClubIdentity(other.name) === normalizeClubIdentity(row.name))
+  ))
   .map((row, index) => {
   const palette = [['#0F766E','#F8FAFC','#D4AF37'],['#B91C1C','#FFFFFF','#111827'],['#1D4ED8','#FFFFFF','#D4AF37'],['#15803D','#FFFFFF','#FACC15'],['#7C3AED','#FFFFFF','#F59E0B']][index % 5];
   return { id: `verified_${row.id}`, name: row.name, shortName: row.shortName, country: row.country, city: row.city,
