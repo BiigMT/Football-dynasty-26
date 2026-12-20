@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 166 of the 236 archive packs have verified participant lists, covering 2,095 club rows.
-- The other 70 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 167 of the 236 archive packs have verified participant lists, covering 2,122 club rows.
+- The other 69 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -481,3 +481,6 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 - ASEAN Club Championship Shopee Cup 2026/27: 14 clubs in Groups A and B, each playing a single round-robin group stage (42 fixtures total). The two qualifying-playoff winners are Manila Digger FC and Shan United FC. Source: https://www.aseanfootball.org/v3/title-holders-buriram-united-fc-to-face-familiar-foes-in-asean-club-championship-shopee-cup-defence/
 - Gulf Club Champions League 2026/27: 12 clubs in three groups of four, home-and-away group stage (36 fixtures total). Source: https://the-gff.com/en/group-stage-draw-confirms-line-up-for-2026-2027-gulf-club-champions-league/
+
+
+- CONCACAF Champions League 2027 pack: 27 qualified clubs for the 2027 Concacaf Champions Cup. The game schedules 11 two-legged preliminary ties and leaves five entrants on byes; this is a generated in-game draw, not the official bracket (the official draw is scheduled for 21 December 2026). Source: https://www.concacaf.com/competitions/champions-cup/news/2027-concacaf-champions-cup-qualified-clubs
