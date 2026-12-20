@@ -70,8 +70,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2176);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 169);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2188);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 170);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -248,6 +248,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_asean_club_championship_2027', 14, 42],
     ['fm27_pack_gulf_club_champions_league_2027', 12, 36],
     ['fm27_pack_asian_champions_league_2027', 32, 128],
+    ['fm27_pack_pakistan_2027', 12, 12],
     ['fm27_pack_saint_martin_championship_2027', 6, 30],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
@@ -535,5 +536,20 @@ test('AFC Champions League Elite regional league stages give every club eight ga
       assert.equal(teamFixtures.filter((fixture) => fixture.awayClubId === teamId).length, 4);
       assert.equal(new Set(teamFixtures.map((fixture) => fixture.homeClubId === teamId ? fixture.awayClubId : fixture.homeClubId)).size, 8);
     }
+  }
+});
+
+test('Pakistan National Challenge Cup has four three-team single-round-robin groups', () => {
+  const career = createQuickDemoCareer(0);
+  const competition = career.competitions.find((item) => item.id === 'fm27_pack_pakistan_2027');
+  assert.ok(competition, 'Pakistan National Challenge Cup must be included');
+  assert.equal(competition.type, 'cup');
+  assert.equal(competition.teamIds.length, 12);
+  assert.deepEqual(competition.groups?.map((group) => group.teamIds.length), [3, 3, 3, 3]);
+  assert.deepEqual(competition.groups?.map((group) => group.legs), [1, 1, 1, 1]);
+  const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === competition.id);
+  assert.equal(fixtures.length, 12);
+  for (const fixture of fixtures) {
+    assert.ok(competition.groups?.some((group) => group.teamIds.includes(fixture.homeClubId) && group.teamIds.includes(fixture.awayClubId)));
   }
 });
