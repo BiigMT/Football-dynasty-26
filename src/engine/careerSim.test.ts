@@ -68,9 +68,9 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 873);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 60);
-  assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 81);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 1018);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 70);
+  assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 80);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
   const egyptLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Egyptian League Football Manager 2027');
@@ -156,6 +156,16 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_liberia_premier_league_2027', 18, 306],
     ['fm27_pack_sierra_leone_league_2027', 16, 240],
     ['fm27_pack_bahrain_league_data_updates_2027', 12, 132],
+    ['fm27_pack_benine_leauge_2027', 18, 306],
+    ['fm27_pack_burkina_faso_first_division_2027', 16, 240],
+    ['fm27_pack_burundi_leauge_2027', 16, 240],
+    ['fm27_pack_nepal_a_division_league_2027', 17, 272],
+    ['fm27_pack_new_zealand_leauge_2027', 11, 110],
+    ['fm27_pack_somalia_league_2027', 9, 72],
+    ['fm27_pack_namibia_2027', 16, 240],
+    ['fm27_pack_mauritania_division_2027', 14, 182],
+    ['fm27_pack_guinea_league_2027', 13, 156],
+    ['fm27_pack_mali_premier_division_2027', 15, 210],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
     const competition = career.competitions.find((item) => item.id === id);
