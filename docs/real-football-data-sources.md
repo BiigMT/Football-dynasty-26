@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 148 of the 236 archive packs have verified current club lists, covering 1,923 club rows.
-- The other 88 archive packs do not yet have verified pack-level club lists. Of these, the ABCS Tournament has nine source-linked archive participants; the remaining 96 have no source club membership rows yet. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 150 of the 236 archive packs have verified current club lists, covering 1,936 club rows.
+- The other 86 archive packs do not yet have verified pack-level club lists. The 29 archive packs with any source-linked club identities are now represented in the playable competition data; the remaining 86 packs have no source club membership rows yet. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -440,3 +440,9 @@ The following league memberships are based on published 2026/27 or 2026 season c
 
 - Sint Maarten: 2025/26 Sint Maarten Premier League 11-club participant list: https://en.wikipedia.org/wiki/Sint_Maarten_Premier_League and https://www.rsssf.org/tabless/stmaartenchamp.html
 - Suriname: 2026/27 Suriname Major League eleven-club participant list announced by the Surinaamse Voetbal Bond: https://briefsports.net/country/suriname and https://times.app.asrr.nl/artikel/zeven-clubs-maken-zich-op-voor-strijd-in-eerste-divisie-20262027
+
+
+### Verified cup participants
+
+- ABCS Tournament 2027: nine archive-linked participants; cup type is preserved and the nine-team draw now schedules a preliminary round with byes rather than dropping the ninth entrant.
+- US Virgin Islands FA Club Championship 2027: four qualified clubs from the 2026 island leagues; cup type is preserved and the first round schedules both semifinals.
