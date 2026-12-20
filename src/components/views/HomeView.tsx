@@ -57,7 +57,7 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
   return (
     <div className="fd-home-view max-w-[1400px] mx-auto space-y-3">
       {/* Matchday Showcase Hero */}
-      <section className="relative overflow-hidden rounded-[2px] border border-white/12 bg-[#0C1017] min-h-[150px] flex items-center">
+      <section className="fd-command-hero relative overflow-hidden rounded-[2px] border border-white/12 bg-[#0C1017] min-h-[150px] flex items-center">
         <EditorialImage
           src={ASSETS.matchdayTunnel}
           alt="Stadium players tunnel leading onto floodlit pitch"
@@ -167,7 +167,7 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
       </section>
 
       {/* Hairline-Divided Broadcast KPI Strip */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 bg-[#0C1017] border border-white/10 rounded-[2px] divide-y lg:divide-y-0 divide-x divide-white/10">
+      <section className="fd-command-metrics grid grid-cols-2 lg:grid-cols-4 bg-[#0C1017] border border-white/10 rounded-[2px] divide-y lg:divide-y-0 divide-x divide-white/10">
         <div className="px-3 sm:px-4 py-2.5">
           <div className="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-semibold">League Position</div>
           <div className="mt-1 flex items-baseline gap-2.5">
@@ -211,7 +211,7 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
       </section>
 
       {/* Compact hub tabs keep the home screen inside the landscape viewport. */}
-      <div className="flex items-center gap-1 bg-[#0C1017] border border-white/10 p-1">
+      <div className="fd-command-tabs flex items-center gap-1 bg-[#0C1017] border border-white/10 p-1">
         {([
           ['fixtures', 'Fixtures & Table'],
           ['club', 'Club & Medical'],
@@ -225,7 +225,7 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
           </button>
         ))}
       </div>
-      <div className="grid grid-cols-1 bg-[#0C1017] border border-white/10 rounded-[2px] overflow-hidden">
+      <div className="fd-command-hub grid grid-cols-1 bg-[#0C1017] border border-white/10 rounded-[2px] overflow-hidden">
         {/* Left (5 cols): Fixtures, Recent Results & Mini Standings */}
         {hubTab === 'fixtures' && <section className="p-3 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
