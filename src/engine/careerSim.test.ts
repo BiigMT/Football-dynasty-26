@@ -71,7 +71,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
   assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2220);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 181);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 182);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -260,6 +260,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_baltic_cup_u21_2027', 3, 3],
     ['fm27_pack_south_east_asian_under_23_championship_2027', 10, 12],
     ['fm27_pack_south_east_asian_under_19_championship_2027', 11, 15],
+    ['fm27_pack_central_asian_under_19_championship_2027', 5, 10],
     ['fm27_pack_saint_martin_championship_2027', 6, 30],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
@@ -674,4 +675,15 @@ test('ASEAN U23 and U19 championships schedule all published group matches', () 
     assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === item.id).length, item.fixtures);
     assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
   }
+});
+
+test('Central Asian U19 archive pack uses the latest five-team CAFA U20 field', () => {
+  const career = createQuickDemoCareer(0);
+  const competition = career.competitions.find((item) => item.id === 'fm27_pack_central_asian_under_19_championship_2027');
+  assert.ok(competition, 'Central Asian youth championship must be included');
+  assert.equal(competition.teamIds.length, 5);
+  assert.equal(competition.groups?.length, 1);
+  assert.equal(competition.groups?.[0].teamIds.length, 5);
+  assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === competition.id).length, 10);
+  assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
 });
