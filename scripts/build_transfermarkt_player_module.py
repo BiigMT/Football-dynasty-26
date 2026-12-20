@@ -232,6 +232,7 @@ target_countries={"Ghana","Iran","Saudi Arabia","Egypt","Qatar","United Arab Emi
 print(json.dumps({
     "countryClubCounts":{country:len(names) for country,names in sorted(country_club_names.items())},
     "targetCountryClubs":{country:sorted(names) for country,names in country_club_names.items() if country in target_countries},
+    "targetGameClubs":{country:sorted({club["name"] for club in game_clubs if country_norm(club["country"])==country_norm(country)}) for country in target_countries},
     "gameClubCount":len(game_clubs),
     "gameClubSamples":game_clubs[:12],
     "transfermarktClubs":len(club_candidates),
