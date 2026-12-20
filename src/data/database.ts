@@ -581,7 +581,8 @@ function generateKnockoutQuarterFinals(
   compId: string,
   compName: string,
   teamIds: string[],
-  startDate: string
+  startDate: string,
+  legs = 1
 ): Fixture[] {
   const count = teamIds.length;
   if (count < 2) return [];
@@ -596,22 +597,25 @@ function generateKnockoutQuarterFinals(
   const idPrefix = preliminaryMatches > 0 ? 'prelim' : count === 8 ? 'qf' : `r${count}`;
   const fixtures: Fixture[] = [];
   for (let i = 0; i < selected.length - 1; i += 2) {
-    fixtures.push({
-      id: `${compId}_${idPrefix}_${i / 2 + 1}`,
-      competitionId: compId,
-      competitionName: compName,
-      round: roundName,
-      matchday: 1,
-      date: startDate,
-      homeClubId: selected[i],
-      awayClubId: selected[i + 1],
-      played: false,
-      knockout: true,
-    });
+    const matchId = `${compId}_${idPrefix}_${i / 2 + 1}`;
+    for (let leg = 0; leg < legs; leg++) {
+      const reverse = leg % 2 === 1;
+      fixtures.push({
+        id: legs === 1 ? matchId : `${matchId}_leg${leg + 1}`,
+        competitionId: compId,
+        competitionName: compName,
+        round: roundName,
+        matchday: leg + 1,
+        date: addDays(startDate, leg * 7),
+        homeClubId: reverse ? selected[i + 1] : selected[i],
+        awayClubId: reverse ? selected[i] : selected[i + 1],
+        played: false,
+        knockout: true,
+      });
+    }
   }
   return fixtures;
 }
-
 function generateStaffPool(rng: PRNG): StaffMember[] {
   const roles: StaffRole[] = [
     'Assistant Manager', 'Head Coach', 'Fitness Coach', 'Goalkeeping Coach',
@@ -729,7 +733,8 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
     } else if (comp.id === 'cup_world') {
       fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 112)));
     } else if (comp.teamIds.length >= 2) {
-      fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 30)));
+      const knockoutLegs = comp.id === 'fm27_pack_concacaf_champions_league_2027' ? 2 : 1;
+      fixtures.push(...generateKnockoutQuarterFinals(comp.id, comp.name, comp.teamIds, addDays(leagueStart, 30), knockoutLegs));
     }
   }
   fixtures.sort((a, b) => a.date.localeCompare(b.date));
