@@ -211,3 +211,17 @@ test('Gulf U23 and U19 archive packs resolve all eight national teams', () => {
     assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
   }
 });
+
+test('Baltic Cup archive packs resolve all senior and youth national teams', () => {
+  const expected = [
+    ['fm27_pack_baltic_cup_2027', 4],
+    ['fm27_pack_baltic_cup_u19_2027', 3],
+    ['fm27_pack_baltic_cup_u21_2027', 3],
+  ] as const;
+  for (const [id, count] of expected) {
+    const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === id);
+    assert.ok(competition, `${id} must be playable`);
+    assert.equal(competition.teamIds.length, count);
+    assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
+  }
+});
