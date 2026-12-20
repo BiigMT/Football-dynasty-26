@@ -238,3 +238,10 @@ test('ASEAN youth competition packs resolve their full national-team fields', ()
     assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
   }
 });
+
+test('Central Asian youth championship resolves five CAFA national teams', () => {
+  const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === 'fm27_pack_central_asian_under_19_championship_2027');
+  assert.ok(competition, 'Central Asian youth pack must be playable');
+  assert.equal(competition.teamIds.length, 5);
+  assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
+});
