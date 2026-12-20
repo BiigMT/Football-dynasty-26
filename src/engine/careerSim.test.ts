@@ -70,8 +70,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2069);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 164);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2095);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 166);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -245,6 +245,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_british_virgin_premier_league_2027', 9, 72],
     ['fm27_pack_crimea_league_2027', 7, 42],
     ['fm27_pack_comoros_leauge_2027', 3, 3],
+    ['fm27_pack_asean_club_championship_2027', 14, 42],
+    ['fm27_pack_gulf_club_champions_league_2027', 12, 36],
     ['fm27_pack_saint_martin_championship_2027', 6, 30],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
@@ -461,5 +463,33 @@ test('additional national cups keep their full verified participant pools', () =
     assert.equal(competition.teamIds.length, teams);
     const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === id);
     assert.equal(fixtures.length, firstRoundFixtures);
+  }
+});
+
+test('ASEAN Shopee Cup schedules two seven-club single-round-robin groups', () => {
+  const career = createQuickDemoCareer(0);
+  const competition = career.competitions.find((item) => item.id === 'fm27_pack_asean_club_championship_2027');
+  assert.ok(competition, 'ASEAN Club Championship must be included');
+  assert.equal(competition.teamIds.length, 14);
+  assert.deepEqual(competition.groups?.map((group) => group.teamIds.length), [7, 7]);
+  assert.deepEqual(competition.groups?.map((group) => group.legs), [1, 1]);
+  const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === competition.id);
+  assert.equal(fixtures.length, 42);
+  for (const fixture of fixtures) {
+    assert.ok(competition.groups?.some((group) => group.teamIds.includes(fixture.homeClubId) && group.teamIds.includes(fixture.awayClubId)));
+  }
+});
+
+test('Gulf Club Champions League schedules three four-club home-and-away groups', () => {
+  const career = createQuickDemoCareer(0);
+  const competition = career.competitions.find((item) => item.id === 'fm27_pack_gulf_club_champions_league_2027');
+  assert.ok(competition, 'Gulf Club Champions League must be included');
+  assert.equal(competition.teamIds.length, 12);
+  assert.deepEqual(competition.groups?.map((group) => group.teamIds.length), [4, 4, 4]);
+  assert.deepEqual(competition.groups?.map((group) => group.legs), [2, 2, 2]);
+  const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === competition.id);
+  assert.equal(fixtures.length, 36);
+  for (const fixture of fixtures) {
+    assert.ok(competition.groups?.some((group) => group.teamIds.includes(fixture.homeClubId) && group.teamIds.includes(fixture.awayClubId)));
   }
 });
