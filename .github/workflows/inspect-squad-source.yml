@@ -17,10 +17,15 @@ jobs:
           python-version: '3.12'
       - name: Inspect roster archive
         run: python scripts/inspect_squad_archive.py
+      - name: Install EA FC database reader
+        run: npm install --no-save eafc-db-kit
+      - name: Extract real player rosters
+        run: node scripts/extract_fc26_rosters.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: squad-archive-inspection
           path: |
             squad-archive-inspection.json
             squad-source.bin
+            fc26-roster-extract.json
           retention-days: 3
