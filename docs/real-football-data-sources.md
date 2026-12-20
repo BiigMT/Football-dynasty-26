@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 74 league packs have verified current club lists covering 1,070 club rows and generated round-robin schedules.
-- At least 84 of the 236 pack competitions now have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
+- 76 league packs have verified current club lists covering 1,097 club rows and generated round-robin schedules.
+- At least 86 of the 236 pack competitions now have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
 ## Verified league packs
@@ -88,6 +88,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Kazakhstan Premier League 2027 | Kazakhstan Premier League | 16 | 240 |
 | Uzbekistan 2027 | Uzbekistan Super League | 16 | 240 |
 | Costa Rica Primera Div 2027 | Costa Rica Primera División | 10 | 90 |
+| Kyrgyzstani League 2027 | Kyrgyz Higher League | 16 | 240 |
+| Laos Premier League 2027 | Pepsi Lao League 1 | 11 | 110 |
 
 ### Sources for the 25 latest league additions
 
@@ -187,3 +189,9 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Stable Football Dynasty IDs are used for imported clubs and competitions.
 - Real fixture scores are not imported into new careers; matches begin unplayed.
 - Footbe crest images are not bundled because redistribution rights are unclear.
+
+
+### Sources for two additional league additions
+
+- Kyrgyzstan: 2026 Higher League 16-club lineup announced by the Kyrgyz Football Union and reported with the full participating-club list: https://open.kg/en/news/local-news/74854-chempionat-kyrgyzstana-po-futbolu-2026-startuet-1-marta.html
+- Laos: 2026/27 Pepsi Lao League 1 regulations published by the Lao Football Federation, with the current 11-club team list: https://laoff.org.la/storage/document/file/Document_File_EN_1790067316.pdf and https://en.wikipedia.org/wiki/Lao_League_1
