@@ -53,7 +53,7 @@ export function ScoutingAcademyView({
                 'linear-gradient(95deg, rgba(7,9,13,0.97) 0%, rgba(7,9,13,0.82) 55%, rgba(7,9,13,0.4) 100%)',
             }}
           />
-          <div className="relative z-10 w-full px-6 py-5 flex flex-wrap items-end justify-between gap-2.5">
+          <div className="relative z-10 w-full px-4 py-3 flex flex-wrap items-end justify-between gap-2.5">
             <div>
               <div className="text-[11px] uppercase tracking-[0.2em] text-[#14D392] font-bold">
                 {club.name} Development Pathway
@@ -79,7 +79,7 @@ export function ScoutingAcademyView({
           <table className="w-full text-left text-[13px] border-collapse">
             <thead>
               <tr className="bg-[#121722] border-b border-white/10 text-[10px] uppercase tracking-wider text-slate-400">
-                <th className="py-2.5 px-4 font-semibold">Player</th>
+                <th className="py-2 px-3 font-semibold">Player</th>
                 <th className="py-2.5 px-3 font-semibold">Pos</th>
                 <th className="py-2.5 px-2.5 font-semibold text-right">Age</th>
                 <th className="py-2.5 px-2.5 font-semibold text-right">OVR</th>
