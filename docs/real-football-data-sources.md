@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 88 of the 236 archive packs have verified current club lists, covering 1,245 club rows.
-- The other 148 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 92 of the 236 archive packs have verified current club lists, covering 1,294 club rows.
+- The other 144 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -103,6 +103,10 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Trinidad & Tobago Pro League 2027 | TT Premier Football League | 13 | 156 |
 | Fiji National Football League 2027 | Fiji Premier League | 10 | 90 |
 | Guyana League 2027 | GFF Elite League | 10 | 90 |
+| Faroe Islands Premier League 2027 | Meistaradeildin | 10 | 90 |
+| Solomon Islands S-League 2027 | SIFF S-League | 10 | 90 |
+| Cuba National League 2027 | Liga Nacional de Fútbol de Primera División | 16 | 240 |
+| Brunei Super League 2027 | Brunei Super League | 13 | 156 |
 
 ### Sources for the 25 latest league additions
 
@@ -232,3 +236,11 @@ The following league memberships are based on published 2026/27 or 2026 season c
 
 - Fiji: Fiji Football Association's official Extra Premier League 2027 table and opening fixtures list all ten clubs: https://www.fijifootball.com.fj/competition-list/extra-premier-league-2027-2732575649/; the Federation also confirmed Seaqaqa's promotion for 2027: https://www.fijifootball.com.fj/seaqaqa-make-history-with-first-ever-premier-league-promotion/
 - Guyana: 2026/27 GFF Elite League 10-club lineup, cross-checked against the Guyana Football Federation's club licensing update: https://newsroom.gy/2026/07/25/gffs-elite-league-returns-august-29/ and https://www.guyanafootball.org/eight-gff-elite-league-clubs-secure-concacaf-club-licences-for-2026-2027-season/
+
+
+### Sources for four more verified league additions
+
+- Faroe Islands: 2026 Meistaradeildin ten-club participant list: https://www.national-football-teams.com/old/leagues/64/2026_2/Faroe_Islands.html
+- Solomon Islands: Solomon Islands Football Federation's official 2026 S-League announcement and ten confirmed clubs: https://www.siff.com.sb/siff-s-league-2026-season-set-to-kick-off-in-june.htm
+- Cuba: 2026 Liga Nacional de Fútbol de Primera División participant list: https://www.national-football-teams.com/old/leagues/48/2026_2/Cuba.html
+- Brunei: ASEAN Football Federation announcement and RSSSF 2026/27 league table confirming the 13 participating clubs: https://www.aseanfootball.org/v3/category/brunei/ and https://rsssf.org/tablesb/brunei2027.html
