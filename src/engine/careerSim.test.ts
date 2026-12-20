@@ -70,8 +70,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2095);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 166);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2122);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 167);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -492,4 +492,24 @@ test('Gulf Club Champions League schedules three four-club home-and-away groups'
   for (const fixture of fixtures) {
     assert.ok(competition.groups?.some((group) => group.teamIds.includes(fixture.homeClubId) && group.teamIds.includes(fixture.awayClubId)));
   }
+});
+
+test('Concacaf Champions Cup includes 27 clubs and schedules two-leg preliminary ties', () => {
+  const career = createQuickDemoCareer(0);
+  const competition = career.competitions.find((item) => item.id === 'fm27_pack_concacaf_champions_league_2027');
+  assert.ok(competition, 'Concacaf Champions Cup must be included');
+  assert.equal(competition.type, 'cup');
+  assert.equal(competition.teamIds.length, 27);
+  const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === competition.id);
+  assert.equal(fixtures.length, 22);
+  const participants = new Set(fixtures.flatMap((fixture) => [fixture.homeClubId, fixture.awayClubId]));
+  assert.equal(participants.size, 22);
+  const ties = new Map<string, typeof fixtures>();
+  for (const fixture of fixtures) {
+    const key = [fixture.homeClubId, fixture.awayClubId].sort().join('|');
+    ties.set(key, [...(ties.get(key) ?? []), fixture]);
+  }
+  assert.equal(ties.size, 11);
+  assert.ok([...ties.values()].every((tie) => tie.length === 2 && tie[0].homeClubId === tie[1].awayClubId));
+  assert.equal(competition.teamIds.filter((id) => !participants.has(id)).length, 5);
 });
