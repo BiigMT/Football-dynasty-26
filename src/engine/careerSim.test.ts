@@ -71,7 +71,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
   assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2220);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 183);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 185);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -262,6 +262,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_south_east_asian_under_19_championship_2027', 11, 15],
     ['fm27_pack_central_asian_under_19_championship_2027', 5, 10],
     ['fm27_pack_pan_american_games_2027', 8, 12],
+    ['fm27_pack_central_american_games_2027', 6, 6],
+    ['fm27_pack_central_american_caribbean_games_2027', 8, 12],
     ['fm27_pack_saint_martin_championship_2027', 6, 30],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
@@ -697,4 +699,19 @@ test('Pan American Games pack uses the 2023 eight-team U23 group draw', () => {
   assert.deepEqual(competition.groups?.map((group) => group.teamIds.length), [4, 4]);
   assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === competition.id).length, 12);
   assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
+});
+
+test('Central American Games and CAC Games use their latest published U21 group fields', () => {
+  const career = createQuickDemoCareer(0);
+  const expected = [
+    { id: 'fm27_pack_central_american_games_2027', groups: [3, 3], fixtures: 6 },
+    { id: 'fm27_pack_central_american_caribbean_games_2027', groups: [4, 4], fixtures: 12 },
+  ];
+  for (const item of expected) {
+    const competition = career.competitions.find((entry) => entry.id === item.id);
+    assert.ok(competition, `${item.id} must be included`);
+    assert.deepEqual(competition.groups?.map((group) => group.teamIds.length), item.groups);
+    assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === item.id).length, item.fixtures);
+    assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
+  }
 });
