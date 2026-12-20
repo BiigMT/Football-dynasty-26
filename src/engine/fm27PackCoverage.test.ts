@@ -20,6 +20,7 @@ test('audit source club coverage across the complete FM27 pack catalogue', () =>
     packsWithAtLeastTwoSourceClubs: sourcePlayable.length,
     packsWithZeroSourceClubs: noSourceClubs.length,
     sourcePlayablePacks: sourcePlayable,
+    sourceClubRows: FM27_CLUB_ROWS,
     noSourceClubPacks: noSourceClubs.map(({ name, country, type }) => ({ name, country, type })),
   }, null, 2));
   assert.equal(rows.length, 236, 'The uploaded archive catalogue should contain 236 packs.');
