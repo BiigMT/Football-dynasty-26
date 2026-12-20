@@ -10,7 +10,7 @@ on:
       - 'scripts/build_transfermarkt_player_module.py'
       - 'scripts/inspect_squad_archive.py'
 concurrency:
-  group: player-data-refresh-${{ github.ref }}
+  group: fc26-refresh-${{ github.ref }}
   cancel-in-progress: false
 permissions:
   contents: write
