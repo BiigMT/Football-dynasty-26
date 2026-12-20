@@ -742,7 +742,7 @@ export function createNewCareer(
     const clubPlayers: Player[] = [];
     const baseOvr = tpl.rep - 4;
     const isNat = tpl.category === 'national';
-    const realRoster = FC26_PLAYERS_BY_CLUB.get(tpl.name) ?? [];
+    const realRoster = FC26_PLAYERS_BY_CLUB.get(tpl.name.trim()) ?? [];
     const squadSize = isNat ? 18 : realRoster.length >= 20 ? Math.min(25, realRoster.length) : 20;
     const squadRows = realRoster.length >= 11 ? selectRealSquad(realRoster, Math.min(squadSize, realRoster.length)) : null;
     const usedNums = new Set<number>();
