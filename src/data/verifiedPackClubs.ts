@@ -120,6 +120,7 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "gulfcc", country: "International", packName: "Gulf Club Champions League 2027", name: "Gulf Club Champions League", shortName: "GCCL", teams: "NEOM SC|Al Duhail SC|Al Shabab SC|Shaab Hadhramaut SC|Al Nasr SC|Qatar SC|Al Zawraa SC|Al Riffa SC|Al Ettifaq SC|Ajman SC|Erbil SC|Kazma SC" },
   { code: "acle", country: "International", packName: "Asian Champions League 2027", name: "AFC Champions League Elite", shortName: "ACLE", teams: "Al Ahli Saudi FC|Al Ain FC|Al Sadd SC|Esteghlal FC|PFC Neftchi|Air Force SC|Al Nassr Club|Shabab Al Ahli|Al Gharafa SC|Tractor FC|Al Hilal SFC|Al Wasl FC|Al Shamal SC|Al Qadsiah Club|Al Ittihad Club|Pakhtakor|Kashima Antlers|Jeonbuk Hyundai Motors FC|Buriram United|Shanghai Port FC|Newcastle Jets FC|Johor Darul Ta'zim|Vissel Kobe|Daejeon Hana Citizen|Port FC|Beijing FC|Kashiwa Reysol|FC Pohang Steelers|Ratchaburi FC|Kyoto Sanga F.C.|Gamba Osaka|Cong An Ha Noi FC" },
   { code: "pakncc", country: "Pakistan", packName: "Pakistan 2027", name: "PFF National Challenge Cup", shortName: "NCC", teams: "Navy|Pakistan Air Force|Mamsons|WAPDA|KRL|Hazara Coal Company|Army|Railways|International Supply Company|SA Gardens|PACA|NIMSO" },
+  { code: "mk1mfl", country: "North Macedonia", packName: "Macedonian First League 2027", name: "Macedonian First League", shortName: "1.MFL", teams: "Arsimi|Bashkimi|Bregalnica|Shkëndija|Shkëndija 77|Sileks|Skopje|Struga Trim-Lum|Tikvesh|Vardar" },
 ] as const;
 
 const ADDITIONAL_VERIFIED_CUP_PACKS = [
@@ -186,6 +187,9 @@ const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
     "Navy": "Pakistan", "Pakistan Air Force": "Pakistan", "Mamsons": "Pakistan", "WAPDA": "Pakistan",
     "KRL": "Pakistan", "Hazara Coal Company": "Pakistan", "Army": "Pakistan", "Railways": "Pakistan",
     "International Supply Company": "Pakistan", "SA Gardens": "Pakistan", "PACA": "Pakistan", "NIMSO": "Pakistan",
+  },
+  "Macedonian First League 2027": {
+    teams: ["Arsimi", "Bashkimi", "Bregalnica", "Shkëndija", "Shkëndija 77", "Sileks", "Skopje", "Struga Trim-Lum", "Tikvesh", "Vardar"],
   },
 };
 
@@ -471,7 +475,7 @@ export const VERIFIED_PACK_CLUB_ROWS = [
   { id: "mk_bashkimi", name: "Bashkimi", shortName: "BAS", country: "North Macedonia", city: "Kumanovo", packName: "North Macedonian Football Leagues 2027", reputation: 59 },
   { id: "mk_bregalnica", name: "Bregalnica", shortName: "BRE", country: "North Macedonia", city: "Štip", packName: "North Macedonian Football Leagues 2027", reputation: 64 },
   { id: "mk_shkendija", name: "Shkëndija", shortName: "SHK", country: "North Macedonia", city: "Tetovo", packName: "North Macedonian Football Leagues 2027", reputation: 73 },
-  { id: "mk_shkendija_aracinovo", name: "Shkëndija Aračinovo 77", shortName: "SHA", country: "North Macedonia", city: "Aračinovo", packName: "North Macedonian Football Leagues 2027", reputation: 55 },
+  { id: "mk_shkendija_aracinovo", name: "Shkëndija 77", shortName: "SHA", country: "North Macedonia", city: "Aračinovo", packName: "North Macedonian Football Leagues 2027", reputation: 55 },
   { id: "mk_sileks", name: "Sileks", shortName: "SIL", country: "North Macedonia", city: "Kratovo", packName: "North Macedonian Football Leagues 2027", reputation: 66 },
   { id: "mk_skopje", name: "Skopje", shortName: "SKO", country: "North Macedonia", city: "Skopje", packName: "North Macedonian Football Leagues 2027", reputation: 58 },
   { id: "mk_struga", name: "Struga Trim-Lum", shortName: "STR", country: "North Macedonia", city: "Struga", packName: "North Macedonian Football Leagues 2027", reputation: 68 },
@@ -738,7 +742,7 @@ export const VERIFIED_PACK_CLUB_ROWS = [
 ...additionalClubRows,
 ] as const;
 
-const GROUPED_PACK_CONFIG: Record<string, { teams: string[]; groups: Array<{ name: string; teams: string[]; legs: 1 | 2; columns?: string[][] }>; type?: 'league' | 'cup' | 'continental' | 'international' }> = {
+const GROUPED_PACK_CONFIG: Record<string, { teams: string[]; groups?: Array<{ name: string; teams: string[]; legs: 1 | 2; columns?: string[][] }>; type?: 'league' | 'cup' | 'continental' | 'international' }> = {
   "Asean Club Championship 2027": {
     teams: ["Buriram United", "Ratchaburi FC", "Kuching City FC", "Tampines Rovers FC", "Ho Chi Minh City Police FC", "Borneo FC Samarinda", "Manila Digger FC", "Port FC", "Johor Darul Ta'zim FC", "Lion City Sailors FC", "Cong An Ha Noi FC", "Preah Khan Reach Svay Rieng FC", "Persib Bandung", "Shan United FC"],
     groups: [
