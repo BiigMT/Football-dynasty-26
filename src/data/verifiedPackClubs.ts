@@ -181,6 +181,32 @@ const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
       { name: "Group B", legs: 1 as const, teams: ["Oman U20", "Iraq U20", "Bahrain U20", "Egypt U20"] },
     ],
   },
+  {
+    packName: "Baltic Cup 2027",
+    name: "Baltic Cup",
+    shortName: "Baltic",
+    country: "International",
+    type: "international" as const,
+    teams: ["Lithuania", "Latvia", "Estonia", "Faroe Islands"],
+  },
+  {
+    packName: "Baltic Cup U19 2027",
+    name: "Baltic Cup U19",
+    shortName: "U19",
+    country: "International",
+    type: "international" as const,
+    teams: ["Estonia U19", "Latvia U19", "Lithuania U19"],
+    groups: [{ name: "League Stage", legs: 1 as const, teams: ["Estonia U19", "Latvia U19", "Lithuania U19"] }],
+  },
+  {
+    packName: "Baltic Cup U21 2027",
+    name: "Baltic Cup U21",
+    shortName: "U21",
+    country: "International",
+    type: "international" as const,
+    teams: ["Estonia U21", "Latvia U21", "Lithuania U21"],
+    groups: [{ name: "League Stage", legs: 1 as const, teams: ["Estonia U21", "Latvia U21", "Lithuania U21"] }],
+  },
 ];
 
 const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
