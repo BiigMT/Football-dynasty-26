@@ -388,7 +388,7 @@ export const VERIFIED_PACK_CLUB_ROWS = [
   { id: 'ao_bravos', name: 'Bravos do Maquis FC', shortName: 'BRA', country: 'Angola', city: 'Luena', packName: 'Angolan Championship 2027', reputation: 69 },
   { id: 'ao_lunda', name: 'Desportivo da Lunda-Sul', shortName: 'LUS', country: 'Angola', city: 'Saurimo', packName: 'Angolan Championship 2027', reputation: 64 },
   { id: 'ao_maio', name: 'Estrela Clube Primeiro de Maio', shortName: 'MAI', country: 'Angola', city: 'Benguela', packName: 'Angolan Championship 2027', reputation: 61 },
-  { id: 'ao_sao_salvador', name: 'São Salvador do Kongo', shortName: 'SSK', country: 'Angola', city: 'M'banza Kongo', packName: 'Angolan Championship 2027', reputation: 62 },
+  { id: 'ao_sao_salvador', name: 'São Salvador do Kongo', shortName: 'SSK', country: 'Angola', city: 'Mbanza Kongo', packName: 'Angolan Championship 2027', reputation: 62 },
   { id: 'ao_academica', name: 'Académica do Lobito', shortName: 'ACA', country: 'Angola', city: 'Lobito', packName: 'Angolan Championship 2027', reputation: 65 },
   { id: 'ao_sagrada', name: 'Sagrada Esperança', shortName: 'SAG', country: 'Angola', city: 'Dundo', packName: 'Angolan Championship 2027', reputation: 75 },
   { id: 'ao_libolo', name: 'Recreativo do Libolo', shortName: 'LIB', country: 'Angola', city: 'Calulo', packName: 'Angolan Championship 2027', reputation: 67 },
