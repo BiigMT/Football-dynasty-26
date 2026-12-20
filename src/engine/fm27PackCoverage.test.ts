@@ -252,3 +252,16 @@ test('Pan American Games pack resolves all eight U23 national teams', () => {
   assert.equal(competition.teamIds.length, 8);
   assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
 });
+
+test('Central American Games and CAC Games resolve all U21 national teams', () => {
+  const expected = [
+    ['fm27_pack_central_american_games_2027', 6],
+    ['fm27_pack_central_american_caribbean_games_2027', 8],
+  ] as const;
+  for (const [id, count] of expected) {
+    const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === id);
+    assert.ok(competition, `${id} must be playable`);
+    assert.equal(competition.teamIds.length, count);
+    assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
+  }
+});
