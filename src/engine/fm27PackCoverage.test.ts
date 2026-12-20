@@ -80,6 +80,11 @@ test('newly researched 2026/27 leagues are present and playable', () => {
     ['Anguilla League 2027', 10],
     ['Dominican League 2027', 8],
     ['St Lucia First Division 2027', 9],
+    ['Cayman Islands Premier League 2027', 10],
+    ['Aruba League 2027', 10],
+    ['Bahamas BFA Senior League 2027', 8],
+    ['Bermuda Premier Division 2027', 10],
+    ['Grenads Premier Division 2027', 10],
   ] as const;
   for (const [name, clubCount] of expected) {
     assert.ok(FM27_PACK_ROWS.some((row) => row[0] === name), `Archive catalogue is missing ${name}`);
