@@ -342,6 +342,7 @@ export interface CompetitionGroup {
   name: string;
   teamIds: string[];
   legs: 1 | 2;
+  columns?: string[][];
 }
 
 export interface Competition {
