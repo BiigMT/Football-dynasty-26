@@ -245,3 +245,10 @@ test('Central Asian youth championship resolves five CAFA national teams', () =>
   assert.equal(competition.teamIds.length, 5);
   assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
 });
+
+test('Pan American Games pack resolves all eight U23 national teams', () => {
+  const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === 'fm27_pack_pan_american_games_2027');
+  assert.ok(competition, 'Pan American Games pack must be playable');
+  assert.equal(competition.teamIds.length, 8);
+  assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
+});
