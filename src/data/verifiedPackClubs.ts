@@ -157,7 +157,7 @@ const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
       { name: "Group B", legs: 1 as const, teams: ["United Arab Emirates", "Qatar", "Bahrain", "Yemen"] },
     ],
   },
-] as const;
+];
 
 const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
   "Asean Club Championship 2027": {
