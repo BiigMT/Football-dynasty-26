@@ -4,8 +4,9 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 76 league packs have verified current club lists covering 1,097 club rows and generated round-robin schedules.
-- At least 86 of the 236 pack competitions now have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
+- 76 of the 236 archive packs have verified current club lists, covering 1,097 club rows.
+- The other 160 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
 ## Verified league packs
@@ -77,7 +78,7 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Benine Leauge 2027 | Celtiis Ligue 1 | 18 | 306 |
 | Burkina Faso First Division 2027 | Burkina Faso Premier League | 16 | 240 |
 | Burundi Leauge 2027 | Burundi Ligue A | 16 | 240 |
-| Nepal A-Division League 2027 | ANFA National League | 17 | 272 |
+| Nepal A-Division League 2027 | ANFA National League | 17 | 136 |
 | New Zealand Leauge 2027 | Dettol National League Championship | 11 | 110 |
 | Somalia League 2027 | Somali First Division | 9 | 72 |
 | Namibia 2027 | Namibia Premier Football League | 16 | 240 |
