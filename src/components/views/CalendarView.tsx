@@ -72,7 +72,7 @@ export function CalendarView({
   };
 
   return (
-    <div className="space-y-5 max-w-[1400px] mx-auto">
+    <div className="space-y-2.5 max-w-[1400px] mx-auto">
       {/* Control Strip */}
       <section className="bg-[#0C1017] border border-white/10 rounded-[2px] px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
         <div>
@@ -153,7 +153,7 @@ export function CalendarView({
 
         <div className="grid grid-cols-7 divide-x divide-y divide-white/[0.06]">
           {cells.map((cell, i) => {
-            if (!cell) return <div key={`e_${i}`} className="min-h-[84px] sm:min-h-[96px] bg-[#090C11]" />;
+            if (!cell) return <div key={`e_${i}`} className="min-h-[58px] sm:min-h-[64px] bg-[#090C11]" />;
             const isToday = cell.iso === career.currentDate;
             const isFuture = cell.iso > career.currentDate;
             const fx = userFixtureByDate.get(cell.iso);
@@ -176,7 +176,7 @@ export function CalendarView({
                 disabled={!isFuture}
                 onClick={() => isFuture && onSimulateToDate(cell.iso)}
                 title={isFuture ? `Simulate to ${formatDateShort(cell.iso)}` : undefined}
-                className={`min-h-[84px] sm:min-h-[96px] p-2 text-left flex flex-col justify-between transition-colors ${
+                className={`min-h-[84px] sm:min-h-[96px] p-1.5 text-left flex flex-col justify-between transition-colors ${
                   isToday
                     ? 'bg-[#10B981]/14 ring-1 ring-inset ring-[#10B981]'
                     : isFuture
