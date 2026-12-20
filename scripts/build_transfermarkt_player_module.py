@@ -1,4 +1,4 @@
-import base64, csv, gzip, json, re, unicodedata
+import base64, csv, difflib, gzip, json, re, unicodedata
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
@@ -84,7 +84,22 @@ aliases={
     "PEC Zwolle":["Zwolle"],"Paris Saint-Germain FC":["Paris Saint-Germain"],
     "AS Monaco FC":["Monaco"],"Olympique de Marseille":["Marseille"],"Olympique Lyonnais":["Lyon"],
     "Bayer 04 Leverkusen":["Bayer Leverkusen"],"1. FC Köln":["Cologne","Koln"],
-    "FC Bayern München":["Bayern Munich","Bayern München"],"Borussia Mönchengladbach":["Monchengladbach"],
+    "FC Bayern München":["Bayern Munich","Bayern München"],"Borussia Mönchengladbach":["Monchengladbach","Borussia M'gladbach"],
+    "Al-Ain SC":["Al Ain FC","Al Ain FC (UAE)"],"El Ahly Cairo":["Al Ahly","Al Ahly SC"],
+    "FC Twente '65":["FC Twente"],"Bologna FC 1909":["Bologna"],"Cagliari Calcio":["Cagliari"],
+    "Udinese Calcio":["Udinese"],"Parma Calcio 1913":["Parma"],"US Sassuolo Calcio":["Sassuolo"],
+    "Saudi Pro League":[""],"Asante Kotoko":["Asante Kotoko SC"],"Aduana Stars":["Aduana FC"],
+    "Ashantigold '04":["FC Ashantigold","Ashanti Gold SC 04"],"Bibiani Gold Stars":["Bibiani Goldstars"],
+    "Debibi United":["Debibi United FC"],"Medeama SC":["Medeama"],"Samartex FC":["Samartex"],
+    "Young Apostles":["Young Apostles FC"],"Tractor FC":["Tractor Sazi"],"Persepolis FC":["Persepolis"],
+    "Fajr Sepasi Shiraz":["Fajr Shahid Sepasi"],"Gol Gohar Sirjan FC":["Gol Gohar FC"],
+    "Malavan of Bandar Anzali":["Malavan FC"],"Zob Ahan Esfahan":["FC Zob Ahan"],
+    "AS FAR":["ASFAR"],"COD Meknès":["CODM"],"DH El-Jadida":["DHJ"],"FUS Rabat":["FUS"],
+    "HUS Agadir":["HUSA"],"IR Tanger":["IRT"],"KAC Marrakech":["KACM"],"MAS Fez":["MAS"],
+    "MA Tétouan":["MAT"],"Raja CA":["Raja"],"RCA Zemamra":["RCAZ"],"RS Berkane":["RSB"],
+    "US Amal Tiznit":["USAT"],"WS Témara":["WST"],"Wydad AC":["WAC"],
+    "Enugu Rangers":["Rangers International FC"],"Abia Warriors":["Abia Warriors FC"],
+    "Enyimba":["Enyimba FC"],"Kano Pillars":["Kano Pillars FC"],"Shooting Stars":["Shooting Stars Sports Club (3SC)"],
 }
 for club in game_clubs:
     country=country_norm(club["country"])
@@ -112,6 +127,17 @@ for club in clubs:
         candidates |= game_index.get((country,v),set())
     if not candidates:
         for v in variants(club.get("name","")): candidates |= game_index.get(("",v),set())
+    if len(candidates)!=1:
+        source_name=club.get("name","")
+        source_variants=variants(source_name)
+        scored=[]
+        for game_club in game_clubs:
+            if country and country_norm(game_club["country"])!=country: continue
+            score=max((difflib.SequenceMatcher(None, norm(source_name), norm(game_club["name"])).ratio(), *[difflib.SequenceMatcher(None, v, norm(game_club["name"])).ratio() for v in source_variants]))
+            if score>=0.84: scored.append((score,game_club["name"]))
+        scored.sort(reverse=True)
+        if scored and (len(scored)==1 or scored[0][0]-scored[1][0]>=0.04):
+            candidates={scored[0][1]}
     if len(candidates)==1:
         game_name=next(iter(candidates))
         if norm(game_name) not in fc26_names:
