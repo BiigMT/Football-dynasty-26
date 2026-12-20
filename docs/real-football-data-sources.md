@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 125 of the 236 archive packs have verified current club lists, covering 1,664 club rows.
-- The other 111 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 130 of the 236 archive packs have verified current club lists, covering 1,728 club rows.
+- The other 106 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -140,6 +140,11 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Sudan Premier League 2027 | Sudani Premier League | 33 | 528 |
 | Central African First Division 2027 | Première Division | 9 | 72 |
 | St Pierre & Miquelon Division 2027 | Ligue de Football de Saint-Pierre-et-Miquelon | 3 | 6 |
+| Zanzibar Division 2027 | PBZ Premier League | 16 | 240 |
+| New Caledonia Super League 2027 | Super Ligue | 10 | 90 |
+| Sri Lankan Football Premier League 2027 | Sri Lanka Premier League | 9 | 72 |
+| Tahiti First Division 2027 | Tahiti Ligue 1 | 17 | 272 |
+| North Korean Premier Football League 2027 | DPR Korea Premier Football League | 12 | 132 |
 
 ### Sources for the 25 latest league additions
 
@@ -356,3 +361,13 @@ The following league memberships are based on published 2026/27 or 2026 season c
 
 - Central African Republic: 2025/26 Première Division nine-club participant list: https://www.national-football-teams.com/old/leagues/39/2025_1/Central_African_Republic.html
 - Saint Pierre & Miquelon: 2026 three-club league participant list: https://www.national-football-teams.com/old/leagues/231/2026_2/Untitled.html
+
+
+### Sources for five additional verified league additions
+
+- Zanzibar: Zanzibar Football Association's 2026/27 PBZ Premier League 16-club participant table: https://zanzibar-fa.com/zanzibar-premier-league-table/ and https://zanzibar-fa.com/2026/10/30/polisi-sc-win-to-pile-pressure-on-zimamoto-in-pbz-premier-league/
+- New Caledonia: RSSSF 2026 Super Ligue final table, listing all ten clubs: https://www.rsssf.org/tablesn/newcal2026.html
+- Sri Lanka: Football Federation of Sri Lanka's 2026/27 Premier League nine-club list: https://www.national-football-teams.com/app.php/old/leagues/175/2026_1/Sri_Lanka.html
+- Tahiti: Fédération Tahitienne de Football's official 2026/27 senior men's championship regulations, Annex 3, listing 17 participants: https://www.ftf.pf/cms/wp-content/uploads/2026/09/Reglements-generaux-saison-2026-2027-annexe-3-Reglement-Championnats-seniors-hommes-de-Tahiti.pdf
+- North Korea: 2025/26 DPR Korea Premier Football League 12-club participant list: https://en.wikipedia.org/wiki/2025%E2%80%9326_DPR_Korea_Premier_Football_League
+- Note: the New Caledonia, Tahiti and North Korea competitions have special multi-stage/points formats that are not fully modeled by the current generic round-robin scheduler.
