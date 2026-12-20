@@ -121,7 +121,7 @@ POSITION_MAP={
     "Goalkeeper":"GK","Centre-Back":"CB","Left-Back":"LB","Right-Back":"RB",
     "Defensive Midfield":"CDM","Central Midfield":"CM","Attacking Midfield":"CAM",
     "Left Midfield":"LM","Right Midfield":"RM","Left Winger":"LW","Right Winger":"RW",
-    "Second Striker":"CF","Centre-Forward":"ST",
+    "Second Striker":"CF","Centre-Forward":"ST","Centre Forward":"ST",\n    "Defender":"CB","Midfield":"CM","Attack":"ST",
 }
 def safe_int(value, default=0):
     try: return int(float(value))
