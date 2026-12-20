@@ -71,7 +71,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
   assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2220);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 173);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 174);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -252,6 +252,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_dominican_rep_liga_dominicana_2027', 12, 66],
     ['fm27_pack_macedonian_first_league_2027', 10, 180],
     ['fm27_pack_bosnia_and_herzegovina_leauge_2027', 10, 180],
+    ['fm27_pack_gulf_cup_of_nations_2027', 8, 12],
     ['fm27_pack_saint_martin_championship_2027', 6, 30],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
@@ -600,5 +601,21 @@ test('Bosnia and Herzegovina Premier League alias shares ten clubs and 36 rounds
     assert.equal(teamFixtures.length, 36);
     assert.equal(teamFixtures.filter((fixture) => fixture.homeClubId === teamId).length, 18);
     assert.equal(teamFixtures.filter((fixture) => fixture.awayClubId === teamId).length, 18);
+  }
+});
+
+test('Khaleeji 27 uses the official eight national teams and two confirmed groups', () => {
+  const career = createQuickDemoCareer(0);
+  const competition = career.competitions.find((item) => item.id === 'fm27_pack_gulf_cup_of_nations_2027');
+  assert.ok(competition, 'Gulf Cup of Nations pack must be included');
+  assert.equal(competition.type, 'cup');
+  assert.equal(competition.teamIds.length, 8);
+  assert.deepEqual(competition.groups?.map((group) => group.teamIds.length), [4, 4]);
+  const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === competition.id);
+  assert.equal(fixtures.length, 12);
+  const nationalIds = new Set(['nat_sau', 'nat_irq', 'nat_omn', 'nat_kuw', 'nat_uae', 'nat_qat', 'nat_bhr', 'nat_yem']);
+  assert.ok(competition.teamIds.every((id) => nationalIds.has(id)));
+  for (const fixture of fixtures) {
+    assert.ok(competition.groups?.some((group) => group.teamIds.includes(fixture.homeClubId) && group.teamIds.includes(fixture.awayClubId)));
   }
 });
