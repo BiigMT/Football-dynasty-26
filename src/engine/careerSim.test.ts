@@ -12,10 +12,10 @@ import {
 } from './careerSim';
 import { quickSimulateFixture } from './matchSim';
 
-test('database generates 13 leagues, national teams, and valid 20-player club squads', () => {
+test('database generates 8 real leagues, national teams, and valid 20-player club squads', () => {
   const career = createQuickDemoCareer(0);
   const leagues = career.competitions.filter((c) => c.type === 'league');
-  assert.equal(leagues.length, 13);
+  assert.equal(leagues.length, 8);
   const premier = leagues.find((c) => c.id === 'lg_premier');
   assert.ok(premier);
   assert.equal(premier.teamIds.length, 20);
@@ -24,6 +24,20 @@ test('database generates 13 leagues, national teams, and valid 20-player club sq
   assert.ok(championship);
   assert.equal(championship.teamIds.length, 24);
   assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === 'lg_championship').length, 552);
+  const expectedEuropeanLeagues = [
+    ['lg_laliga', 20, 380],
+    ['lg_bundesliga', 18, 306],
+    ['lg_seriea', 20, 380],
+    ['lg_ligue1', 18, 306],
+    ['lg_eredivisie', 18, 306],
+    ['lg_primeira', 18, 306],
+  ] as const;
+  for (const [id, teams, matches] of expectedEuropeanLeagues) {
+    const league = leagues.find((competition) => competition.id === id);
+    assert.ok(league, `missing ${id}`);
+    assert.equal(league.teamIds.length, teams);
+    assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === id).length, matches);
+  }
   const userClub = career.clubs[career.userClubId];
   assert.equal(userClub.lineupIds.length, 20);
   assert.ok(career.fixtures.length > 250);
