@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 176 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
-- The other 60 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 179 of the 236 archive packs have verified participant lists, covering 2,220 club rows.
+- The other 57 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -175,6 +175,9 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Gulf Cup of Nations 2027 | Khaleeji 27 (2026 field) | 8 | 12 |
 | Gulf Cup of Nations U23 2027 | Gulf Cup U23 (2025 field) | 8 | 12 |
 | Gulf Cup of Nations U19 2027 | Gulf Cup U20 (2025 field) | 8 | 12 |
+| Baltic Cup 2027 | Baltic Cup (2026 field) | 4 | 4 |
+| Baltic Cup U19 2027 | Baltic Cup U19 (2026 field) | 3 | 3 |
+| Baltic Cup U21 2027 | Baltic Cup U21 (2026 field) | 3 | 3 |
 | Mayotte 2027 | Mayotte Regional 1 Cup Pool | 12 | 4 |
 | Liechtenstein 2027 | Interum FL-Cup | 18 | 2 |
 | Maldives 2027 | Dhivehi Premier League Cup Pool | 10 | 2 |
@@ -528,3 +531,8 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 - Gulf Cup of Nations U23 2027 pack: the latest published U23 edition (Qatar 2025) featured all eight Gulf national teams. Group A: Qatar, Saudi Arabia, Bahrain, Kuwait; Group B: Iraq, UAE, Oman, Yemen. The game schedules the 12 single-round-robin group matches. Source: https://agcff.com/13668/ and https://www.olympic.qa/media-center/qatar-drawn-saudi-arabia-bahrain-and-kuwait-gulf-cup-u-23-group
 - Gulf Cup of Nations U19 2027 pack: the archive uses U19, while the latest official event located is the 2025 Gulf U20 Championship. Its eight-team field included Saudi Arabia, Qatar, Kuwait, Yemen, Oman, Iraq, Bahrain and invited Egypt (the UAE withdrew). The game uses that published two-group field as the latest age-group reference, not as a confirmed 2027 roster. Sources: https://www.saff.com.sa/en/news.php?id=3848 and https://www.qfa.qa/en/news/qatar-drawn-in-group-a-for-gulf-cup-u-20-championship
+
+
+- Baltic Cup 2027 pack: four national teams from the latest published 2026 edition — Lithuania, Latvia, Estonia and Faroe Islands. The game carries forward the 2026 semifinal/final/third-place bracket as the latest known format; this is not a confirmed 2027 draw. Sources: https://fcilevadia.ee/en/peetson-and-liivak-called-up-to-the-estonia-national-team/ and https://news.err.ee/1610051407/13-yellow-cards-shown-as-estonia-beats-lithuania-1-0-to-retain-baltic-cup
+- Baltic Cup U19 2027 pack: the 2026 tournament field was Estonia, Latvia and Lithuania; the game schedules the three single-round-robin fixtures. Source: https://www.lff.lt/vaikinu-u19-rinktine-pergalingai-startavo-baltijos-taures-turnyre/
+- Baltic Cup U21 2027 pack: the 2026 field was Estonia, Latvia and Lithuania; the game schedules the three single-round-robin fixtures. Source: https://www.lff.lt/patvirtinta-u21-rinktines-sudėtis-baltijos-taures-turnyrui/
