@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 150 of the 236 archive packs have verified current club lists, covering 1,936 club rows.
-- The other 86 archive packs do not yet have verified pack-level club lists. The 29 archive packs with any source-linked club identities are now represented in the playable competition data; the remaining 86 packs have no source club membership rows yet. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 162 of the 236 archive packs have verified participant lists, covering 2,090 club rows.
+- The other 74 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
