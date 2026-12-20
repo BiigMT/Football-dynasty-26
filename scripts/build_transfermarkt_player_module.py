@@ -88,7 +88,7 @@ aliases={
     "Al-Ain SC":["Al Ain FC","Al Ain FC (UAE)"],"El Ahly Cairo":["Al Ahly","Al Ahly SC"],
     "FC Twente '65":["FC Twente"],"Bologna FC 1909":["Bologna"],"Cagliari Calcio":["Cagliari"],
     "Udinese Calcio":["Udinese"],"Parma Calcio 1913":["Parma"],"US Sassuolo Calcio":["Sassuolo"],
-    "Saudi Pro League":[""],"Asante Kotoko":["Asante Kotoko SC"],"Aduana Stars":["Aduana FC"],
+    "Asante Kotoko":["Asante Kotoko SC"],"Aduana Stars":["Aduana FC"],
     "Ashantigold '04":["FC Ashantigold","Ashanti Gold SC 04"],"Bibiani Gold Stars":["Bibiani Goldstars"],
     "Debibi United":["Debibi United FC"],"Medeama SC":["Medeama"],"Samartex FC":["Samartex"],
     "Young Apostles":["Young Apostles FC"],"Tractor FC":["Tractor Sazi"],"Persepolis FC":["Persepolis"],
@@ -212,6 +212,20 @@ content=(
     + 'export const TRANSFERMARKT_REAL_PLAYERS = JSON.parse(await new Response(stream).text()) as readonly FC26RealPlayerRecord[];\n'
 )
 (ROOT/"src/data/transfermarktRealPlayers.ts").write_text(content,encoding="utf-8")
+matched_ids=set(club_candidates)
+audit={
+    "sourceClubCount":len(clubs),
+    "sourcePlayerCount":len(players),
+    "gameClubCount":len(game_clubs),
+    "matchedClubCount":len(club_candidates),
+    "matchedClubNames":sorted({row["gameClubName"] for row in club_candidates.values()}),
+    "unmatchedSourceClubs":[
+        {"name":row.get("name",""),"country":country_norm(competitions.get(row.get("domestic_competition_id",""),"")),"lastSeason":row.get("last_season","")}
+        for row in clubs if row.get("club_id","").strip() not in matched_ids
+    ],
+    "gameClubNames":sorted({row["name"] for row in game_clubs}),
+}
+(ROOT/"transfermarkt-player-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
 print(json.dumps({
     "gameClubCount":len(game_clubs),
     "gameClubSamples":game_clubs[:12],
