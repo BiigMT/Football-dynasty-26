@@ -689,6 +689,7 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
         'fm27_pack_eq_guinea_first_division_2027',
         'fm27_pack_libya_league_data_updates_2027',
         'fm27_pack_sudan_premier_league_2027',
+        'fm27_pack_comoros_leauge_2027',
       ]);
       const legs = singleLegPackIds.has(comp.id) ? 1 : 2;
       fixtures.push(...generateRoundRobinFixtures(comp.id, comp.name, comp.teamIds, competitionStart, 7, legs));
