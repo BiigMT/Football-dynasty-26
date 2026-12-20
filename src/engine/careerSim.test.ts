@@ -70,8 +70,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 1936);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 150);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 1976);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 153);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -419,4 +419,22 @@ test('US Virgin Islands club championship cup schedules all four qualified teams
   const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === competition.id);
   assert.equal(fixtures.length, 2);
   assert.ok(fixtures.every((fixture) => fixture.round === 'Semi-Final'));
+});
+
+test('verified Mayotte, Liechtenstein and Maldives cups schedule all entrants', () => {
+  const career = createQuickDemoCareer(0);
+  const expected = [
+    ['fm27_pack_mayotte_2027', 12, 4],
+    ['fm27_pack_liechtenstein_2027', 18, 2],
+    ['fm27_pack_maldives_2027', 10, 2],
+  ] as const;
+  for (const [id, teams, firstRoundFixtures] of expected) {
+    const competition = career.competitions.find((item) => item.id === id);
+    assert.ok(competition, `${id} must be included in a new career`);
+    assert.equal(competition.type, 'cup');
+    assert.equal(competition.teamIds.length, teams);
+    const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === id);
+    assert.equal(fixtures.length, firstRoundFixtures);
+    assert.ok(fixtures.every((fixture) => fixture.round === 'Preliminary Round'));
+  }
 });
