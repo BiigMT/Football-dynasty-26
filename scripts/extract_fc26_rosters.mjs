@@ -32,7 +32,7 @@ const packedMatch = fm27Source.match(/atob\("([^"]+)"\)/);
 if (!packedMatch) throw new Error('FM27 pack data payload missing');
 const fm27 = JSON.parse(gunzipSync(Buffer.from(packedMatch[1], 'base64')).toString('utf8'));
 for (const row of fm27.clubs) gameNames.add(row[1]);
-for (const path of ['src/data/realEurope.ts', 'src/data/realEpl.ts', 'src/data/realChampionship.ts', 'src/data/realZambia.ts']) {
+for (const path of ['src/data/realEurope.ts', 'src/data/realEpl.ts', 'src/data/realChampionship.ts', 'src/data/realZambia.ts', 'src/data/verifiedPackClubs.ts']) {
   const source = await readFile(path, 'utf8');
   for (const match of source.matchAll(/["']?name["']?\s*:\s*["']([^"']+)["']/g)) gameNames.add(match[1]);
 }
