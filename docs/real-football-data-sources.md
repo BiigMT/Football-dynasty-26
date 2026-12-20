@@ -118,7 +118,7 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Benin: official 2026/27 Celtiis Ligue 1 18-club list and home venues: https://www.benin-sports.com/football-ligue-1-2026-2027-la-domiciliation-des-18-clubs-officiellement-devoilee/
 - Burkina Faso: 2026/27 Premier League club list: https://www.besoccer.com/competition/teams/premiere_division_burkina_faso/groupall
 - Burundi: 2026/27 Ligue A 16-club list: https://www.national-football-teams.com/app.php/de/old/leagues/33/2026_1/Burundi.html
-- Nepal: 2026 ANFA National League 17-club participants and official fixture list: https://english.nepalnews.com/s/sports/national-football-league-starts-wednesday-with-rs-5-million-prize/ and https://www.setopati.com/uploads/pdf/NATIONAL-LEAGUE-MAIN-FIXTURE-1767531239.pdf
+- Nepal: ANFA's 2026 National League 17-club participants and single round-robin competition system (136 matches): https://www.the-anfa.com/storage/downloads/National_League_Regulations%202082_1766919554.pdf and https://english.nepalnews.com/s/sports/national-football-league-starts-wednesday-with-rs-5-million-prize/
 - New Zealand: New Zealand Football's official 2026 Dettol National League Championship 11-team list: https://www.nzfootball.co.nz/newsarticle/170010?newsfeedId=1275538
 - Somalia: 2026/27 First Division club list: https://www.national-football-teams.com/old/leagues/171/2026_1/Somalia.html
 - Namibia: current 2026/27 16-club Premier Football League standings and club directory: https://sports.amateta.com/standings.php and https://www.shensuansports.com/en/competition/namibia-premier-league-2788
