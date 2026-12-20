@@ -224,7 +224,14 @@ audit={
     "gameClubNames":sorted({row["name"] for row in game_clubs}),
 }
 (ROOT/"transfermarkt-player-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
+country_club_names=defaultdict(list)
+for row in clubs:
+    country_name=competitions.get(row.get("domestic_competition_id",""),"")
+    if country_name: country_club_names[country_name].append(row.get("name",""))
+target_countries={"Ghana","Iran","Saudi Arabia","Egypt","Qatar","United Arab Emirates","Vietnam","Thailand","Zambia","Nigeria","Morocco","South Africa","Brazil","Argentina","Mexico","United States"}
 print(json.dumps({
+    "countryClubCounts":{country:len(names) for country,names in sorted(country_club_names.items())},
+    "targetCountryClubs":{country:sorted(names) for country,names in country_club_names.items() if country in target_countries},
     "gameClubCount":len(game_clubs),
     "gameClubSamples":game_clubs[:12],
     "transfermarktClubs":len(club_candidates),
