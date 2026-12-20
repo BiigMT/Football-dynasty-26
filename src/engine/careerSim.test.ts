@@ -38,12 +38,16 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 31);
+  assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 35);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
   const egyptLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Egyptian League Football Manager 2027');
   assert.equal(egyptLeaguePack?.clubCount, 20);
-  assert.equal(Object.values(career.clubs).filter((club) => club.id.startsWith('verified_')).length, 94);
+  assert.equal(FM27_PACK_CATALOG.find((pack) => pack.name === 'Ghanaian Premier Division 2027')?.clubCount, 18);
+  assert.equal(FM27_PACK_CATALOG.find((pack) => pack.name === 'Iranian Professional League 2027')?.clubCount, 18);
+  assert.equal(FM27_PACK_CATALOG.find((pack) => pack.name === 'Morocco Groupement National de Football 2027')?.clubCount, 16);
+  assert.equal(FM27_PACK_CATALOG.find((pack) => pack.name === 'Nigeria 2027')?.clubCount, 20);
+  assert.equal(Object.values(career.clubs).filter((club) => club.id.startsWith('verified_')).length, 166);
   const verifiedPackCounts = [
     ['fm27_pack_egyptian_league_football_manager_2027', 20, 380],
     ['fm27_pack_saudi_league_data_updates_2027', 18, 306],
@@ -51,6 +55,10 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_uae_league_data_updates_2027', 14, 182],
     ['fm27_pack_vietnam_v_league_division_one_2027', 14, 182],
     ['fm27_pack_thai_league_2027', 16, 240],
+    ['fm27_pack_ghanaian_premier_division_2027', 18, 306],
+    ['fm27_pack_iranian_professional_league_2027', 18, 306],
+    ['fm27_pack_morocco_groupement_national_de_football_2027', 16, 240],
+    ['fm27_pack_nigeria_2027', 20, 380],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
     const competition = career.competitions.find((item) => item.id === id);
