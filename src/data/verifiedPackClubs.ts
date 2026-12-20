@@ -116,7 +116,12 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "cr", country: "Crimea", packName: "Crimea League 2027", name: "CFU Premier League", shortName: "CFU", teams: "Tavriya Simferopol|MFC Yalta|FC Qamaci|MAK|Ocean Kerch|Sparta-KT|FC Theodosia" },
 ] as const;
 
-const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
+const ADDITIONAL_VERIFIED_CUP_PACKS = [
+  { code: "abcs", country: "International", packName: "ABCS Tournament 2027", name: "ABCS Tournament", shortName: "ABCS", type: "cup" as const, teams: "Anguilla Football Association Development Team|Lymers|ASV Black Eagles|ASV Buru|Dakota|Estrella|La Fama|RCA|SV Britannia" },
+  { code: "vi", country: "United States Virgin Islands", packName: "US Virgin Islands FA Club Championship 2027", name: "USVIF National Club Championship", shortName: "USVIF", type: "cup" as const, teams: "Rovers FC Christiansted|Helenites SC Grove Place|La Raza FC Charlotte Amalie|New Vibes Charlotte Amalie" },
+] as const;
+
+const additionalClubRows = [...ADDITIONAL_VERIFIED_PACKS, ...ADDITIONAL_VERIFIED_CUP_PACKS].flatMap((league) => league.teams.split('|').map((name, index) => ({
   id: `${league.code}_${name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}_${index + 1}`,
   name,
   shortName: name.replace(/[^A-Za-z0-9]/g, '').slice(0, 3).toUpperCase(),
@@ -665,7 +670,7 @@ export const VERIFIED_PACK_CLUB_ROWS = [
 ...additionalClubRows,
 ] as const;
 
-export const VERIFIED_PACK_COMPETITIONS = [
+export const VERIFIED_PACK_COMPETITIONS: Array<{ packName: string; name: string; shortName: string; country: string; type?: 'league' | 'cup' | 'continental' | 'international' }> = [
   { packName: 'Egyptian League Football Manager 2027', name: 'Egyptian Premier League', shortName: 'EPL', country: 'Egypt' },
   { packName: 'Saudi League & Data Updates 2027', name: 'Saudi Pro League', shortName: 'SPL', country: 'Saudi Arabia' },
   { packName: 'Qatar League & Data Updates 2027', name: 'Qatar Stars League', shortName: 'QSL', country: 'Qatar' },
@@ -702,4 +707,5 @@ export const VERIFIED_PACK_COMPETITIONS = [
   { packName: 'Rwanda First Division 2027', name: 'BK Pro League', shortName: 'BKPL', country: 'Rwanda' },
   { packName: 'Gambia First Division 2027', name: 'GFF First Division League', shortName: 'GFF1', country: 'Gambia' },
   ...ADDITIONAL_VERIFIED_PACKS.map(({ packName, name, shortName, country }) => ({ packName, name, shortName, country })),
-] as const;
+  ...ADDITIONAL_VERIFIED_CUP_PACKS.map(({ packName, name, shortName, country, type }) => ({ packName, name, shortName, country, type })),
+];
