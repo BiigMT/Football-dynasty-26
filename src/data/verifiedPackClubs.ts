@@ -130,6 +130,7 @@ const ADDITIONAL_VERIFIED_CUP_PACKS = [
   { code: "cw", country: "Curacao", packName: "Curacao Kampionato Liga 2027", name: "Liga MCB First Division Cup Pool", shortName: "LMCB", type: "cup" as const, teams: "RKSV Centro Dominguito|Centro Social Dep Barber|CRKSV Jong Colombia|Jong Holland|SC Atletiko Salina|Scherpenheuvel|Sport Unie Brion Trappers|SV UNDEBA|SV Victory Boys|Inter Willemstad" },
   { code: "mn", country: "Mongolia", packName: "Mongolia 2027", name: "Mongolian Premier League Cup Pool", shortName: "MPL", type: "cup" as const, teams: "Amtat FC|Central Stallions|Deren FC|Erchim FC|Hunters FC|Khangarid FC|Khovd FC|Khovd Western FC|Ulaanbaatar FC|Ulaangom City FC" },
   { code: "tl", country: "Timor-Leste", packName: "East Timor 2027", name: "Liga Futebol Timor-Leste Cup Pool", shortName: "LFTL", type: "cup" as const, teams: "AD SLB|Santa Cruz FC|Karketu Dili FC|Emmanuel FC|Coracao FC|DIT FC|FC Portu Taibese|AD Santo Antonio|Hibers FC|Assalam FC" },
+  { code: "bl", country: "Saint Barthelemy", packName: "Saint Barthelemy Ligue 2027", name: "Saint-Barthelemy Championship", shortName: "SBH", type: "cup" as const, teams: "FC Arawak|FC Diables Rouges|ASPSB|AS Gustavia" },
 ] as const;
 
 const additionalClubRows = [...ADDITIONAL_VERIFIED_PACKS, ...ADDITIONAL_VERIFIED_CUP_PACKS].flatMap((league) => league.teams.split('|').map((name, index) => ({
