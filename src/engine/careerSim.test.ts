@@ -70,8 +70,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 1923);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 148);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 1936);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 150);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -408,4 +408,15 @@ test('nine-team ABCS cup schedules a preliminary round without dropping entrants
   assert.equal(fixtures[0].round, 'Preliminary Round');
   assert.ok(competition.teamIds.includes(fixtures[0].homeClubId));
   assert.ok(competition.teamIds.includes(fixtures[0].awayClubId));
+});
+
+test('US Virgin Islands club championship cup schedules all four qualified teams', () => {
+  const career = createQuickDemoCareer(0);
+  const competition = career.competitions.find((item) => item.id === 'fm27_pack_us_virgin_islands_fa_club_championship_2027');
+  assert.ok(competition, 'US Virgin Islands FA Club Championship must be included');
+  assert.equal(competition.type, 'cup');
+  assert.equal(competition.teamIds.length, 4);
+  const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === competition.id);
+  assert.equal(fixtures.length, 2);
+  assert.ok(fixtures.every((fixture) => fixture.round === 'Semi-Final'));
 });
