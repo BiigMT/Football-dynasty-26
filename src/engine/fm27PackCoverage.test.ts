@@ -156,6 +156,8 @@ test('verified cup packs retain cup type and all participants', () => {
     ['fm27_pack_turkmenistan_2027', 8],
     ['fm27_pack_bonaire_kampionato_2027', 10],
     ['fm27_pack_curacao_kampionato_liga_2027', 10],
+    ['fm27_pack_mongolia_2027', 10],
+    ['fm27_pack_east_timor_2027', 10],
   ] as const;
   for (const [id, expectedTeams] of cups) {
     const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === id);
