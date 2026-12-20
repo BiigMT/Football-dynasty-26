@@ -67,6 +67,9 @@ test('newly researched 2026/27 leagues are present and playable', () => {
     ['Solomon Islands S-League 2027', 10],
     ['Cuba National League 2027', 16],
     ['Brunei Super League 2027', 13],
+    ['San Marino League 2027', 16],
+    ['Lebanese Premier League 2027', 12],
+    ['Nicaraguan Primera Division 2027', 10],
   ] as const;
   for (const [name, clubCount] of expected) {
     assert.ok(FM27_PACK_ROWS.some((row) => row[0] === name), `Archive catalogue is missing ${name}`);
