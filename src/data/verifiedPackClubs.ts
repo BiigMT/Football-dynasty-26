@@ -242,6 +242,18 @@ const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
     teams: ["Afghanistan U20", "Kyrgyzstan U20", "Tajikistan U20", "Turkmenistan U20", "Uzbekistan U20"],
     groups: [{ name: "League Stage", legs: 1 as const, teams: ["Afghanistan U20", "Kyrgyzstan U20", "Tajikistan U20", "Turkmenistan U20", "Uzbekistan U20"] }],
   },
+  {
+    packName: "Pan American Games 2027",
+    name: "Pan American Games Men's Football (2023 reference)",
+    shortName: "Pan Am",
+    country: "International",
+    type: "international" as const,
+    teams: ["Chile U23", "Mexico U23", "Uruguay U23", "Dominican Republic U23", "Brazil U23", "United States U23", "Colombia U23", "Honduras U23"],
+    groups: [
+      { name: "Group A", legs: 1 as const, teams: ["Chile U23", "Mexico U23", "Uruguay U23", "Dominican Republic U23"] },
+      { name: "Group B", legs: 1 as const, teams: ["Brazil U23", "United States U23", "Colombia U23", "Honduras U23"] },
+    ],
+  },
 ];
 
 const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
