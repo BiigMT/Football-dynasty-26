@@ -113,6 +113,7 @@ test('newly researched 2026/27 leagues are present and playable', () => {
     ['Saint-Martin Championship 2027', 6],
     ['Asean Club Championship 2027', 14],
     ['Gulf Club Champions League 2027', 12],
+    ['Asian Champions League 2027', 32],
     ['Tonga Leauge 2027', 7],
     ['Canada 2027', 8],
     ['Chinese Taipei 2027', 8],
