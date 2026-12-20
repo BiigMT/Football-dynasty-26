@@ -108,13 +108,13 @@ const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
   }
 );
 
-const GROUPED_PACK_NAMES = new Set(['Asean Club Championship 2027', 'Gulf Club Champions League 2027']);
+const SHARED_COMPETITION_PACK_NAMES = new Set(['Asean Club Championship 2027', 'Gulf Club Champions League 2027', 'CONCACAF Champions League 2027']);
 const normalizeClubIdentity = (name: string) => name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 
 const REAL_VERIFIED_PACK_CLUB_TEMPLATES: ClubTemplate[] = VERIFIED_PACK_CLUB_ROWS
   .filter((row) => !FM27_CLUB_ROWS.some((sourceRow) => sourceRow[6].includes(row.packName) && sourceRow[1].trim().toLocaleLowerCase() === row.name.trim().toLocaleLowerCase()))
-  .filter((row) => !GROUPED_PACK_NAMES.has(row.packName) || !VERIFIED_PACK_CLUB_ROWS.some((other) =>
-    !GROUPED_PACK_NAMES.has(other.packName) && other.country === row.country && normalizeClubIdentity(other.name) === normalizeClubIdentity(row.name)))
+  .filter((row) => !SHARED_COMPETITION_PACK_NAMES.has(row.packName) || !VERIFIED_PACK_CLUB_ROWS.some((other) =>
+    !SHARED_COMPETITION_PACK_NAMES.has(other.packName) && other.country === row.country && normalizeClubIdentity(other.name) === normalizeClubIdentity(row.name)))
   .map((row, index) => {
   const palette = [['#0F766E','#F8FAFC','#D4AF37'],['#B91C1C','#FFFFFF','#111827'],['#1D4ED8','#FFFFFF','#D4AF37'],['#15803D','#FFFFFF','#FACC15'],['#7C3AED','#FFFFFF','#F59E0B']][index % 5];
   return { id: `verified_${row.id}`, name: row.name, shortName: row.shortName, country: row.country, city: row.city,
@@ -153,21 +153,23 @@ export const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG.map((pack
         || verifiedPackRows.some((verified) => verified.name.trim().toLocaleLowerCase() === row[1].trim().toLocaleLowerCase())))
     .map((row) => `fm27_club_${row[0]}`);
   const verifiedClubIds = REAL_VERIFIED_PACK_CLUB_TEMPLATES.filter((club) => club.leagueId === pack.id).map((club) => club.id);
+  const resolveClubId = (teamName: string) => {
+    const key = normalizeClubIdentity(teamName);
+    const existing = FM27_IMPORTED_CLUB_TEMPLATES.find((club) => normalizeClubIdentity(club.name) === key)
+      ?? REAL_VERIFIED_PACK_CLUB_TEMPLATES.find((club) => normalizeClubIdentity(club.name) === key);
+    return existing?.id ?? '';
+  };
   const groups = verifiedLeague?.groups?.map((group) => ({
     name: group.name,
     legs: group.legs,
-    teamIds: group.teams.map((teamName) => {
-      const key = normalizeClubIdentity(teamName);
-      const existing = FM27_IMPORTED_CLUB_TEMPLATES.find((club) => normalizeClubIdentity(club.name) === key)
-        ?? REAL_VERIFIED_PACK_CLUB_TEMPLATES.find((club) => normalizeClubIdentity(club.name) === key);
-      return existing?.id ?? '';
-    }).filter(Boolean),
+    teamIds: group.teams.map(resolveClubId).filter(Boolean),
   }));
   const groupedTeamIds = groups?.flatMap((group) => group.teamIds);
+  const verifiedNamedTeamIds = verifiedLeague?.teams?.map(resolveClubId).filter(Boolean);
   return { id: pack.id, name: verifiedLeague?.name ?? pack.name,
     shortName: verifiedLeague?.shortName ?? pack.name.replace(/[^A-Za-z]/g, '').slice(0, 8).toUpperCase(),
     type: verifiedLeague?.type ?? (verifiedLeague ? 'league' : pack.type), country: verifiedLeague?.country ?? pack.country,
-    teamIds: groupedTeamIds ?? [...new Set([...sourceClubIds, ...verifiedClubIds])],
+    teamIds: groupedTeamIds ?? (verifiedNamedTeamIds?.length ? [...new Set(verifiedNamedTeamIds)] : [...new Set([...sourceClubIds, ...verifiedClubIds])]),
     ...(groups ? { groups } : {}),
     prizePool: 0, tier: 2 };
 });
