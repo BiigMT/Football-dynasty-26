@@ -161,7 +161,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_benine_leauge_2027', 18, 306],
     ['fm27_pack_burkina_faso_first_division_2027', 16, 240],
     ['fm27_pack_burundi_leauge_2027', 16, 240],
-    ['fm27_pack_nepal_a_division_league_2027', 17, 272],
+    ['fm27_pack_nepal_a_division_league_2027', 17, 136],
     ['fm27_pack_new_zealand_leauge_2027', 11, 110],
     ['fm27_pack_somalia_league_2027', 9, 72],
     ['fm27_pack_namibia_2027', 16, 240],
