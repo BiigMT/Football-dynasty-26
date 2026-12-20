@@ -152,7 +152,7 @@ test('verified cup packs retain cup type and all participants', () => {
     ['fm27_pack_maldivas_2027', 10],
     ['fm27_pack_vanuatu_2027', 8],
     ['fm27_pack_el_salvador_primera_2027', 12],
-    ['fm27_pack_franch_guiana_championat_2027', 12],
+    ['fm27_pack_franch_guiana_championnat_2027', 12],
     ['fm27_pack_turkmenistan_2027', 8],
     ['fm27_pack_bonaire_kampionato_2027', 10],
     ['fm27_pack_curacao_kampionato_liga_2027', 10],
