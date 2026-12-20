@@ -781,10 +781,10 @@ const GROUPED_PACK_CONFIG: Record<string, { teams: string[]; groups?: Array<{ na
     ],
   },
   "Macedonian First League 2027": {
-    teams: ["Arsimi", "Bashkimi", "Bregalnica", "Shkëndija", "Shkëndija 77", "Sileks", "Skopje", "Struga Trim-Lum", "Tikvesh", "Vardar"],
+    "Arsimi": "North Macedonia", "Bashkimi": "North Macedonia", "Bregalnica": "North Macedonia", "Shkëndija": "North Macedonia", "Shkëndija 77": "North Macedonia", "Sileks": "North Macedonia", "Skopje": "North Macedonia", "Struga Trim-Lum": "North Macedonia", "Tikvesh": "North Macedonia", "Vardar": "North Macedonia",
   },
   "Bosnia and Herzegovina Leauge 2027": {
-    teams: ["FK Borac Banja Luka", "FK BSK", "NK Čelik", "FK Radnik", "FK Sarajevo", "FK Sloga Doboj", "NK Široki Brijeg", "FK Velež Mostar", "HŠK Zrinjski Mostar", "FK Željezničar"],
+    "FK Borac Banja Luka": "Bosnia and Herzegovina", "FK BSK": "Bosnia and Herzegovina", "NK Čelik": "Bosnia and Herzegovina", "FK Radnik": "Bosnia and Herzegovina", "FK Sarajevo": "Bosnia and Herzegovina", "FK Sloga Doboj": "Bosnia and Herzegovina", "NK Široki Brijeg": "Bosnia and Herzegovina", "FK Velež Mostar": "Bosnia and Herzegovina", "HŠK Zrinjski Mostar": "Bosnia and Herzegovina", "FK Željezničar": "Bosnia and Herzegovina",
   },
 };
 
