@@ -121,6 +121,7 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "acle", country: "International", packName: "Asian Champions League 2027", name: "AFC Champions League Elite", shortName: "ACLE", teams: "Al Ahli Saudi FC|Al Ain FC|Al Sadd SC|Esteghlal FC|PFC Neftchi|Air Force SC|Al Nassr Club|Shabab Al Ahli|Al Gharafa SC|Tractor FC|Al Hilal SFC|Al Wasl FC|Al Shamal SC|Al Qadsiah Club|Al Ittihad Club|Pakhtakor|Kashima Antlers|Jeonbuk Hyundai Motors FC|Buriram United|Shanghai Port FC|Newcastle Jets FC|Johor Darul Ta'zim|Vissel Kobe|Daejeon Hana Citizen|Port FC|Beijing FC|Kashiwa Reysol|FC Pohang Steelers|Ratchaburi FC|Kyoto Sanga F.C.|Gamba Osaka|Cong An Ha Noi FC" },
   { code: "pakncc", country: "Pakistan", packName: "Pakistan 2027", name: "PFF National Challenge Cup", shortName: "NCC", teams: "Navy|Pakistan Air Force|Mamsons|WAPDA|KRL|Hazara Coal Company|Army|Railways|International Supply Company|SA Gardens|PACA|NIMSO" },
   { code: "mk1mfl", country: "North Macedonia", packName: "Macedonian First League 2027", name: "Macedonian First League", shortName: "1.MFL", teams: "Arsimi|Bashkimi|Bregalnica|Shkëndija|Shkëndija 77|Sileks|Skopje|Struga Trim-Lum|Tikvesh|Vardar" },
+  { code: "bih2", country: "Bosnia and Herzegovina", packName: "Bosnia and Herzegovina Leauge 2027", name: "Wwin Premier League of Bosnia and Herzegovina", shortName: "Wwin", teams: "FK Borac Banja Luka|FK BSK|NK Čelik|FK Radnik|FK Sarajevo|FK Sloga Doboj|NK Široki Brijeg|FK Velež Mostar|HŠK Zrinjski Mostar|FK Željezničar" },
 ] as const;
 
 const ADDITIONAL_VERIFIED_CUP_PACKS = [
@@ -190,6 +191,9 @@ const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
   },
   "Macedonian First League 2027": {
     teams: ["Arsimi", "Bashkimi", "Bregalnica", "Shkëndija", "Shkëndija 77", "Sileks", "Skopje", "Struga Trim-Lum", "Tikvesh", "Vardar"],
+  },
+  "Bosnia and Herzegovina Leauge 2027": {
+    teams: ["FK Borac Banja Luka", "FK BSK", "NK Čelik", "FK Radnik", "FK Sarajevo", "FK Sloga Doboj", "NK Široki Brijeg", "FK Velež Mostar", "HŠK Zrinjski Mostar", "FK Željezničar"],
   },
 };
 
