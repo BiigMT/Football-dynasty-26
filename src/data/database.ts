@@ -138,7 +138,11 @@ export const FM27_IMPORTED_COMPETITIONS: Competition[] = FM27_COMPETITION_ROWS.m
 export const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG.map((pack) => {
   const verifiedLeague = VERIFIED_PACK_COMPETITIONS.find((item) => item.packName === pack.name);
   const verifiedPackRows = VERIFIED_PACK_CLUB_ROWS.filter((row) => row.packName === pack.name);
-  const sourceClubIds = FM27_CLUB_ROWS.filter((row) => pack.name !== 'Zambian Premier League 2027' && row[6].includes(pack.name) && (!verifiedLeague || verifiedPackRows.some((verified) => verified.name.trim().toLocaleLowerCase() === row[1].trim().toLocaleLowerCase()))).map((row) => `fm27_club_${row[0]}`);
+  // The FM27 pack file's explicit membership is authoritative for its source club identities.
+  // Do not discard those identities merely because a human-verified competition label exists.
+  const sourceClubIds = FM27_CLUB_ROWS
+    .filter((row) => pack.name !== 'Zambian Premier League 2027' && row[6].includes(pack.name))
+    .map((row) => `fm27_club_${row[0]}`);
   const verifiedClubIds = REAL_VERIFIED_PACK_CLUB_TEMPLATES.filter((club) => club.leagueId === pack.id).map((club) => club.id);
   return { id: pack.id, name: verifiedLeague?.name ?? pack.name,
     shortName: verifiedLeague?.shortName ?? pack.name.replace(/[^A-Za-z]/g, '').slice(0, 8).toUpperCase(),
