@@ -11,6 +11,17 @@ import {
   runTrainingSession,
 } from './careerSim';
 import { quickSimulateFixture } from './matchSim';
+import { FC26_REAL_PLAYERS } from '../data/fc26RealPlayers';
+
+test('real FC26 player database populates matched clubs with source identities and ratings', () => {
+  const career = createQuickDemoCareer(0);
+  assert.equal(FC26_REAL_PLAYERS.length, 3790);
+  assert.equal(new Set(FC26_REAL_PLAYERS.map((player) => player.gameClubName)).size, 131);
+  const sourceNames = new Set(FC26_REAL_PLAYERS.map((player) => player.name));
+  const importedPlayers = Object.values(career.players).filter((player) => sourceNames.has(player.name));
+  assert.ok(importedPlayers.length > 3000, `expected 3,000+ real player identities, found ${importedPlayers.length}`);
+  assert.ok(importedPlayers.every((player) => player.overall >= 40 && player.overall <= 99));
+});
 
 test('database generates 8 real leagues, national teams, and valid 20-player club squads', () => {
   const career = createQuickDemoCareer(0);
