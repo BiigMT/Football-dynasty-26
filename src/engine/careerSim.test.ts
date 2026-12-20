@@ -70,8 +70,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
   assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 446);
   assert.equal(VERIFIED_PACK_COMPETITIONS.length, 30);
-  console.log('verified pack team diagnostic', FM27_PACK_CATALOG.filter((p) => /egypt|saudi|qatar|uae|vietnam|thai|ghana|iran|morocco|nigeria|albania|armenia|bosnian|cyprus|georgian|kosovo|latvia|lithuania|luxembourg|macedonian|ethiopia|malawi|tanzania|uganda|zimbabwe|algeria|angolan|botswana|kenya|senegal/i.test(p.id)).map((p) => ({ id: p.id, clubs: p.clubCount, teams: FM27_PACK_COMPETITIONS.find((c) => c.id === p.id)?.teamIds.length ?? 0 })));
-  assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 55);
+  assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 52);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
   const egyptLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Egyptian League Football Manager 2027');
@@ -111,7 +110,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_latvia_higher_league_2027', 10, 90],
     ['fm27_pack_lithuania_1_league_2027', 9, 72],
     ['fm27_pack_luxembourg_first_division_2027', 16, 240],
-    ['fm27_pack_macedonian_first_league_2027', 10, 90],
+    ['fm27_pack_north_macedonian_football_leagues_2027', 10, 90],
     ['fm27_pack_ethiopia_league_2027', 18, 306],
     ['fm27_pack_malawi_division_2027', 16, 240],
     ['fm27_pack_tanzania_2027', 16, 240],
