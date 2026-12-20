@@ -13,6 +13,7 @@ import {
 import { quickSimulateFixture } from './matchSim';
 import { FC26_REAL_PLAYERS } from '../data/fc26RealPlayers';
 import { TRANSFERMARKT_REAL_PLAYERS } from '../data/transfermarktRealPlayers';
+import { TRANSFERMARKT_REAL_PLAYERS } from '../data/transfermarktRealPlayers';
 
 test('real FC26 player database populates matched clubs with source identities and ratings', () => {
   const career = createQuickDemoCareer(0);
@@ -28,6 +29,18 @@ test('real FC26 player database populates matched clubs with source identities a
     for (const club of matchingClubs) {
       const realSquad = Object.values(career.players).filter((player) => player.clubId === club.id && sourceNames.has(player.name));
       assert.ok(realSquad.length >= 20, `${clubName} should have at least 20 real players, found ${realSquad.length}`);
+    }
+  }
+  assert.ok(TRANSFERMARKT_REAL_PLAYERS.length >= 452);
+  const transfermarktNames = new Set(TRANSFERMARKT_REAL_PLAYERS.map((player) => player.name));
+  const transfermarktClubNames = new Set(TRANSFERMARKT_REAL_PLAYERS.map((player) => player.gameClubName.trim()));
+  assert.ok(transfermarktClubNames.size >= 13);
+  for (const clubName of transfermarktClubNames) {
+    const matchingClubs = Object.values(career.clubs).filter((club) => club.name.trim() === clubName);
+    assert.ok(matchingClubs.length > 0, `missing Transfermarkt game club: ${clubName}`);
+    for (const club of matchingClubs) {
+      const realSquad = Object.values(career.players).filter((player) => player.clubId === club.id && transfermarktNames.has(player.name));
+      assert.ok(realSquad.length >= 11, `${clubName} should have at least 11 Transfermarkt players, found ${realSquad.length}`);
     }
   }
 });
