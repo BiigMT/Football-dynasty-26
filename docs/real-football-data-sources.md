@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 146 of the 236 archive packs have verified current club lists, covering 1,901 club rows.
-- The other 90 archive packs do not yet have verified pack-level club lists. Of these, the ABCS Tournament has nine source-linked archive participants; the remaining 96 have no source club membership rows yet. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 148 of the 236 archive packs have verified current club lists, covering 1,923 club rows.
+- The other 88 archive packs do not yet have verified pack-level club lists. Of these, the ABCS Tournament has nine source-linked archive participants; the remaining 96 have no source club membership rows yet. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -158,6 +158,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Mauritius Division 2027 | National Super League | 10 | 90 |
 | Kiribati National Championship 2027 | KIFF Pro League | 14 | 182 |
 | St Vincent Club Championship 2027 | SVGFF Premier League | 10 | 90 |
+| Sint Maarten Championship 2027 | Sint Maarten Premier League | 11 | 110 |
+| Suriname SVB Topklasse 2027 | Suriname Major League | 11 | 110 |
 | Eritrea Division 2027 | Eritrean Club Championship | 14 | 182 |
 | British Virgin Premier League 2027 | BVIFA National Football League | 9 | 72 |
 | Crimea League 2027 | CFU Premier League | 7 | 42 |
@@ -432,3 +434,9 @@ The following league memberships are based on published 2026/27 or 2026 season c
 
 - Kiribati: KIFF's 2026 Pro League fourteen-club list and two-tier season format: https://www.kiribatifootball.com/2026-pro-league/ and https://www.national-football-teams.com/leagues/91/2026/Kiribati.html
 - Saint Vincent and the Grenadines: SVGFF's 2026 Vincy Soccer Premier League official ten-club list and 90-match format: https://www.searchlight.vc/sports/2026/01/23/vincy-soccer-premier-league-promises/ and https://svgff.org/table/vincy-premier-league/
+
+
+### Sources for Sint Maarten and Suriname
+
+- Sint Maarten: 2025/26 Sint Maarten Premier League 11-club participant list: https://en.wikipedia.org/wiki/Sint_Maarten_Premier_League and https://www.rsssf.org/tabless/stmaartenchamp.html
+- Suriname: 2026/27 Suriname Major League eleven-club participant list announced by the Surinaamse Voetbal Bond: https://briefsports.net/country/suriname and https://times.app.asrr.nl/artikel/zeven-clubs-maken-zich-op-voor-strijd-in-eerste-divisie-20262027
