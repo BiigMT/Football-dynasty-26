@@ -279,3 +279,10 @@ test('Arab Nations Cup pack resolves all 16 national-team participants', () => {
   assert.equal(competition.teamIds.length, 16);
   assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
 });
+
+test('Indian Ocean Games pack resolves all six national teams', () => {
+  const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === 'fm27_pack_indian_ocean_island_games_2027');
+  assert.ok(competition, 'Indian Ocean Games pack must be playable');
+  assert.equal(competition.teamIds.length, 6);
+  assert.ok(competition.teamIds.every((teamId) => teamId.startsWith('nat_')));
+});
