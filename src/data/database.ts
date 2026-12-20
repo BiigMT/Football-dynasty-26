@@ -684,6 +684,21 @@ const SQUAD_POSITIONS: Position[] = [
   'LW', 'RW', 'LM', 'ST', 'ST', 'CF',
 ];
 
+function selectRealSquad(roster: FC26RealPlayerRecord[], squadSize: number): FC26RealPlayerRecord[] {
+  const available = [...roster].sort((a, b) => b.overall - a.overall);
+  const selected: FC26RealPlayerRecord[] = [];
+  for (const target of SQUAD_POSITIONS.slice(0, squadSize)) {
+    const matchingIndex = available.findIndex((player) =>
+      player.position === target || player.secondaryPosition === target
+    );
+    const index = matchingIndex >= 0 ? matchingIndex : 0;
+    const player = available.splice(index, 1)[0];
+    if (player) selected.push(player);
+  }
+  while (selected.length < squadSize && available.length) selected.push(available.shift()!);
+  return selected;
+}
+
 export function createNewCareer(
   manager: ManagerProfile,
   selectedClubId: string,
@@ -728,8 +743,8 @@ export function createNewCareer(
     const baseOvr = tpl.rep - 4;
     const isNat = tpl.category === 'national';
     const realRoster = FC26_PLAYERS_BY_CLUB.get(tpl.name) ?? [];
-    const squadRows = realRoster.length >= 11 ? realRoster : null;
-    const squadSize = squadRows?.length ?? (isNat ? 18 : 20);
+    const squadSize = isNat ? 18 : 20;
+    const squadRows = realRoster.length >= 11 ? selectRealSquad(realRoster, squadSize) : null;
     const usedNums = new Set<number>();
     const pickNum = (pos: Position, idx: number) => {
       const pref = pos === 'GK' ? (idx === 0 ? 1 : 13) : idx < 11 ? idx + 1 : rng.int(12, 44);
