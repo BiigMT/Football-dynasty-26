@@ -105,7 +105,7 @@ function computeFaceStats(p: Player): { label: string; value: number }[] {
 }
 
 export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth }: SquadViewProps) {
-  const [tier, setTier] = useState<SquadTier | 'all'>('all');
+  const [tier, setTier] = useState<SquadTier | 'all'>('starter');
   const [sortKey, setSortKey] = useState<'order' | 'overall' | 'potential' | 'age' | 'fitness' | 'value'>('order');
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -147,9 +147,9 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
   const faceStats = selected ? computeFaceStats(selected) : [];
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-4">
+    <div className="max-w-[1400px] mx-auto space-y-2">
       {/* Club Squad Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-white/10">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-white/10">
         <div className="flex items-center gap-3">
           <ClubCrest
             primary={club.primaryColor}
@@ -157,10 +157,10 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
             accent={club.accentColor}
             pattern={club.crestPattern}
             shortName={club.shortName}
-            size={38}
+            size={32}
           />
           <div>
-            <h1 className="font-display italic text-2xl font-extrabold uppercase tracking-wide text-white leading-none">
+            <h1 className="font-display italic text-xl font-extrabold uppercase tracking-wide text-white leading-none">
               {club.name} Roster
             </h1>
             <div className="text-xs text-slate-400 font-mono-num mt-1">
@@ -176,7 +176,7 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
       </div>
 
       {/* Tabs & Sort */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1 bg-[#0C1017] border border-white/10 rounded-[2px] p-1 overflow-x-auto">
           {[
             { id: 'all', label: `All (${ordered.length})` },
@@ -189,7 +189,7 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
               key={t.id}
               type="button"
               onClick={() => setTier(t.id as SquadTier | 'all')}
-              className={`px-3 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-[2px] whitespace-nowrap transition-colors ${
+              className={`px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider rounded-[2px] whitespace-nowrap transition-colors ${
                 tier === t.id ? 'bg-[#10B981] text-[#04130C]' : 'text-slate-300 hover:text-white'
               }`}
             >
@@ -288,7 +288,7 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
         </div>
       ) : (
         <div className="bg-[#0C1017] border border-white/10 rounded-[2px] overflow-x-auto">
-          <table className="w-full text-left text-[13px] border-collapse">
+          <table className="w-full text-left text-xs border-collapse">
             <thead>
               <tr className="bg-[#121722] border-b border-white/10 text-[10px] uppercase tracking-wider text-slate-400">
                 <th className="py-2.5 px-3 font-semibold w-10 text-center">#</th>
@@ -318,8 +318,8 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
                     onClick={() => setSelectedId(p.id)}
                     className="hover:bg-white/[0.03] cursor-pointer transition-colors"
                   >
-                    <td className="py-2 px-3 font-mono-num text-center text-slate-400">{p.jerseyNumber}</td>
-                    <td className="py-2 px-3">
+                    <td className="py-1 px-2 font-mono-num text-center text-slate-400">{p.jerseyNumber}</td>
+                    <td className="py-1 px-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <PlayerPortrait
                           id={p.id}
@@ -331,7 +331,7 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
                           jerseyAccent={club.accentColor}
                           pattern={club.crestPattern}
                           isGK={p.position === 'GK'}
-                          size={34}
+                          size={28}
                         />
                         <div className="min-w-0">
                           <button type="button" className="text-left font-semibold text-white hover:text-[#14D392] whitespace-nowrap">
@@ -348,16 +348,16 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
                         </div>
                       </div>
                     </td>
-                    <td className={`py-2 px-2.5 text-[11px] font-mono-num font-semibold ${idx < 11 ? 'text-[#14D392]' : 'text-slate-500'}`}>
+                    <td className={`py-1 px-2 text-[11px] font-mono-num font-semibold ${idx < 11 ? 'text-[#14D392]' : 'text-slate-500'}`}>
                       {tierLabel}
                     </td>
-                    <td className="py-2 px-2.5 text-xs font-mono-num font-bold text-slate-200">{p.position}</td>
-                    <td className="py-2 px-2.5 text-right font-mono-num text-slate-300">{p.age}</td>
-                    <td className="py-2 px-2.5 text-right">
+                    <td className="py-1 px-2 text-xs font-mono-num font-bold text-slate-200">{p.position}</td>
+                    <td className="py-1 px-2 text-right font-mono-num text-slate-300">{p.age}</td>
+                    <td className="py-1 px-2 text-right">
                       <RatingBadge value={p.overall} size="sm" />
                     </td>
-                    <td className="py-2 px-2.5 text-right font-mono-num text-slate-300">{p.potential}</td>
-                    <td className="py-2 px-2.5">
+                    <td className="py-1 px-2 text-right font-mono-num text-slate-300">{p.potential}</td>
+                    <td className="py-1 px-2">
                       <div className="flex items-center gap-1.5">
                         <div className="w-11 h-1.5 bg-[#1B2230] overflow-hidden">
                           <div className={`h-full ${fitColor}`} style={{ width: `${p.fitness}%` }} />
@@ -365,7 +365,7 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
                         <span className="font-mono-num text-[11px] text-slate-300 w-7 text-right">{p.fitness}</span>
                       </div>
                     </td>
-                    <td className="py-2 px-2.5">
+                    <td className="py-1 px-2">
                       <div className="flex items-center gap-1.5">
                         <div className="w-11 h-1.5 bg-[#1B2230] overflow-hidden">
                           <div className={`h-full ${morColor}`} style={{ width: `${p.morale}%` }} />
@@ -373,10 +373,10 @@ export function SquadView({ career, onUpdatePlayer, onSetCaptain, onPromoteYouth
                         <span className="font-mono-num text-[11px] text-slate-400 w-7 text-right">{p.morale}</span>
                       </div>
                     </td>
-                    <td className="py-2 px-2.5 text-right font-mono-num text-slate-200">{p.form.toFixed(1)}</td>
+                    <td className="py-1 px-2 text-right font-mono-num text-slate-200">{p.form.toFixed(1)}</td>
                     <td className="py-2 px-3 text-right font-mono-num text-slate-300">{formatMoney(p.wage)}</td>
                     <td className="py-2 px-3 text-right font-mono-num text-white">{formatMoney(p.marketValue)}</td>
-                    <td className="py-2 px-3.5 text-right font-mono-num text-slate-400">{p.contractYears}y</td>
+                    <td className="py-1 px-2.5 text-right font-mono-num text-slate-400">{p.contractYears}y</td>
                   </tr>
                 );
               })}
