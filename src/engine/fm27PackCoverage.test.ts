@@ -100,6 +100,11 @@ test('newly researched 2026/27 leagues are present and playable', () => {
     ['Sudan Premier League 2027', 33],
     ['Central African First Division 2027', 9],
     ['St Pierre & Miquelon Division 2027', 3],
+    ['Zanzibar Division 2027', 16],
+    ['New Caledonia Super League 2027', 10],
+    ['Sri Lankan Football Premier League 2027', 9],
+    ['Tahiti First Division 2027', 17],
+    ['North Korean Premier Football League 2027', 12],
   ] as const;
   for (const [name, clubCount] of expected) {
     assert.ok(FM27_PACK_ROWS.some((row) => row[0] === name), `Archive catalogue is missing ${name}`);
