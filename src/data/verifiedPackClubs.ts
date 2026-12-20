@@ -136,6 +136,7 @@ const ADDITIONAL_VERIFIED_CUP_PACKS = [
   { code: "tl", country: "Timor-Leste", packName: "East Timor Primeira Divisaun 2027", name: "Liga Futebol Timor-Leste Cup Pool", shortName: "LFTL", type: "cup" as const, teams: "AD SLB|Santa Cruz FC|Karketu Dili FC|Emmanuel FC|Coracao FC|DIT FC|FC Portu Taibese|AD Santo Antonio|Hibers FC|Assalam FC" },
   { code: "bl", country: "Saint Barthelemy", packName: "Saint Barthélemy Ligue 2027", name: "Saint-Barthelemy Championship", shortName: "SBH", type: "cup" as const, teams: "FC Arawak|FC Diables Rouges|ASPSB|AS Gustavia" },
   { code: "concacaf", country: "International", packName: "CONCACAF Champions League 2027", name: "Concacaf Champions Cup", shortName: "CCC", type: "cup" as const, teams: "Deportivo Toluca FC|LD Alajuelense|Mount Pleasant FA|Vancouver Whitecaps FC|Nashville SC|Forge FC|Cavalry FC|Atlético Ottawa|Portmore United FC|Violette AC|CS Cartaginés|Club Olimpia Deportivo|FC Motagua|CD Marathón|Deportivo Saprissa|CF Monterrey|Club León|Club América|Cruz Azul|Tigres UANL|Pumas UNAM|CD Guadalajara|CF Pachuca|Inter Miami CF|New England Revolution|FC Dallas|St. Louis CITY SC" },
+  { code: "cfu", country: "International", packName: "Caribbean Club Shield 2027", name: "CFU Club Shield", shortName: "CFU", type: "cup" as const, teams: "St Paul's United FC|Elite Sports Club|SWA Sharks FC|Dublanc FC|La Cleary|North Leeward Predators FC|St. John's Sports Club|Slingerz Football Club|SCSA Eagles|Roaring Lions FC|Helenites SC|Virgin Gorda United Club|Mount Pleasant FC|Baltimore SC|Delfines del Este FC|SV Robinhood|Prisons Service FC|Inter Willemstad|Metropolitan FA|SV Britannia|Weymouth Wales FC|All Saints' United" },
 ] as const;
 
 const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
@@ -158,6 +159,15 @@ const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
     "Club León": "Mexico", "Club América": "Mexico", "Cruz Azul": "Mexico", "Tigres UANL": "Mexico", "Pumas UNAM": "Mexico",
     "CD Guadalajara": "Mexico", "CF Pachuca": "Mexico", "Inter Miami CF": "United States", "New England Revolution": "United States",
     "FC Dallas": "United States", "St. Louis CITY SC": "United States",
+  },
+  "Caribbean Club Shield 2027": {
+    "St Paul's United FC": "Saint Kitts and Nevis", "Elite Sports Club": "Cayman Islands", "SWA Sharks FC": "Turks and Caicos Islands",
+    "Dublanc FC": "Dominica", "La Cleary": "Saint Lucia", "North Leeward Predators FC": "Saint Vincent and the Grenadines",
+    "St. John's Sports Club": "Grenada", "Slingerz Football Club": "Guyana", "SCSA Eagles": "Sint Maarten",
+    "Roaring Lions FC": "Anguilla", "Helenites SC": "United States Virgin Islands", "Virgin Gorda United Club": "British Virgin Islands",
+    "Mount Pleasant FC": "Jamaica", "Baltimore SC": "Haiti", "Delfines del Este FC": "Dominican Republic",
+    "SV Robinhood": "Suriname", "Prisons Service FC": "Trinidad and Tobago", "Inter Willemstad": "Curaçao",
+    "Metropolitan FA": "Puerto Rico", "SV Britannia": "Aruba", "Weymouth Wales FC": "Barbados", "All Saints' United": "Antigua and Barbuda",
   },
 };
 
