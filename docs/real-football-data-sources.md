@@ -452,7 +452,7 @@ The following league memberships are based on published 2026/27 or 2026 season c
 
 - Mayotte 2027: 12 clubs from the completed 2026/27 Régional 1 season; represented as a cup pool.
 - Liechtenstein 2027: 18 entrants across seven clubs in the official 2026/27 Interum FL-Cup.
-- Maldives 2027: ten clubs in the 2026/27 Dhivehi Premier League pool, represented as a cup pool.
+- Maldivas 2027: ten clubs in the 2026/27 Dhivehi Premier League pool, represented as a cup pool.
 - US Virgin Islands FA Club Championship 2027: four qualified clubs, represented as a cup.
 - ABCS Tournament 2027: nine participants linked from the original FM27 archive.
 
