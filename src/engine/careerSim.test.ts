@@ -70,8 +70,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2200);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 171);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2210);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 172;
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -117,7 +117,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_latvia_higher_league_2027', 10, 90],
     ['fm27_pack_lithuania_1_league_2027', 9, 72],
     ['fm27_pack_luxembourg_first_division_2027', 16, 240],
-    ['fm27_pack_north_macedonian_football_leagues_2027', 10, 90],
+    ['fm27_pack_north_macedonian_football_leagues_2027', 10, 180],
     ['fm27_pack_ethiopia_league_2027', 18, 306],
     ['fm27_pack_malawi_division_2027', 16, 240],
     ['fm27_pack_tanzania_2027', 16, 240],
@@ -250,6 +250,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_asian_champions_league_2027', 32, 128],
     ['fm27_pack_pakistan_2027', 12, 12],
     ['fm27_pack_dominican_rep_liga_dominicana_2027', 12, 66],
+    ['fm27_pack_macedonian_first_league_2027', 10, 180],
     ['fm27_pack_saint_martin_championship_2027', 6, 30],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
@@ -568,5 +569,20 @@ test('Copa LDF uses the 12-club single-round-robin regular stage', () => {
   assert.equal(fixtures.length, 66);
   for (const teamId of competition.teamIds) {
     assert.equal(fixtures.filter((fixture) => fixture.homeClubId === teamId || fixture.awayClubId === teamId).length, 11);
+  }
+});
+
+test('Macedonian First League uses four meetings per opponent over 36 rounds', () => {
+  const career = createQuickDemoCareer(0);
+  const competition = career.competitions.find((item) => item.id === 'fm27_pack_macedonian_first_league_2027');
+  assert.ok(competition, 'Macedonian First League must be included');
+  assert.equal(competition.teamIds.length, 10);
+  const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === competition.id);
+  assert.equal(fixtures.length, 180);
+  for (const teamId of competition.teamIds) {
+    const teamFixtures = fixtures.filter((fixture) => fixture.homeClubId === teamId || fixture.awayClubId === teamId);
+    assert.equal(teamFixtures.length, 36);
+    assert.equal(teamFixtures.filter((fixture) => fixture.homeClubId === teamId).length, 18);
+    assert.equal(teamFixtures.filter((fixture) => fixture.awayClubId === teamId).length, 18);
   }
 });
