@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 144 of the 236 archive packs have verified current club lists, covering 1,877 club rows.
-- The other 92 archive packs do not yet have verified pack-level club lists. Of these, the ABCS Tournament has nine source-linked archive participants; the remaining 96 have no source club membership rows yet. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 146 of the 236 archive packs have verified current club lists, covering 1,901 club rows.
+- The other 90 archive packs do not yet have verified pack-level club lists. Of these, the ABCS Tournament has nine source-linked archive participants; the remaining 96 have no source club membership rows yet. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -156,6 +156,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Congo Leauge 2027 | Championnat National Ligue 1 | 14 | 182 |
 | Swaziland Division 2027 | MTN Premier League | 16 | 240 |
 | Mauritius Division 2027 | National Super League | 10 | 90 |
+| Kiribati National Championship 2027 | KIFF Pro League | 14 | 182 |
+| St Vincent Club Championship 2027 | SVGFF Premier League | 10 | 90 |
 | Eritrea Division 2027 | Eritrean Club Championship | 14 | 182 |
 | British Virgin Premier League 2027 | BVIFA National Football League | 9 | 72 |
 | Crimea League 2027 | CFU Premier League | 7 | 42 |
@@ -424,3 +426,9 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Congo: Fédération Congolaise de Football's official 2026 list of 14 Ligue 1 clubs: https://fecofoot.cg/2026/09/12/rectificatif-de-la-decision-n-010-2026-fecofoot-c-e/
 - Eswatini: Eswatini Football Association's official 2026/27 MTN Premier League standings and 16 clubs: https://nfas.org.sz/mtn-premier-league/ and https://www.rsssf.org/tabless/swaz2027.html
 - Mauritius: 2026/27 National Super League official calendar and ten participating clubs: https://ionnews.mu/national-super-league-2026-2027-la-cure-waves-vs-pamplemousses-sc-pour-le-match-douverture/
+
+
+### Sources for Kiribati and Saint Vincent
+
+- Kiribati: KIFF's 2026 Pro League fourteen-club list and two-tier season format: https://www.kiribatifootball.com/2026-pro-league/ and https://www.national-football-teams.com/leagues/91/2026/Kiribati.html
+- Saint Vincent and the Grenadines: SVGFF's 2026 Vincy Soccer Premier League official ten-club list and 90-match format: https://www.searchlight.vc/sports/2026/01/23/vincy-soccer-premier-league-promises/ and https://svgff.org/table/vincy-premier-league/
