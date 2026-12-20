@@ -387,3 +387,16 @@ test('training session boosts sharpness and youth promotion moves prospect to se
   assert.equal(promoted.youthAcademy.length, trained.state.youthAcademy.length - 1);
   assert.ok(Object.values(promoted.players).some((p) => p.name === yp.name && p.clubId === promoted.userClubId));
 });
+
+test('nine-team ABCS cup schedules a preliminary round without dropping entrants', () => {
+  const career = createQuickDemoCareer(0);
+  const competition = career.competitions.find((item) => item.id === 'fm27_pack_abcs_tournament_2027');
+  assert.ok(competition, 'ABCS Tournament must be included in a new career');
+  assert.equal(competition.type, 'cup');
+  assert.equal(competition.teamIds.length, 9);
+  const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === competition.id);
+  assert.equal(fixtures.length, 1);
+  assert.equal(fixtures[0].round, 'Preliminary Round');
+  assert.ok(competition.teamIds.includes(fixtures[0].homeClubId));
+  assert.ok(competition.teamIds.includes(fixtures[0].awayClubId));
+});
