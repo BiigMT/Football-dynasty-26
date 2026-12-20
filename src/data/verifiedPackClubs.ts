@@ -150,11 +150,35 @@ const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
     name: "Khaleeji 27",
     shortName: "Gulf Cup",
     country: "International",
-    type: "cup" as const,
+    type: "international" as const,
     teams: ["Saudi Arabia", "Iraq", "Oman", "Kuwait", "United Arab Emirates", "Qatar", "Bahrain", "Yemen"],
     groups: [
       { name: "Group A", legs: 1 as const, teams: ["Saudi Arabia", "Iraq", "Oman", "Kuwait"] },
       { name: "Group B", legs: 1 as const, teams: ["United Arab Emirates", "Qatar", "Bahrain", "Yemen"] },
+    ],
+  },
+  {
+    packName: "Gulf Cup of Nations U23 2027",
+    name: "Gulf Cup U23",
+    shortName: "U23",
+    country: "International",
+    type: "international" as const,
+    teams: ["Qatar U23", "Saudi Arabia U23", "Bahrain U23", "Kuwait U23", "Iraq U23", "United Arab Emirates U23", "Oman U23", "Yemen U23"],
+    groups: [
+      { name: "Group A", legs: 1 as const, teams: ["Qatar U23", "Saudi Arabia U23", "Bahrain U23", "Kuwait U23"] },
+      { name: "Group B", legs: 1 as const, teams: ["Iraq U23", "United Arab Emirates U23", "Oman U23", "Yemen U23"] },
+    ],
+  },
+  {
+    packName: "Gulf Cup of Nations U19 2027",
+    name: "Gulf Cup U20 (2025 reference field)",
+    shortName: "U20",
+    country: "International",
+    type: "international" as const,
+    teams: ["Saudi Arabia U20", "Qatar U20", "Kuwait U20", "Yemen U20", "Oman U20", "Iraq U20", "Bahrain U20", "Egypt U20"],
+    groups: [
+      { name: "Group A", legs: 1 as const, teams: ["Saudi Arabia U20", "Qatar U20", "Kuwait U20", "Yemen U20"] },
+      { name: "Group B", legs: 1 as const, teams: ["Oman U20", "Iraq U20", "Bahrain U20", "Egypt U20"] },
     ],
   },
 ];
