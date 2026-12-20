@@ -168,7 +168,9 @@ export const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG.map((pack
     teamIds: group.teams.map(resolveClubId).filter(Boolean),
   }));
   const groupedTeamIds = groups?.flatMap((group) => group.teamIds);
-  const verifiedNamedTeamIds = verifiedLeague?.teams?.map(resolveClubId).filter(Boolean);
+  const verifiedNamedTeamIds = SHARED_COMPETITION_PACK_NAMES.has(pack.name)
+    ? verifiedLeague?.teams?.map(resolveClubId).filter(Boolean)
+    : undefined;
   return { id: pack.id, name: verifiedLeague?.name ?? pack.name,
     shortName: verifiedLeague?.shortName ?? pack.name.replace(/[^A-Za-z]/g, '').slice(0, 8).toUpperCase(),
     type: verifiedLeague?.type ?? (verifiedLeague ? 'league' : pack.type), country: verifiedLeague?.country ?? pack.country,
