@@ -15,7 +15,7 @@ def country_norm(value):
         "usa":"unitedstates", "unitedstatesofamerica":"unitedstates",
         "turkiye":"turkey", "czechia":"czechrepublic", "koreasouth":"southkorea",
         "republicofkorea":"southkorea", "ivorycoast":"cotedivoire",
-        "england":"england", "scotland":"scotland", "wales":"wales",
+        "england":"uk", "scotland":"uk", "wales":"uk", "northernireland":"uk", "unitedkingdom":"uk", "uk":"uk",
     }
     return aliases.get(key, key)
 
