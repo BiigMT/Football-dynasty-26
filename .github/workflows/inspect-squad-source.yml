@@ -20,5 +20,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: squad-archive-inspection
-          path: squad-archive-inspection.json
+          path: |\n            squad-archive-inspection.json\n            squad-source.bin
           retention-days: 3
