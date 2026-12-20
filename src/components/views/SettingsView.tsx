@@ -48,15 +48,15 @@ export function SettingsView({
   };
 
   return (
-    <div className="space-y-5 max-w-5xl mx-auto">
+    <div className="space-y-2.5 max-w-5xl mx-auto">
       <section className="grid grid-cols-1 lg:grid-cols-2 bg-[#0C1017] border border-white/10 rounded-[2px] divide-y lg:divide-y-0 lg:divide-x divide-white/10">
         {/* Graphics */}
-        <div className="p-5 sm:p-6 space-y-4 text-sm">
+        <div className="p-3 sm:p-4 space-y-2.5 text-sm">
           <h2 className="font-display italic text-xl font-extrabold uppercase tracking-wider text-white border-b border-white/10 pb-2">
             3D Match Graphics
           </h2>
 
-          <label className="flex items-center justify-between gap-4">
+          <label className="flex items-center justify-between gap-2.5">
             <span className="text-slate-300 text-xs sm:text-sm">Quality Preset</span>
             <select
               value={settings.preset}
@@ -87,7 +87,7 @@ export function SettingsView({
             />
           </label>
 
-          <label className="flex items-center justify-between gap-4">
+          <label className="flex items-center justify-between gap-2.5">
             <span className="text-slate-300 text-xs sm:text-sm">Crowd Quality</span>
             <select
               value={settings.crowdQuality}
@@ -102,7 +102,7 @@ export function SettingsView({
             </select>
           </label>
 
-          <label className="flex items-center justify-between gap-4">
+          <label className="flex items-center justify-between gap-2.5">
             <span className="text-slate-300 text-xs sm:text-sm">Shadow Quality</span>
             <select
               value={settings.shadowQuality}
@@ -118,7 +118,7 @@ export function SettingsView({
             </select>
           </label>
 
-          <label className="flex items-center justify-between gap-4">
+          <label className="flex items-center justify-between gap-2.5">
             <span className="text-slate-300 text-xs sm:text-sm">Grass Detail</span>
             <select
               value={settings.grassQuality}
@@ -132,7 +132,7 @@ export function SettingsView({
             </select>
           </label>
 
-          <label className="flex items-center justify-between gap-4">
+          <label className="flex items-center justify-between gap-2.5">
             <span className="text-slate-300 text-xs sm:text-sm">Animation Detail</span>
             <select
               value={settings.animationQuality}
@@ -149,7 +149,7 @@ export function SettingsView({
             </select>
           </label>
 
-          <label className="flex items-center justify-between gap-4">
+          <label className="flex items-center justify-between gap-2.5">
             <span className="text-slate-300 text-xs sm:text-sm">Stadium Detail</span>
             <select
               value={settings.stadiumDetail}
@@ -163,7 +163,7 @@ export function SettingsView({
             </select>
           </label>
 
-          <label className="flex items-center justify-between gap-4">
+          <label className="flex items-center justify-between gap-2.5">
             <span className="text-slate-300 text-xs sm:text-sm">Target Frame Rate</span>
             <select
               value={settings.targetFps}
@@ -177,13 +177,13 @@ export function SettingsView({
         </div>
 
         {/* Audio & Preferences */}
-        <div className="p-5 sm:p-6 space-y-4 text-sm flex flex-col justify-between">
+        <div className="p-3 sm:p-4 space-y-2.5 text-sm flex flex-col justify-between">
           <div className="space-y-4">
             <h2 className="font-display italic text-xl font-extrabold uppercase tracking-wider text-white border-b border-white/10 pb-2">
               Audio &amp; Preferences
             </h2>
 
-            <label className="flex items-center justify-between gap-4">
+            <label className="flex items-center justify-between gap-2.5">
               <span className="text-slate-300 text-xs sm:text-sm">Mute All Audio</span>
               <input
                 type="checkbox"
@@ -210,7 +210,7 @@ export function SettingsView({
               />
             </label>
 
-            <label className="flex items-center justify-between gap-4">
+            <label className="flex items-center justify-between gap-2.5">
               <span className="text-slate-300 text-xs sm:text-sm">Default Match Camera</span>
               <select
                 value={settings.defaultCamera}
@@ -225,7 +225,7 @@ export function SettingsView({
               </select>
             </label>
 
-            <label className="flex items-center justify-between gap-4">
+            <label className="flex items-center justify-between gap-2.5">
               <span className="text-slate-300 text-xs sm:text-sm">Autosave Career Progress</span>
               <input
                 type="checkbox"
