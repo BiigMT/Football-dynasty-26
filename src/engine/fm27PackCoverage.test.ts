@@ -85,6 +85,11 @@ test('newly researched 2026/27 leagues are present and playable', () => {
     ['Bahamas BFA Senior League 2027', 8],
     ['Bermuda Premier Division 2027', 10],
     ['Grenads Premier Division 2027', 10],
+    ['Tonga League 2027', 7],
+    ['Guinea-bissau First Division 2027', 13],
+    ['Madagascar League 2027', 10],
+    ['Seychelles League 2027', 10],
+    ['Djibouti League 2027', 10],
   ] as const;
   for (const [name, clubCount] of expected) {
     assert.ok(FM27_PACK_ROWS.some((row) => row[0] === name), `Archive catalogue is missing ${name}`);
