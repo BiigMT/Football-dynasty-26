@@ -12,7 +12,7 @@ on:
       - 'src/data/realChampionship.ts'
       - 'src/data/realZambia.ts'
 concurrency:
-  group: player-data-refresh-${{ github.ref }}
+  group: transfermarkt-refresh-${{ github.ref }}
   cancel-in-progress: false
 permissions:
   contents: write
