@@ -195,3 +195,10 @@ test('all verified overlays match exact archive pack names with no ID collisions
   const packIds = FM27_PACK_COMPETITIONS.map((item) => item.id);
   assert.equal(new Set(packIds).size, packIds.length, 'archive pack IDs must be unique');
 });
+
+test('Gulf Cup of Nations pack resolves to eight national-team identities', () => {
+  const competition = FM27_PACK_COMPETITIONS.find((item) => item.id === 'fm27_pack_gulf_cup_of_nations_2027');
+  assert.ok(competition, 'Gulf Cup of Nations pack must be playable');
+  assert.equal(competition.teamIds.length, 8);
+  assert.ok(competition.teamIds.every((id) => id.startsWith('nat_')));
+});
