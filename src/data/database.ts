@@ -68,7 +68,7 @@ export const FM27_PACK_CATALOG = FM27_PACK_ROWS.map(([name, country, type, clubC
     name,
     country,
     type: (verifiedCompetition?.type ?? (verifiedCompetition ? 'league' : type)) as Competition['type'],
-    clubCount: verifiedCompetition ? (verifiedClubs || sourceClubs) : clubCount,
+    clubCount: verifiedCompetition ? (verifiedClubs || sourceClubs || verifiedCompetition.teams?.length || clubCount) : clubCount,
     competitionCount: verifiedCompetition ? Math.max(1, competitionCount) : competitionCount,
   };
 });
@@ -108,7 +108,17 @@ const FM27_IMPORTED_CLUB_TEMPLATES: ClubTemplate[] = FM27_CLUB_ROWS.map(
   }
 );
 
-const SHARED_COMPETITION_PACK_NAMES = new Set(['Asean Club Championship 2027', 'Gulf Club Champions League 2027', 'CONCACAF Champions League 2027', 'Caribbean Club Shield 2027', 'Asian Champions League 2027', 'Pakistan 2027', 'Dominican Rep. Liga Dominicana  2027', 'Bosnia and Herzegovina Leauge 2027']);
+const SHARED_COMPETITION_PACK_NAMES = new Set(['Asean Club Championship 2027', 'Gulf Club Champions League 2027', 'CONCACAF Champions League 2027', 'Caribbean Club Shield 2027', 'Asian Champions League 2027', 'Pakistan 2027', 'Dominican Rep. Liga Dominicana  2027', 'Bosnia and Herzegovina Leauge 2027', 'Gulf Cup of Nations 2027']);
+const NATIONAL_TEAM_PACK_IDS: Record<string, string> = {
+  "Saudi Arabia": "nat_sau",
+  "Iraq": "nat_irq",
+  "Oman": "nat_omn",
+  "Kuwait": "nat_kuw",
+  "United Arab Emirates": "nat_uae",
+  "Qatar": "nat_qat",
+  "Bahrain": "nat_bhr",
+  "Yemen": "nat_yem",
+};
 const normalizeClubIdentity = (name: string) => name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 
 const REAL_VERIFIED_PACK_CLUB_TEMPLATES: ClubTemplate[] = VERIFIED_PACK_CLUB_ROWS
@@ -157,6 +167,8 @@ export const FM27_PACK_COMPETITIONS: Competition[] = FM27_PACK_CATALOG.map((pack
     .map((row) => `fm27_club_${row[0]}`);
   const verifiedClubIds = REAL_VERIFIED_PACK_CLUB_TEMPLATES.filter((club) => club.leagueId === pack.id).map((club) => club.id);
   const resolveClubId = (teamName: string) => {
+    const nationalTeamId = NATIONAL_TEAM_PACK_IDS[teamName];
+    if (nationalTeamId) return nationalTeamId;
     const key = normalizeClubIdentity(teamName);
     const existing = FM27_IMPORTED_CLUB_TEMPLATES.find((club) => normalizeClubIdentity(club.name) === key)
       ?? REAL_VERIFIED_PACK_CLUB_TEMPLATES.find((club) => normalizeClubIdentity(club.name) === key);
@@ -247,6 +259,14 @@ export const CLUB_TEMPLATES: ClubTemplate[] = [
   { id: 'nat_bra', name: 'Brazil', shortName: 'BRA', country: 'Brazil', city: 'Rio de Janeiro', stadiumName: 'Estadio Tropical', capacity: 78800, leagueId: 'cup_world', category: 'national', rep: 89, primary: '#FACC15', secondary: '#15803D', accent: '#1D4ED8', pattern: 'solid', budget: 0, wage: 0, formation: '4-3-3', preset: 'Wing Play' },
   { id: 'nat_arg', name: 'Argentina', shortName: 'ARG', country: 'Argentina', city: 'Buenos Aires', stadiumName: 'Monumental Sur', capacity: 83000, leagueId: 'cup_world', category: 'national', rep: 91, primary: '#38BDF8', secondary: '#FFFFFF', accent: '#D4AF37', pattern: 'stripes', budget: 0, wage: 0, formation: '4-3-3', preset: 'Possession' },
   { id: 'nat_por', name: 'Portugal', shortName: 'POR', country: 'Portugal', city: 'Lisbon', stadiumName: 'Estadio Atlantico', capacity: 65000, leagueId: 'cup_world', category: 'national', rep: 87, primary: '#991B1B', secondary: '#15803D', accent: '#FACC15', pattern: 'halves', budget: 0, wage: 0, formation: '4-3-3', preset: 'Possession' },
+  { id: 'nat_sau', name: 'Saudi Arabia', shortName: 'KSA', country: 'Saudi Arabia', city: 'Riyadh', stadiumName: 'King Fahd International Stadium', capacity: 68752, leagueId: 'cup_world', category: 'national', rep: 83, primary: '#166534', secondary: '#FFFFFF', accent: '#15803D', pattern: 'stripes', budget: 0, wage: 0, formation: '4-3-3', preset: 'Possession' },
+  { id: 'nat_irq', name: 'Iraq', shortName: 'IRQ', country: 'Iraq', city: 'Basra', stadiumName: 'Basra International Stadium', capacity: 65000, leagueId: 'cup_world', category: 'national', rep: 76, primary: '#166534', secondary: '#FFFFFF', accent: '#DC2626', pattern: 'halves', budget: 0, wage: 0, formation: '4-2-3-1', preset: 'Counter' },
+  { id: 'nat_omn', name: 'Oman', shortName: 'OMA', country: 'Oman', city: 'Muscat', stadiumName: 'Sultan Qaboos Sports Complex', capacity: 34000, leagueId: 'cup_world', category: 'national', rep: 72, primary: '#DC2626', secondary: '#FFFFFF', accent: '#166534', pattern: 'stripes', budget: 0, wage: 0, formation: '4-3-3', preset: 'Balanced' },
+  { id: 'nat_kuw', name: 'Kuwait', shortName: 'KUW', country: 'Kuwait', city: 'Kuwait City', stadiumName: 'Jaber Al-Ahmad International Stadium', capacity: 60000, leagueId: 'cup_world', category: 'national', rep: 71, primary: '#166534', secondary: '#FFFFFF', accent: '#DC2626', pattern: 'halves', budget: 0, wage: 0, formation: '4-4-2', preset: 'Balanced' },
+  { id: 'nat_uae', name: 'United Arab Emirates', shortName: 'UAE', country: 'United Arab Emirates', city: 'Abu Dhabi', stadiumName: 'Zayed Sports City Stadium', capacity: 43000, leagueId: 'cup_world', category: 'national', rep: 78, primary: '#DC2626', secondary: '#FFFFFF', accent: '#166534', pattern: 'stripes', budget: 0, wage: 0, formation: '4-2-3-1', preset: 'Possession' },
+  { id: 'nat_qat', name: 'Qatar', shortName: 'QAT', country: 'Qatar', city: 'Doha', stadiumName: 'Lusail Stadium', capacity: 88966, leagueId: 'cup_world', category: 'national', rep: 79, primary: '#7C2D4F', secondary: '#FFFFFF', accent: '#7C2D4F', pattern: 'halves', budget: 0, wage: 0, formation: '4-3-3', preset: 'Possession' },
+  { id: 'nat_bhr', name: 'Bahrain', shortName: 'BHR', country: 'Bahrain', city: 'Riffa', stadiumName: 'Bahrain National Stadium', capacity: 24000, leagueId: 'cup_world', category: 'national', rep: 72, primary: '#DC2626', secondary: '#FFFFFF', accent: '#DC2626', pattern: 'stripes', budget: 0, wage: 0, formation: '4-4-2', preset: 'Counter' },
+  { id: 'nat_yem', name: 'Yemen', shortName: 'YEM', country: 'Yemen', city: "Sana'a", stadiumName: 'Althawra Sports City Stadium', capacity: 30000, leagueId: 'cup_world', category: 'national', rep: 65, primary: '#DC2626', secondary: '#FFFFFF', accent: '#000000', pattern: 'halves', budget: 0, wage: 0, formation: '4-4-2', preset: 'Counter' },
   ...REAL_EPL_CLUB_TEMPLATES,
   ...REAL_CHAMPIONSHIP_CLUB_TEMPLATES,
   ...REAL_EUROPE_LEAGUES.flatMap((league) => league.clubs),
