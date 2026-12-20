@@ -34,7 +34,9 @@ const fm27 = JSON.parse(gunzipSync(Buffer.from(packedMatch[1], 'base64')).toStri
 for (const row of fm27.clubs) gameNames.add(row[1]);
 for (const path of ['src/data/realEurope.ts', 'src/data/realEpl.ts', 'src/data/realChampionship.ts', 'src/data/realZambia.ts', 'src/data/verifiedPackClubs.ts']) {
   const source = await readFile(path, 'utf8');
-  for (const match of source.matchAll(/["']?name["']?\s*:\s*["']([^"']+)["']/g)) gameNames.add(match[1]);
+  for (const match of source.matchAll(/["']?name["']?\s*:\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)')/g)) {
+    gameNames.add((match[1] ?? match[2]).replace(/\\(['"\\])/g, '$1'));
+  }
 }
 const normalize = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
 const prefixes = new Set(['fc','afc','acf','ac','as','cd','ud','rcd','rc','ss','us','sv','vfb','vfl','tsg','bsc','ogc','ssc','sl']);
