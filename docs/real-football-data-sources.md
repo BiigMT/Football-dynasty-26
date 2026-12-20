@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 170 of the 236 archive packs have verified participant lists, covering 2,188 club rows.
-- The other 66 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 171 of the 236 archive packs have verified participant lists, covering 2,200 club rows.
+- The other 65 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -493,3 +493,6 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 
 - Pakistan 2027 pack: 12 teams from the latest published PFF National Challenge Cup field, divided into four groups of three (12 group-stage fixtures). This is the 2026 official field carried forward as the latest available reference; the 2027 entrants have not yet been announced. Source: https://pff.com.pk/nationalchallengecup2026-kickoff/
+
+
+- Dominican Rep. Liga Dominicana 2027 pack: modeled as the Copa LDF, using the latest published 12-club field (nine LDF first-division clubs plus three expansion clubs). The official 2025 regulations specify an 11-round single round-robin regular stage, followed by two-legged semifinals and final; the game currently schedules the 66-match regular stage. This is the latest published official field, not a confirmed 2027 roster. Source: https://accion-deportiva.com/wp-content/uploads/2025/01/REGLAMENTO-COPA-DE-LA-LDF-2025.pdf
