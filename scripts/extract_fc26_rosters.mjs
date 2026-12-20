@@ -65,6 +65,19 @@ const explicitAliases = new Map(Object.entries({
   'Union Berlin':'1. FC Union Berlin','Cologne':'1. FC Köln','Bayer Leverkusen':'Bayer 04 Leverkusen',
   'Borussia Mönchengladbach':'Borussia Mönchengladbach','Bournemouth':'AFC Bournemouth','Newcastle':'Newcastle United',
   'Wolves':'Wolverhampton Wanderers','Brighton':'Brighton & Hove Albion','West Brom':'West Bromwich Albion',
+  'Al-Ahli SFC':'Al Ahli','Al-Ahli Jeddah':'Al Ahli','Al Hilal Riyadh':'Al Hilal','Al-Hilal SFC':'Al Hilal',
+  'Al-Nassr Riyadh':'Al Nassr','Al-Nassr FC':'Al Nassr','Al-Ittihad Jeddah':'Al Ittihad','Al-Ittihad FC':'Al Ittihad',
+  'Al-Qadsiah FC':'Al Qadsiah','Al Faisaly FC':'Al Faisaly','Al-Fateh SC':'Al Fateh','Al-Hazem SC':'Al Hazem',
+  'Al Riyadh FC':'Al Riyadh','Al Taawoun FC':'Al Taawoun','Al Ettifaq FC':'Al Ettifaq','Al Khaleej FC':'Al Khaleej',
+  'Al Kholood FC':'Al Kholood','Al Fayha FC':'Al Fayha','Al Shabab FC':'Al Shabab',
+  'Al Ahly':'El Ahly Cairo','Al Ahly SC':'El Ahly Cairo','Al Masry':'El Masry SC','ENPPI':'Enppi SC',
+  'El Mokawloon Al Arab':'El Mokawloon SC','Al Mokawloon Al Arab':'El Mokawloon SC','Pyramids':'Pyramids FC',
+  'Ittihad Alexandria':'Ittihad Alexandria SC','Wadi Degla':'Wadi Degla FC','Future':'Future FC',
+  'Shabab Al Ahli Dubai':'Shabab Al-Ahli','Al Ain SC':'Al-Ain SC','Al Dhafra':'Al-Dhafra',
+  'True Bangkok United':'Bangkok United','Singha Chiangrai United':'Chiangrai United','Port':'Port FC',
+  'PT Prachuap FC':'PT Prachuap','Rasi Salai United':'Rasisalai United',
+  'Hanoi Police':'Cong An Ha Noi','Cong An Hanoi':'Cong An Ha Noi','Ho Chi Minh City Police':'Cong An TP Ho Chi Minh',
+  'Thanh Hoa':'Dong A Thanh Hoa','Hanoi':'Hanoi FC','The Cong Viettel':'The Cong - Viettel','Nam Dinh':'Thep Xanh Nam Dinh',
   'Tottenham':'Tottenham Hotspur','Leeds':'Leeds United'
 }));
 const resolveGameClub = (teamName, alternateName) => {
