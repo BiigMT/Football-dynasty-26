@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 70 league packs have verified current club lists covering 1,018 club rows and generated round-robin schedules.
-- At least 80 of the 236 pack competitions now have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
+- 74 league packs have verified current club lists covering 1,060 club rows and generated round-robin schedules.
+- At least 84 of the 236 pack competitions now have at least two linked clubs and can be selected as playable competitions. The remaining pack names and competition records are catalogued but are not falsely presented as complete playable leagues.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
 ## Verified league packs
@@ -84,6 +84,10 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Mauritania Division 2027 | Super D1 | 14 | 182 |
 | Guinea League 2027 | Guinea Ligue 1 | 13 | 156 |
 | Mali Premier Division 2027 | Mali Ligue 1 | 15 | 210 |
+| Andorra First Div 2027 | Primera Divisió | 10 | 90 |
+| Kazakhstan Premier League 2027 | Kazakhstan Premier League | 16 | 240 |
+| Uzbekistan 2027 | Uzbekistan Super League | 16 | 240 |
+| Costa Rica Primera Div 2027 | Costa Rica Primera División | 10 | 90 |
 
 ### Sources for the 25 latest league additions
 
@@ -112,6 +116,13 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Liberia: RSSSF and current 2026/27 First Division 18-club listings: https://www.rsssf.org/tablesl/liber2027.html
 - Sierra Leone: RSSSF 2026/27 Premier League table and 16-team competition reporting: https://www.rsssf.org/tabless/sier2027.html
 - Bahrain: 2026/27 Bahraini Premier League 12-club list: https://www.spinobahrain.com/en/bahraini-premier-league/
+
+### Sources for the four additional league additions
+
+- Andorra: 2026/27 Primera Divisió participants, cross-checked against the Andorran Football Federation club directory: https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Andorra_2026-27 and https://www.faf.ad/pnfg/NPcd/NFG_Clubes?Buscar=&NPcd_Pdf=1&cod_estado=&cod_estado_activo=1&cod_postal=&cod_primaria=1000118&i_cod_estado_activo=&nombre_delega=&noprincipal=&nueva_ventana=
+- Kazakhstan: official 2026 Kazakhstan Premier League fixture list and 16-club line-up: https://kff.kz/en/news/27380
+- Uzbekistan: December 2026 confirmed 16-club Super League line-up for the next campaign: https://eurasia.football/en/news-en/all-16-clubs-confirmed-for-the-next-uzbekistan-super-league-season/
+- Costa Rica: 2026/27 ten-club Primera División list, with UNAFUT participant reporting: https://deportecr.com/futbol/liga-promerica/ and https://www.national-football-teams.com/old/leagues/46/2026_1/Linafa_1.html
 
 ### Sources for the ten latest league additions
 
