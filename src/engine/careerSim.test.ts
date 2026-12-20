@@ -182,6 +182,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_guatemala_liga_nacional_de_2027', 12, 132],
     ['fm27_pack_venezuelan_premier_division_2027', 14, 182],
     ['fm27_pack_trinidad_tobago_pro_league_2027', 13, 156],
+    ['fm27_pack_fiji_national_football_league_2027', 10, 90],
+    ['fm27_pack_guyana_league_2027', 10, 90],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
     const competition = career.competitions.find((item) => item.id === id);
