@@ -5,8 +5,8 @@ import { BALL_RADIUS, MatchSimulation, PITCH_LENGTH } from './matchSim';
 
 test('match simulation spawns 22 players and kicks off cleanly', () => {
   const career = createQuickDemoCareer(0);
-  const home = career.clubs['alb_nor'];
-  const away = career.clubs['alb_irn'];
+  const home = career.clubs['epl_arsenal'];
+  const away = career.clubs['epl_bournemouth'];
   const sim = new MatchSimulation({ homeClub: home, awayClub: away, allPlayers: career.players, userSide: 'home', seed: 42 });
 
   assert.equal(sim.players.length, 22);
@@ -25,8 +25,8 @@ test('match simulation spawns 22 players and kicks off cleanly', () => {
 test('ball physics obeys gravity and ground bounce without tunneling', () => {
   const career = createQuickDemoCareer(0);
   const sim = new MatchSimulation({
-    homeClub: career.clubs['alb_nor'],
-    awayClub: career.clubs['alb_irn'],
+    homeClub: career.clubs['epl_arsenal'],
+    awayClub: career.clubs['epl_bournemouth'],
     allPlayers: career.players,
     userSide: 'home',
     seed: 99,
@@ -48,8 +48,8 @@ test('ball physics obeys gravity and ground bounce without tunneling', () => {
 test('substitutions replace active player and increment sub counter', () => {
   const career = createQuickDemoCareer(0);
   const sim = new MatchSimulation({
-    homeClub: career.clubs['alb_nor'],
-    awayClub: career.clubs['alb_irn'],
+    homeClub: career.clubs['epl_arsenal'],
+    awayClub: career.clubs['epl_bournemouth'],
     allPlayers: career.players,
     userSide: 'home',
     seed: 7,
@@ -67,8 +67,8 @@ test('substitutions replace active player and increment sub counter', () => {
 test('instantSimulateRemaining completes 90 minutes with valid stats and ratings', () => {
   const career = createQuickDemoCareer(0);
   const sim = new MatchSimulation({
-    homeClub: career.clubs['alb_nor'],
-    awayClub: career.clubs['alb_irn'],
+    homeClub: career.clubs['epl_arsenal'],
+    awayClub: career.clubs['epl_bournemouth'],
     allPlayers: career.players,
     userSide: 'home',
     seed: 2026,
