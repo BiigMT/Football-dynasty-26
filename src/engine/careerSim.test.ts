@@ -30,10 +30,10 @@ test('real FC26 player database populates matched clubs with source identities a
       assert.ok(realSquad.length >= 20, `${clubName} should have at least 20 real players, found ${realSquad.length}`);
     }
   }
-  assert.ok(TRANSFERMARKT_REAL_PLAYERS.length >= 452);
+  assert.ok(TRANSFERMARKT_REAL_PLAYERS.length >= 487);
   const transfermarktNames = new Set(TRANSFERMARKT_REAL_PLAYERS.map((player) => player.name));
   const transfermarktClubNames = new Set(TRANSFERMARKT_REAL_PLAYERS.map((player) => player.gameClubName.trim()));
-  assert.ok(transfermarktClubNames.size >= 13);
+  assert.ok(transfermarktClubNames.size >= 14);
   for (const clubName of transfermarktClubNames) {
     const matchingClubs = Object.values(career.clubs).filter((club) => club.name.trim() === clubName);
     assert.ok(matchingClubs.length > 0, `missing Transfermarkt game club: ${clubName}`);
@@ -46,8 +46,8 @@ test('real FC26 player database populates matched clubs with source identities a
 
 test('Transfermarkt fallback adds real identities to clubs not covered by FC26', () => {
   const career = createQuickDemoCareer(0);
-  assert.ok(TRANSFERMARKT_IMPORTED_PLAYER_COUNT >= 452);
-  assert.ok(TRANSFERMARKT_IMPORTED_CLUB_COUNT >= 13);
+  assert.ok(TRANSFERMARKT_IMPORTED_PLAYER_COUNT >= 487);
+  assert.ok(TRANSFERMARKT_IMPORTED_CLUB_COUNT >= 14);
   assert.ok(TRANSFERMARKT_REAL_PLAYERS.length >= 452);
   const sourceNames = new Set(TRANSFERMARKT_REAL_PLAYERS.map((player) => player.name));
   const importedPlayers = Object.values(career.players).filter((player) => sourceNames.has(player.name));
