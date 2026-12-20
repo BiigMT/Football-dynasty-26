@@ -139,6 +139,7 @@ const ADDITIONAL_VERIFIED_CUP_PACKS = [
   { code: "bl", country: "Saint Barthelemy", packName: "Saint Barthélemy Ligue 2027", name: "Saint-Barthelemy Championship", shortName: "SBH", type: "cup" as const, teams: "FC Arawak|FC Diables Rouges|ASPSB|AS Gustavia" },
   { code: "concacaf", country: "International", packName: "CONCACAF Champions League 2027", name: "Concacaf Champions Cup", shortName: "CCC", type: "cup" as const, teams: "Deportivo Toluca FC|LD Alajuelense|Mount Pleasant FA|Vancouver Whitecaps FC|Nashville SC|Forge FC|Cavalry FC|Atlético Ottawa|Portmore United FC|Violette AC|CS Cartaginés|Club Olimpia Deportivo|FC Motagua|CD Marathón|Deportivo Saprissa|CF Monterrey|Club León|Club América|Cruz Azul|Tigres UANL|Pumas UNAM|CD Guadalajara|CF Pachuca|Inter Miami CF|New England Revolution|FC Dallas|St. Louis CITY SC" },
   { code: "cfu", country: "International", packName: "Caribbean Club Shield 2027", name: "CFU Club Shield", shortName: "CFU", type: "cup" as const, teams: "St Paul's United FC|Elite Sports Club|SWA Sharks FC|Dublanc FC|La Cleary|North Leeward Predators FC|St. John's Sports Club|Slingerz Football Club|SCSA Eagles|Roaring Lions FC|Helenites SC|Virgin Gorda United Club|Mount Pleasant FC|Baltimore SC|Delfines del Este FC|SV Robinhood|Prisons Service FC|Inter Willemstad|Metropolitan FA|SV Britannia|Weymouth Wales FC|All Saints' United" },
+  { code: "ldfcup", country: "Dominican Republic", packName: "Dominican Rep. Liga Dominicana  2027", name: "Copa LDF", shortName: "Copa LDF", type: "cup" as const, teams: "Atlético San Cristóbal|Atlético Vega Real|Cibao FC|Club Atlético Pantoja|Delfines del Este FC|Moca FC|O&M FC|Atlántico FC|Jarabacoa FC|Santa Fe FC|Salcedo FC|CBA Santo Domingo" },
 ] as const;
 
 const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
@@ -770,6 +771,13 @@ const GROUPED_PACK_CONFIG: Record<string, { teams: string[]; groups: Array<{ nam
       { name: "Group D", legs: 1, teams: ["SA Gardens", "PACA", "NIMSO"] },
     ],
   },
+  "Dominican Rep. Liga Dominicana  2027": {
+    type: "cup",
+    teams: ["Atlético San Cristóbal", "Atlético Vega Real", "Cibao FC", "Club Atlético Pantoja", "Delfines del Este FC", "Moca FC", "O&M FC", "Atlántico FC", "Jarabacoa FC", "Santa Fe FC", "Salcedo FC", "CBA Santo Domingo"],
+    groups: [
+      { name: "Regular Stage", legs: 1, teams: ["Atlético San Cristóbal", "Atlético Vega Real", "Cibao FC", "Club Atlético Pantoja", "Delfines del Este FC", "Moca FC", "O&M FC", "Atlántico FC", "Jarabacoa FC", "Santa Fe FC", "Salcedo FC", "CBA Santo Domingo"] },
+    ],
+  },
 };
 
 export const VERIFIED_PACK_COMPETITIONS: Array<{ packName: string; name: string; shortName: string; country: string; type?: 'league' | 'cup' | 'continental' | 'international'; teams?: string[]; groups?: Array<{ name: string; teams: string[]; legs: 1 | 2; columns?: string[][] }> }> = [
@@ -809,5 +817,5 @@ export const VERIFIED_PACK_COMPETITIONS: Array<{ packName: string; name: string;
   { packName: 'Rwanda First Division 2027', name: 'BK Pro League', shortName: 'BKPL', country: 'Rwanda' },
   { packName: 'Gambia First Division 2027', name: 'GFF First Division League', shortName: 'GFF1', country: 'Gambia' },
   ...ADDITIONAL_VERIFIED_PACKS.map(({ packName, name, shortName, country }) => ({ packName, name, shortName, country, ...(GROUPED_PACK_CONFIG[packName] ?? {}) })),
-  ...ADDITIONAL_VERIFIED_CUP_PACKS.map(({ packName, name, shortName, country, type, teams }) => ({ packName, name, shortName, country, type, teams: teams.split('|') })),
+  ...ADDITIONAL_VERIFIED_CUP_PACKS.map(({ packName, name, shortName, country, type, teams }) => ({ packName, name, shortName, country, type, teams: teams.split('|'), ...(GROUPED_PACK_CONFIG[packName] ?? {}) })),
 ];
