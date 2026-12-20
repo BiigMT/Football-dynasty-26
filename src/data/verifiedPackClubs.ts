@@ -292,6 +292,20 @@ const ADDITIONAL_NATIONAL_TEAM_COMPETITIONS = [
       { name: "Group D", legs: 1 as const, teams: ["Jordan U23", "Kuwait U23"] },
     ],
   },
+  {
+    packName: "Arab Nations Cup 2027",
+    name: "FIFA Arab Cup (2025 reference)",
+    shortName: "Arab Cup",
+    country: "International",
+    type: "international" as const,
+    teams: ["Qatar", "Tunisia", "Syria", "Palestine", "Morocco", "Saudi Arabia", "Oman", "Comoros", "Egypt", "Jordan", "United Arab Emirates", "Kuwait", "Algeria", "Iraq", "Bahrain", "Sudan"],
+    groups: [
+      { name: "Group A", legs: 1 as const, teams: ["Qatar", "Tunisia", "Syria", "Palestine"] },
+      { name: "Group B", legs: 1 as const, teams: ["Morocco", "Saudi Arabia", "Oman", "Comoros"] },
+      { name: "Group C", legs: 1 as const, teams: ["Egypt", "Jordan", "United Arab Emirates", "Kuwait"] },
+      { name: "Group D", legs: 1 as const, teams: ["Algeria", "Iraq", "Bahrain", "Sudan"] },
+    ],
+  },
 ];
 
 const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
