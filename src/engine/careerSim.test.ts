@@ -70,6 +70,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
   assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 446);
   assert.equal(VERIFIED_PACK_COMPETITIONS.length, 30);
+  console.log('verified pack team diagnostic', FM27_PACK_COMPETITIONS.filter((c) => /ethiopia|malawi|tanzania|uganda|zimbabwe|algeria|angolan|botswana|kenya|senegal/.test(c.id)).map((c) => ({ id: c.id, teams: c.teamIds.length })));
   assert.equal(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length, 55);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
