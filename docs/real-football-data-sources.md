@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 171 of the 236 archive packs have verified participant lists, covering 2,200 club rows.
-- The other 65 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
+- 172 of the 236 archive packs have verified participant lists, covering 2,210 club rows.
+- The other 64 archive packs do not yet have verified pack-level participant lists. They are not all leagues: the archive also contains cups, international tournaments, youth competitions and other formats. The separate source-linked club identities and competition records are not treated as proof of a complete participant list.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -496,3 +496,6 @@ Sources: Mongolia 2027 Premier League lineup https://www.mongolianfootball.com/s
 
 
 - Dominican Rep. Liga Dominicana 2027 pack: modeled as the Copa LDF, using the latest published 12-club field (nine LDF first-division clubs plus three expansion clubs). The official 2025 regulations specify an 11-round single round-robin regular stage, followed by two-legged semifinals and final; the game currently schedules the 66-match regular stage. This is the latest published official field, not a confirmed 2027 roster. Source: https://accion-deportiva.com/wp-content/uploads/2025/01/REGLAMENTO-COPA-DE-LA-LDF-2025.pdf
+
+
+- Macedonian First League 2027: 10 official 2026/27 clubs. The league uses four meetings per opponent (36 rounds), so the in-game schedule creates 180 fixtures, with each club playing 18 home and 18 away. Source: https://macedonianfootball.com/schedule-for-26-27-season-in-1-mfl-revealed/ and the FFM 2026/27 competition regulations: https://www.ffm.mk/wp-content/uploads/2026/07/propozicii-prva-mfl-sezona-2026-2027.pdf
