@@ -7,7 +7,7 @@ import { REAL_EUROPE_LEAGUES } from './realEurope';
 import { REAL_ZAMBIA_LEAGUES } from './realZambia';
 import { FM27_PACK_ROWS, FM27_CLUB_ROWS } from './fm27Packs';
 import { FM27_COMPETITION_ROWS } from './fm27CompetitionNames';
-import { FC26_PLAYER_ROWS } from './fc26RealPlayers';
+import { FC26_REAL_PLAYERS, type FC26RealPlayerRecord } from './fc26RealPlayers';
 import type {
   BoardObjective,
   CareerSettings,
@@ -665,12 +665,13 @@ export function createSeasonFixtures(competitions: Competition[], seasonStart: s
   return fixtures;
 }
 
-const FC26_PLAYERS_BY_CLUB = new Map<string, readonly (readonly (string | number | null)[])[]>();
-for (const row of FC26_PLAYER_ROWS) {
-  const clubName = String(row[3] ?? '');
+const FC26_PLAYERS_BY_CLUB = new Map<string, FC26RealPlayerRecord[]>();
+for (const player of FC26_REAL_PLAYERS) {
+  const clubName = player.gameClubName.trim();
   if (!clubName) continue;
   const current = FC26_PLAYERS_BY_CLUB.get(clubName) ?? [];
-  FC26_PLAYERS_BY_CLUB.set(clubName, [...current, row]);
+  current.push(player);
+  FC26_PLAYERS_BY_CLUB.set(clubName, current);
 }
 
 const SQUAD_POSITIONS: Position[] = [
@@ -736,87 +737,83 @@ export function createNewCareer(
     };
 
     for (let i = 0; i < squadSize; i++) {
-      const sourceRow = squadRows?.[i];
-      const sourcePosition = String(sourceRow?.[5] ?? SQUAD_POSITIONS[i]) as Position;
+      const sourcePlayer = squadRows?.[i];
+      const sourcePosition = String(sourcePlayer?.position ?? SQUAD_POSITIONS[i]) as Position;
       const pos = (SQUAD_POSITIONS.includes(sourcePosition) ? sourcePosition : SQUAD_POSITIONS[i]) as Position;
       const tierOffset = i < 11 ? rng.int(-1, 5) : i < 17 ? rng.int(-6, 1) : rng.int(-10, -2);
-      const sourceNumber = Number(sourceRow?.[4] ?? 0);
+      const sourceNumber = Number(sourcePlayer?.jerseyNumber ?? 0);
       const jerseyNumber = sourceNumber >= 1 && sourceNumber <= 99 && !usedNums.has(sourceNumber)
         ? (usedNums.add(sourceNumber), sourceNumber)
         : pickNum(pos, i);
       const p = generatePlayer(
         `p_${playerSeq++}`,
         pos,
-        Number(sourceRow?.[7] ?? baseOvr + tierOffset) || baseOvr + tierOffset,
+        Number(sourcePlayer?.overall ?? baseOvr + tierOffset) || baseOvr + tierOffset,
         tpl.country,
         tpl.id,
         jerseyNumber,
         rng,
         isNat ? regionForCountry(tpl.country) : undefined
       );
-      if (sourceRow) {
-        const fullName = String(sourceRow[1] ?? '').trim();
+      if (sourcePlayer) {
+        const fullName = String(sourcePlayer.name ?? '').trim();
         const nameParts = fullName.split(/\\s+/).filter(Boolean);
         if (fullName) {
           p.firstName = nameParts[0] ?? p.firstName;
           p.lastName = nameParts.slice(1).join(' ') || p.lastName;
           p.name = fullName;
         }
-        p.nationality = String(sourceRow[9] ?? tpl.country) || tpl.country;
-        p.age = clamp(Number(sourceRow[10] ?? p.age) || p.age, 16, 45);
-        p.heightCm = clamp(Number(sourceRow[11] ?? p.heightCm) || p.heightCm, 150, 215);
-        p.overall = clamp(Number(sourceRow[7] ?? p.overall) || p.overall, 40, 99);
-        p.potential = clamp(Number(sourceRow[8] ?? p.potential) || p.potential, p.overall, 99);
-        p.marketValue = Math.max(0, Number(sourceRow[16] ?? 0)) || computeMarketValue(p.overall, p.potential, p.age);
-        p.wage = Math.max(0, Number(sourceRow[17] ?? 0)) || computeWeeklyWage(p.overall, p.age);
-        const stat = (index: number, fallback: number) => {
-          const value = Number(sourceRow[index] ?? 0);
-          return value > 0 ? clamp(value, 1, 99) : fallback;
-        };
+        p.nationality = sourcePlayer.nationality || tpl.country;
+        p.age = clamp(Number(sourcePlayer.age) || p.age, 16, 45);
+        p.heightCm = clamp(Number(sourcePlayer.heightCm) || p.heightCm, 150, 215);
+        p.overall = clamp(Number(sourcePlayer.overall) || p.overall, 40, 99);
+        p.potential = clamp(Number(sourcePlayer.potential) || p.potential, p.overall, 99);
+        p.marketValue = Math.max(0, Number(sourcePlayer.marketValue) || computeMarketValue(p.overall, p.potential, p.age));
+        p.wage = Math.max(0, Number(sourcePlayer.wage) || computeWeeklyWage(p.overall, p.age));
+        const stat = (value: number, fallback: number) => value > 0 ? clamp(value, 1, 99) : fallback;
         p.attributes = {
           ...p.attributes,
-          finishing: stat(18, p.attributes.finishing),
-          shotPower: stat(19, p.attributes.shotPower),
-          longShots: stat(20, p.attributes.longShots),
-          positioning: stat(21, p.attributes.positioning),
-          volleys: stat(22, p.attributes.volleys),
-          penalties: stat(23, p.attributes.penalties),
-          shortPassing: stat(24, p.attributes.shortPassing),
-          longPassing: stat(25, p.attributes.longPassing),
-          vision: stat(26, p.attributes.vision),
-          crossing: stat(27, p.attributes.crossing),
-          curve: stat(28, p.attributes.curve),
-          tackling: stat(29, p.attributes.tackling),
-          marking: stat(33, p.attributes.marking),
-          interceptions: stat(31, p.attributes.interceptions),
-          defensiveAwareness: stat(33, p.attributes.defensiveAwareness),
-          heading: stat(33, p.attributes.heading),
-          acceleration: stat(34, p.attributes.acceleration),
-          pace: stat(35, p.attributes.pace),
-          strength: stat(37, p.attributes.strength),
-          stamina: stat(38, p.attributes.stamina),
-          jumping: stat(39, p.attributes.jumping),
-          agility: stat(40, p.attributes.agility),
-          ballControl: stat(41, p.attributes.ballControl),
-          dribbling: stat(42, p.attributes.dribbling),
-          firstTouch: stat(41, p.attributes.firstTouch),
-          balance: stat(40, p.attributes.balance),
-          weakFoot: clamp(Number(sourceRow[14] ?? p.attributes.weakFoot) || p.attributes.weakFoot, 1, 5),
-          reflexes: stat(43, p.attributes.reflexes),
-          diving: stat(44, p.attributes.diving),
-          handling: stat(45, p.attributes.handling),
-          gkPositioning: stat(46, p.attributes.gkPositioning),
-          kicking: stat(47, p.attributes.kicking),
-          aerialAbility: stat(33, p.attributes.aerialAbility),
+          finishing: stat(sourcePlayer.finishing, p.attributes.finishing),
+          shotPower: stat(sourcePlayer.shotPower, p.attributes.shotPower),
+          longShots: stat(sourcePlayer.longShots, p.attributes.longShots),
+          positioning: stat(sourcePlayer.positioning, p.attributes.positioning),
+          volleys: stat(sourcePlayer.volleys, p.attributes.volleys),
+          penalties: stat(sourcePlayer.penalties, p.attributes.penalties),
+          shortPassing: stat(sourcePlayer.shortPassing, p.attributes.shortPassing),
+          longPassing: stat(sourcePlayer.longPassing, p.attributes.longPassing),
+          vision: stat(sourcePlayer.vision, p.attributes.vision),
+          crossing: stat(sourcePlayer.crossing, p.attributes.crossing),
+          curve: stat(sourcePlayer.curve, p.attributes.curve),
+          tackling: stat(sourcePlayer.standingTackle, p.attributes.tackling),
+          marking: stat(sourcePlayer.defensiveAwareness, p.attributes.marking),
+          interceptions: stat(sourcePlayer.interceptions, p.attributes.interceptions),
+          defensiveAwareness: stat(sourcePlayer.defensiveAwareness, p.attributes.defensiveAwareness),
+          heading: stat(sourcePlayer.heading, p.attributes.heading),
+          acceleration: stat(sourcePlayer.acceleration, p.attributes.acceleration),
+          pace: stat(sourcePlayer.pace, p.attributes.pace),
+          strength: stat(sourcePlayer.strength, p.attributes.strength),
+          stamina: stat(sourcePlayer.stamina, p.attributes.stamina),
+          jumping: stat(sourcePlayer.jumping, p.attributes.jumping),
+          agility: stat(sourcePlayer.agility, p.attributes.agility),
+          ballControl: stat(sourcePlayer.ballControl, p.attributes.ballControl),
+          dribbling: stat(sourcePlayer.dribbling, p.attributes.dribbling),
+          firstTouch: stat(sourcePlayer.ballControl, p.attributes.firstTouch),
+          balance: stat(sourcePlayer.agility, p.attributes.balance),
+          weakFoot: clamp(Number(sourcePlayer.weakFoot) || p.attributes.weakFoot, 1, 5),
+          reflexes: stat(sourcePlayer.gkReflexes, p.attributes.reflexes),
+          diving: stat(sourcePlayer.gkDiving, p.attributes.diving),
+          handling: stat(sourcePlayer.gkHandling, p.attributes.handling),
+          gkPositioning: stat(sourcePlayer.gkPositioning, p.attributes.gkPositioning),
+          kicking: stat(sourcePlayer.gkKicking, p.attributes.kicking),
+          aerialAbility: stat(sourcePlayer.heading, p.attributes.aerialAbility),
         };
-        const secondary = String(sourceRow[6] ?? '') as Position;
+        const secondary = String(sourcePlayer.secondaryPosition ?? '') as Position;
         if (SQUAD_POSITIONS.includes(secondary)) p.secondaryPosition = secondary;
       }
-      if (isNat && !sourceRow) p.nationality = tpl.country;
+      if (isNat && !sourcePlayer) p.nationality = tpl.country;
       players[p.id] = p;
       clubPlayers.push(p);
     }
-
     const lineupIds = autoPickLineup(clubPlayers, tpl.formation);
     const outfield = lineupIds.slice(1, 11).map((id) => players[id]).filter(Boolean);
     const bestBy = (fn: (p: Player) => number) =>
