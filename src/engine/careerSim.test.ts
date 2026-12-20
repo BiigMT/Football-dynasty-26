@@ -71,7 +71,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
   assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2220);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 176);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 179);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -255,6 +255,9 @@ test('database generates 8 real leagues, national teams, and compact real-player
     ['fm27_pack_gulf_cup_of_nations_2027', 8, 12],
     ['fm27_pack_gulf_cup_of_nations_u23_2027', 8, 12],
     ['fm27_pack_gulf_cup_of_nations_u19_2027', 8, 12],
+    ['fm27_pack_baltic_cup_2027', 4, 4],
+    ['fm27_pack_baltic_cup_u19_2027', 3, 3],
+    ['fm27_pack_baltic_cup_u21_2027', 3, 3],
     ['fm27_pack_saint_martin_championship_2027', 6, 30],
   ] as const;
   for (const [id, teams, matches] of verifiedPackCounts) {
@@ -635,5 +638,23 @@ test('Gulf U23 and U20 packs use the published two-group national-team fields', 
     assert.deepEqual(competition.groups?.map((group) => group.teamIds.length), [4, 4]);
     assert.ok(competition.teamIds.every((id) => id.startsWith(item.prefix)));
     assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === item.id).length, 12);
+  }
+});
+
+test('Baltic senior, U19 and U21 packs use the latest published national-team fields', () => {
+  const career = createQuickDemoCareer(0);
+  const senior = career.competitions.find((item) => item.id === 'fm27_pack_baltic_cup_2027');
+  assert.ok(senior, 'Baltic Cup must be included');
+  assert.equal(senior.teamIds.length, 4);
+  const seniorFixtures = career.fixtures.filter((fixture) => fixture.competitionId === senior.id);
+  assert.equal(seniorFixtures.length, 4);
+  assert.equal(seniorFixtures.filter((fixture) => fixture.round === 'Semi-Final').length, 2);
+  assert.equal(seniorFixtures.filter((fixture) => fixture.round === 'Third Place').length, 1);
+  assert.equal(seniorFixtures.filter((fixture) => fixture.round === 'Final').length, 1);
+  for (const id of ['fm27_pack_baltic_cup_u19_2027', 'fm27_pack_baltic_cup_u21_2027']) {
+    const competition = career.competitions.find((item) => item.id === id);
+    assert.ok(competition, `${id} must be included`);
+    assert.equal(competition.teamIds.length, 3);
+    assert.equal(career.fixtures.filter((fixture) => fixture.competitionId === id).length, 3);
   }
 });
