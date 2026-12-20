@@ -457,3 +457,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - ABCS Tournament 2027: nine participants linked from the original FM27 archive.
 
 Sources: Mayotte 2026/27 final table https://events4you.app/competitions/football/regional-1/mayotte/ ; Liechtenstein Football Association 2026/27 cup draw https://www.lfv.li/news?cHash=afa2cd97f04daa86e32efa557b925467&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=2665 ; Maldives 2026/27 league table https://www.rsssf.org/tablesm/maled2027.html
+
+
+- Additional cup participant pools: Vanuatu (8), El Salvador (12), French Guiana (12), Turkmenistan (8), Bonaire (10), and Curaçao (10). Each preserves the archive's cup type and schedules the first knockout round with preliminary byes when needed.
+
+Sources: Vanuatu 2026/27 league participants https://www.national-football-teams.com/app.php/old/leagues/202/2026_1/Vanuatu.html ; El Salvador 2026/27 Primera División https://www.espn.com.ec/futbol/posiciones/_/liga/slv.1 ; French Guiana 2026/27 Régional 1 https://tribuna.com/en/league/regional-1-fgu/fixtures/2026-2027/ ; Turkmenistan 2026 Ýokary Liga https://www.rsssf.org/tablest/turkm2026.html ; Bonaire 2026/27 Kampionato https://www.national-football-teams.com/leagues/279/2026_1/Bonaire.html ; Curaçao 2026/27 Liga MCB 1st Division https://www.scorestv.com/en/league/curacao-liga-mcb-1st-division-1129/teams
