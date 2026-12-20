@@ -306,3 +306,47 @@
     overflow: hidden;
   }
 }
+
+
+/* Squad management: keep the screen fixed in landscape; confine roster overflow to its panel. */
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 600px) {
+  .fd-squad-view {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .fd-squad-view > div:first-child,
+  .fd-squad-view > div:nth-child(2) {
+    flex: 0 0 auto;
+  }
+
+  .fd-squad-roster {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+
+  .fd-squad-roster table {
+    white-space: nowrap;
+  }
+
+  .fd-squad-roster thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #121722;
+  }
+
+  .fd-squad-roster tbody tr {
+    height: 42px;
+  }
+
+  .fd-squad-roster tbody td {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
