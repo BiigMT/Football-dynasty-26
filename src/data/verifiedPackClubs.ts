@@ -96,6 +96,7 @@ const ADDITIONAL_VERIFIED_PACKS = [
   { code: "lk", country: "Sri Lanka", packName: "Sri Lankan Football Premier League 2027", name: "Sri Lanka Premier League", shortName: "SLPL", teams: "Blue Eagles Colombo|Blue Star Kalutara|Colombo FC|Defenders FC|Navy Sea Hawks|New Young Wennapuwa|Ratnam SC Colombo|Renown SC Colombo|Upcountry Lions Nawalapitiya" },
   { code: "pf", country: "French Polynesia", packName: "Tahiti First Division 2027", name: "Tahiti Ligue 1", shortName: "L1", teams: "AS Pirae|AS Dragon|AS Venus|AS Tefana|AS Tamarii Punaruu|AS Central Sport|AS Pueu|AS Taiarapu FC|AS Jeunes Tahitiens|AS Arue|AS Excelsior|AS Manu Ura|AS Teva i Uta|AS Mataiea|AS Tefana 2|AS Punaruu 2|AS Central Sport 2" },
   { code: "kp", country: "North Korea", packName: "North Korean Premier Football League 2027", name: "DPR Korea Premier Football League", shortName: "DPRK", teams: "April 25 SC|Ryomyong|Sobaeksu|Rimyongsu|Hwaebul|Amrokkang|Kigwancha|Jebi|Wolmido|Pyongyang|Kyonggongopsong|Sonbong" },
+  { code: "tj", country: "Tajikistan", packName: "Tajikistan High League 2027", name: "Ligai Olii", shortName: "LO", teams: "Istiklol|Vakhsh|CSKA Dushanbe|Ravshan|Khujand|Eskhata|Regar-TadAZ|Barkchi|Khosilot|Parvoz|Khulbuk|Sardor" },
 ] as const;
 
 const additionalClubRows = ADDITIONAL_VERIFIED_PACKS.flatMap((league) => league.teams.split('|').map((name, index) => ({
