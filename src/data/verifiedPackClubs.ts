@@ -182,14 +182,9 @@ const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
     "Metropolitan FA": "Puerto Rico", "SV Britannia": "Aruba", "Weymouth Wales FC": "Barbados", "All Saints' United": "Antigua and Barbuda",
   },
   "Pakistan 2027": {
-    type: "cup",
-    teams: ["Navy", "Pakistan Air Force", "Mamsons", "WAPDA", "KRL", "Hazara Coal Company", "Army", "Railways", "International Supply Company", "SA Gardens", "PACA", "NIMSO"],
-    groups: [
-      { name: "Group A", legs: 1, teams: ["Navy", "Pakistan Air Force", "Mamsons"] },
-      { name: "Group B", legs: 1, teams: ["WAPDA", "KRL", "Hazara Coal Company"] },
-      { name: "Group C", legs: 1, teams: ["Army", "Railways", "International Supply Company"] },
-      { name: "Group D", legs: 1, teams: ["SA Gardens", "PACA", "NIMSO"] },
-    ],
+    "Navy": "Pakistan", "Pakistan Air Force": "Pakistan", "Mamsons": "Pakistan", "WAPDA": "Pakistan",
+    "KRL": "Pakistan", "Hazara Coal Company": "Pakistan", "Army": "Pakistan", "Railways": "Pakistan",
+    "International Supply Company": "Pakistan", "SA Gardens": "Pakistan", "PACA": "Pakistan", "NIMSO": "Pakistan",
   },
 };
 
@@ -763,6 +758,16 @@ const GROUPED_PACK_CONFIG: Record<string, { teams: string[]; groups: Array<{ nam
     groups: [
       { name: "West", legs: 1, teams: ["Al Ahli Saudi FC", "Al Ain FC", "Al Sadd SC", "Esteghlal FC", "PFC Neftchi", "Air Force SC", "Al Nassr Club", "Shabab Al Ahli", "Al Gharafa SC", "Tractor FC", "Al Hilal SFC", "Al Wasl FC", "Al Shamal SC", "Al Qadsiah Club", "Al Ittihad Club", "Pakhtakor"], columns: [["Al Ahli Saudi FC", "Al Nassr Club", "Al Sadd SC", "Al Gharafa SC"], ["Al Ain FC", "Shabab Al Ahli", "Esteghlal FC", "PFC Neftchi"], ["Al Hilal SFC", "Al Qadsiah Club", "Al Ittihad Club", "Al Shamal SC"], ["Al Wasl FC", "Tractor FC", "Pakhtakor", "Air Force SC"]] },
       { name: "East", legs: 1, teams: ["Kashima Antlers", "Jeonbuk Hyundai Motors FC", "Buriram United", "Shanghai Port FC", "Newcastle Jets FC", "Johor Darul Ta'zim", "Vissel Kobe", "Daejeon Hana Citizen", "Port FC", "Beijing FC", "Kashiwa Reysol", "FC Pohang Steelers", "Ratchaburi FC", "Kyoto Sanga F.C.", "Gamba Osaka", "Cong An Ha Noi FC"], columns: [["Kashima Antlers", "Vissel Kobe", "Kashiwa Reysol", "Jeonbuk Hyundai Motors FC"], ["Buriram United", "Port FC", "Shanghai Port FC", "Johor Darul Ta'zim"], ["Kyoto Sanga F.C.", "Gamba Osaka", "Daejeon Hana Citizen", "FC Pohang Steelers"], ["Ratchaburi FC", "Beijing FC", "Newcastle Jets FC", "Cong An Ha Noi FC"]] },
+    ],
+  },
+  "Pakistan 2027": {
+    type: "cup",
+    teams: ["Navy", "Pakistan Air Force", "Mamsons", "WAPDA", "KRL", "Hazara Coal Company", "Army", "Railways", "International Supply Company", "SA Gardens", "PACA", "NIMSO"],
+    groups: [
+      { name: "Group A", legs: 1, teams: ["Navy", "Pakistan Air Force", "Mamsons"] },
+      { name: "Group B", legs: 1, teams: ["WAPDA", "KRL", "Hazara Coal Company"] },
+      { name: "Group C", legs: 1, teams: ["Army", "Railways", "International Supply Company"] },
+      { name: "Group D", legs: 1, teams: ["SA Gardens", "PACA", "NIMSO"] },
     ],
   },
 };
