@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 110 of the 236 archive packs have verified current club lists, covering 1,468 club rows.
-- The other 126 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 115 of the 236 archive packs have verified current club lists, covering 1,518 club rows.
+- The other 121 archive packs do not yet have verified pack-level club lists. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -125,6 +125,11 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Bahamas BFA Senior League 2027 | BFA Senior League | 8 | 56 |
 | Bermuda Premier Division 2027 | Bermuda Premier Division | 10 | 90 |
 | Grenads Premier Division 2027 | GFA Premier League | 10 | 90 |
+| Tonga League 2027 | Tonga Major League | 7 | 42 |
+| Guinea-bissau First Division 2027 | Campeonato Nacional da Guiné-Bissau | 13 | 156 |
+| Madagascar League 2027 | Pro League | 10 | 90 |
+| Seychelles League 2027 | Absa Premier League | 10 | 90 |
+| Djibouti League 2027 | Championnat National de Première Division | 10 | 90 |
 
 ### Sources for the 25 latest league additions
 
@@ -300,3 +305,12 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Bahamas: RSSSF's 2026/27 BFA Senior League table, reflecting eight active entrants after withdrawals/non-entry: https://www.rsssf.org/tablesb/bahama2027.html
 - Bermuda: RSSSF's 2026/27 Premier Division table and ten clubs: https://www.rsssf.org/tablesb/berm2027.html
 - Grenada: 2026 GFA Premier League ten-club list: https://en.wikipedia.org/wiki/GFA_Premier_League
+
+
+### Sources for five further verified league additions
+
+- Tonga: 2026 Tonga Major League seven-club participant list: https://www.national-football-teams.com/old/leagues/188/2026_2/Untitled.html and https://matangitonga.to/2026/12/08/folaha-named-premier-mens-major-league-football-champions-2026
+- Guinea-Bissau: 2026/27 Campeonato Nacional da Guiné-Bissau 13-club participant list: https://www.national-football-teams.com/leagues/79/2026/Guinea_Bissau.html
+- Madagascar: 2026/27 Pro League ten-club participant list: https://www.national-football-teams.com/old/leagues/112/2026_1/Pro_League.html
+- Seychelles: 2026/27 Absa Premier League ten-club participant list: https://www.scoresway.com/en_GB/soccer/premier-league-2026-2027/2lg6ddqhkfwxf9t0xn6btpslw/teams and https://www.rsssf.org/tabless/sey2027.html
+- Djibouti: Djibouti Football Federation's official 2026/27 Division 1 calendar, naming all ten clubs: https://djibsports.com/championnat-djibouti-d1-2026-2027-calendrier-coup-envoi/
