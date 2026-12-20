@@ -138,11 +138,34 @@ const ADDITIONAL_VERIFIED_CUP_PACKS = [
   { code: "concacaf", country: "International", packName: "CONCACAF Champions League 2027", name: "Concacaf Champions Cup", shortName: "CCC", type: "cup" as const, teams: "Deportivo Toluca FC|LD Alajuelense|Mount Pleasant FA|Vancouver Whitecaps FC|Nashville SC|Forge FC|Cavalry FC|Atlético Ottawa|Portmore United FC|Violette AC|CS Cartaginés|Club Olimpia Deportivo|FC Motagua|CD Marathón|Deportivo Saprissa|CF Monterrey|Club León|Club América|Cruz Azul|Tigres UANL|Pumas UNAM|CD Guadalajara|CF Pachuca|Inter Miami CF|New England Revolution|FC Dallas|St. Louis CITY SC" },
 ] as const;
 
+const VERIFIED_PACK_TEAM_COUNTRIES: Record<string, Record<string, string>> = {
+  "Asean Club Championship 2027": {
+    "Buriram United": "Thailand", "Ratchaburi FC": "Thailand", "Kuching City FC": "Malaysia", "Tampines Rovers FC": "Singapore",
+    "Ho Chi Minh City Police FC": "Vietnam", "Borneo FC Samarinda": "Indonesia", "Manila Digger FC": "Philippines", "Port FC": "Thailand",
+    "Johor Darul Ta'zim FC": "Malaysia", "Lion City Sailors FC": "Singapore", "Cong An Ha Noi FC": "Vietnam",
+    "Preah Khan Reach Svay Rieng FC": "Cambodia", "Persib Bandung": "Indonesia", "Shan United FC": "Myanmar",
+  },
+  "Gulf Club Champions League 2027": {
+    "NEOM SC": "Saudi Arabia", "Al Duhail SC": "Qatar", "Al Shabab SC": "Oman", "Shaab Hadhramaut SC": "Yemen",
+    "Al Nasr SC": "United Arab Emirates", "Qatar SC": "Qatar", "Al Zawraa SC": "Iraq", "Al Riffa SC": "Bahrain",
+    "Al Ettifaq SC": "Saudi Arabia", "Ajman SC": "United Arab Emirates", "Erbil SC": "Iraq", "Kazma SC": "Kuwait",
+  },
+  "CONCACAF Champions League 2027": {
+    "Deportivo Toluca FC": "Mexico", "LD Alajuelense": "Costa Rica", "Mount Pleasant FA": "Jamaica", "Vancouver Whitecaps FC": "Canada",
+    "Nashville SC": "United States", "Forge FC": "Canada", "Cavalry FC": "Canada", "Atlético Ottawa": "Canada",
+    "Portmore United FC": "Jamaica", "Violette AC": "Haiti", "CS Cartaginés": "Costa Rica", "Club Olimpia Deportivo": "Honduras",
+    "FC Motagua": "Honduras", "CD Marathón": "Honduras", "Deportivo Saprissa": "Costa Rica", "CF Monterrey": "Mexico",
+    "Club León": "Mexico", "Club América": "Mexico", "Cruz Azul": "Mexico", "Tigres UANL": "Mexico", "Pumas UNAM": "Mexico",
+    "CD Guadalajara": "Mexico", "CF Pachuca": "Mexico", "Inter Miami CF": "United States", "New England Revolution": "United States",
+    "FC Dallas": "United States", "St. Louis CITY SC": "United States",
+  },
+};
+
 const additionalClubRows = [...ADDITIONAL_VERIFIED_PACKS, ...ADDITIONAL_VERIFIED_CUP_PACKS].flatMap((league) => league.teams.split('|').map((name, index) => ({
   id: `${league.code}_${name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}_${index + 1}`,
   name,
   shortName: name.replace(/[^A-Za-z0-9]/g, '').slice(0, 3).toUpperCase(),
-  country: league.country,
+  country: VERIFIED_PACK_TEAM_COUNTRIES[league.packName]?.[name] ?? league.country,
   city: 'Unknown',
   packName: league.packName,
   reputation: 58 + (index % 23),
