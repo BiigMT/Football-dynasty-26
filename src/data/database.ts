@@ -724,11 +724,11 @@ export function createNewCareer(
   const competitions: Competition[] = [
     { id: 'lg_premier', name: 'Premier League', shortName: 'EPL', type: 'league', country: 'England', teamIds: leagueTeams('lg_premier'), prizePool: 80_000_000, tier: 1 },
     { id: 'lg_championship', name: 'EFL Championship', shortName: 'CH', type: 'league', country: 'England', teamIds: leagueTeams('lg_championship'), prizePool: 25_000_000, tier: 2 },
-    { id: 'lg_albion', name: 'Albion Premier', shortName: 'APL', type: 'league', country: 'England', teamIds: leagueTeams('lg_albion'), prizePool: 45_000_000, tier: 1 },
-    { id: 'lg_iberia', name: 'Iberia Primera', shortName: 'IBP', type: 'league', country: 'Spain', teamIds: leagueTeams('lg_iberia'), prizePool: 40_000_000, tier: 1 },
-    { id: 'lg_rhein', name: 'Rheinland Liga', shortName: 'RHL', type: 'league', country: 'Germany', teamIds: leagueTeams('lg_rhein'), prizePool: 36_000_000, tier: 1 },
-    { id: 'lg_azzurra', name: 'Azzurra Serie', shortName: 'AZS', type: 'league', country: 'Italy', teamIds: leagueTeams('lg_azzurra'), prizePool: 34_000_000, tier: 1 },
-    { id: 'lg_gallia', name: 'Gallia Division', shortName: 'GLD', type: 'league', country: 'France', teamIds: leagueTeams('lg_gallia'), prizePool: 30_000_000, tier: 1 },
+
+
+
+
+
     ...REAL_EUROPE_LEAGUES.map((league) => ({ id: league.id, name: league.name, shortName: league.shortName, type: 'league' as const, country: league.country, teamIds: leagueTeams(league.id), prizePool: league.prizePool, tier: league.tier })),
     { id: 'cup_champions', name: 'Continental Champions Cup', shortName: 'CCC', type: 'continental', country: 'Europe', teamIds: topClubs.slice(0, 8).map((c) => c.id), prizePool: 65_000_000, tier: 1 },
     { id: 'cup_europa', name: 'Continental Europa Shield', shortName: 'CES', type: 'continental', country: 'Europe', teamIds: topClubs.slice(8, 16).map((c) => c.id), prizePool: 24_000_000, tier: 2 },
