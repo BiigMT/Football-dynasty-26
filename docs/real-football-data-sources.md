@@ -4,8 +4,8 @@
 
 - All 236 Football Manager .fmf packs from the uploaded Leagues Megapack archive are catalogued.
 - The decoded archive contributes 201 source club identities and 309 named competition records.
-- 139 of the 236 archive packs have verified current club lists, covering 1,817 club rows.
-- The other 97 archive packs do not yet have verified pack-level club lists. Of these, the ABCS Tournament has nine source-linked archive participants; the remaining 96 have no source club membership rows yet. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
+- 141 of the 236 archive packs have verified current club lists, covering 1,837 club rows.
+- The other 95 archive packs do not yet have verified pack-level club lists. Of these, the ABCS Tournament has nine source-linked archive participants; the remaining 96 have no source club membership rows yet. This is not the same as 160 missing leagues: the archive also contains cups, international tournaments, and other competitions.
 - The separate imported competition-identity dataset contains 309 named competition records. A competition having linked source clubs is not proof that its pack has a complete, verified current club list.
 - Verified club names and league membership are source-derived. Where the source does not supply them, city/stadium details, capacities, colours, budgets, wages, reputations, formations and tactical presets are game defaults or balancing estimates.
 
@@ -151,6 +151,8 @@ The following league memberships are based on published 2026/27 or 2026 season c
 | Cook Islands Leauge 2027 | Cook Islands Round Cup | 6 | 30 |
 | Niger 2027 | Niger Super Ligue | 16 | 240 |
 | Papua Nueva Guinea 2027 | PNG Premier Soccer League | 9 | 72 |
+| Bhutan Thimphu A Division 2027 | BoB Premier League | 10 | 90 |
+| Afghanistan Premier League 2027 | Afghan Premier League | 10 | 90 |
 | Eritrea Division 2027 | Eritrean Club Championship | 14 | 182 |
 | British Virgin Premier League 2027 | BVIFA National Football League | 9 | 72 |
 | Crimea League 2027 | CFU Premier League | 7 | 42 |
@@ -406,3 +408,9 @@ The following league memberships are based on published 2026/27 or 2026 season c
 - Cook Islands: Cook Islands Football Association and RSSSF 2026 Round Cup six-club list: https://www.cookislandsfootball.com/privacy-policy/about-cifa/contact/ and https://www.rsssf.org/tablesc/cook2026.html
 - Niger: RSSSF 2026/27 Super Ligue 16-club table: https://www.rsssf.org/tablesn/niger2027.html
 - Papua New Guinea: National Football Teams 2026 Premier Soccer League nine-club list: https://www.national-football-teams.com/old/leagues/143/2026_2/Premier_Soccer_League_1.html
+
+
+### Sources for Afghanistan and Bhutan
+
+- Bhutan: Bhutan Football Federation's official 2026 BoB Premier League ten-team list and final table: https://bhutanfootball.org/bob-premier-league-2026/ and https://www.rsssf.org/tablesb/bhutan2026.html
+- Afghanistan: AFC's official 2026 Afghan Premier League match results, showing the ten participating clubs: https://www.the-afc.com/en/livescores/asian_leagues/association/MA22
