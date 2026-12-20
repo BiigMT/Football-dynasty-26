@@ -217,7 +217,7 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
           ['club', 'Club & Medical'],
           ['news', 'News Wire'],
         ] as const).map(([id, label]) => (
-          <button key={id} type="button" onClick={() => setHubTab(id)}
+          <button key={id} type="button" aria-pressed={hubTab === id} onClick={() => setHubTab(id)}
             className={`flex-1 px-3 py-2 text-[10px] sm:text-xs uppercase tracking-wider font-bold transition-colors ${
               hubTab === id ? 'bg-[#10B981]/15 text-[#14D392] border-b-2 border-[#10B981]' : 'text-slate-400 hover:text-white'
             }`}>
