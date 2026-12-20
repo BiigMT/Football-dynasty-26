@@ -70,8 +70,8 @@ test('database generates 8 real leagues, national teams, and compact real-player
   assert.equal(FM27_PACK_CATALOG.length, 236);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
-  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 1976);
-  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 153);
+  assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2036);
+  assert.equal(VERIFIED_PACK_COMPETITIONS.length, 159);
   assert.ok(FM27_PACK_COMPETITIONS.filter((c) => c.teamIds.length >= 2).length >= 86);
   const saudiLeaguePack = FM27_PACK_CATALOG.find((pack) => pack.name === 'Saudi League & Data Updates 2027');
   assert.equal(saudiLeaguePack?.clubCount, 18);
@@ -436,5 +436,25 @@ test('verified Mayotte, Liechtenstein and Maldives cups schedule all entrants', 
     const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === id);
     assert.equal(fixtures.length, firstRoundFixtures);
     assert.ok(fixtures.every((fixture) => fixture.round === 'Preliminary Round'));
+  }
+});
+
+test('additional national cups keep their full verified participant pools', () => {
+  const career = createQuickDemoCareer(0);
+  const expected = [
+    ['fm27_pack_vanuatu_2027', 8, 4],
+    ['fm27_pack_el_salvador_primera_2027', 12, 4],
+    ['fm27_pack_french_guiana_championnat_2027', 12, 4],
+    ['fm27_pack_turkmenistan_2027', 8, 4],
+    ['fm27_pack_bonaire_kampionato_2027', 10, 2],
+    ['fm27_pack_curacao_kampionato_liga_2027', 10, 2],
+  ] as const;
+  for (const [id, teams, firstRoundFixtures] of expected) {
+    const competition = career.competitions.find((item) => item.id === id);
+    assert.ok(competition, `${id} must be included in a new career`);
+    assert.equal(competition.type, 'cup');
+    assert.equal(competition.teamIds.length, teams);
+    const fixtures = career.fixtures.filter((fixture) => fixture.competitionId === id);
+    assert.equal(fixtures.length, firstRoundFixtures);
   }
 });
