@@ -67,7 +67,7 @@ test('database generates 8 real leagues, national teams, and compact real-player
   const career = createQuickDemoCareer(0);
   const leagues = career.competitions.filter((c) => c.id.startsWith('lg_') && !c.id.startsWith('lg_zambia') && c.type === 'league');
   assert.equal(leagues.length, 8);
-  assert.equal(FM27_PACK_CATALOG.length, 236);
+  assert.equal(FM27_PACK_CATALOG.length, 237);
   assert.equal(FM27_IMPORTED_COMPETITIONS.length, 309);
   assert.equal(FM27_PACK_COMPETITIONS.length, 236);
   assert.equal(VERIFIED_PACK_CLUB_ROWS.length, 2220);
