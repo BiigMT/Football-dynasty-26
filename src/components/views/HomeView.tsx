@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import { ASSETS } from '../../data/assets';
 import {
@@ -21,6 +22,7 @@ interface HomeViewProps {
 }
 
 export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch }: HomeViewProps) {
+  const [hubTab, setHubTab] = useState<'fixtures' | 'club' | 'news'>('fixtures');
   const club = career.clubs[career.userClubId];
   const nextFixture = getNextUserFixture(career);
   const leaguePos = getUserLeaguePosition(career);
@@ -53,9 +55,9 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
   const wireNews = career.news.slice(1, 5);
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-5">
+    <div className="fd-home-view max-w-[1400px] mx-auto space-y-3">
       {/* Matchday Showcase Hero */}
-      <section className="relative overflow-hidden rounded-[2px] border border-white/12 bg-[#0C1017] min-h-[214px] flex items-center">
+      <section className="fd-command-hero relative overflow-hidden rounded-[2px] border border-white/12 bg-[#0C1017] min-h-[150px] flex items-center">
         <EditorialImage
           src={ASSETS.matchdayTunnel}
           alt="Stadium players tunnel leading onto floodlit pitch"
@@ -69,7 +71,7 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
               : 'linear-gradient(92deg, rgba(7,9,13,0.96) 0%, rgba(7,9,13,0.78) 60%, rgba(7,9,13,0.48) 100%)',
           }}
         />
-        <div className="relative z-10 w-full px-5 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div className="relative z-10 w-full px-4 sm:px-6 py-3 flex flex-row items-center justify-between gap-3">
           {nextFixture && nextHome && nextAway ? (
             <>
               <div className="space-y-3 min-w-0">
@@ -93,7 +95,7 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
                       size={46}
                     />
                     <div className="min-w-0">
-                      <div className="font-display italic text-2xl xl:text-[32px] font-extrabold uppercase text-white leading-none tracking-wide truncate">
+                      <div className="font-display italic text-xl xl:text-[27px] font-extrabold uppercase text-white leading-none tracking-wide truncate">
                         {nextHome.name}
                       </div>
                       <div className="flex items-center gap-2 text-xs text-slate-300 mt-1">
@@ -157,7 +159,7 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
             </>
           ) : (
             <div>
-              <h2 className="font-display italic text-4xl font-extrabold uppercase text-white">Season Complete</h2>
+              <h2 className="font-display italic text-3xl font-extrabold uppercase text-white">Season Complete</h2>
               <p className="text-sm text-slate-300 mt-1">Advance the calendar to begin the next campaign.</p>
             </div>
           )}
@@ -165,8 +167,8 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
       </section>
 
       {/* Hairline-Divided Broadcast KPI Strip */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 bg-[#0C1017] border border-white/10 rounded-[2px] divide-y lg:divide-y-0 divide-x divide-white/10">
-        <div className="px-4 sm:px-5 py-3.5">
+      <section className="fd-command-metrics grid grid-cols-2 lg:grid-cols-4 bg-[#0C1017] border border-white/10 rounded-[2px] divide-y lg:divide-y-0 divide-x divide-white/10">
+        <div className="px-3 sm:px-4 py-2.5">
           <div className="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-semibold">League Position</div>
           <div className="mt-1 flex items-baseline gap-2.5">
             <span className="font-display italic text-4xl font-extrabold text-white tabular-nums leading-none">
@@ -208,10 +210,24 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
         </div>
       </section>
 
-      {/* Asymmetric 12-Col Broadcast Hub separated by clean hairlines */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 bg-[#0C1017] border border-white/10 rounded-[2px] divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+      {/* Compact hub tabs keep the home screen inside the landscape viewport. */}
+      <div className="fd-command-tabs flex items-center gap-1 bg-[#0C1017] border border-white/10 p-1">
+        {([
+          ['fixtures', 'Fixtures & Table'],
+          ['club', 'Club & Medical'],
+          ['news', 'News Wire'],
+        ] as const).map(([id, label]) => (
+          <button key={id} type="button" aria-pressed={hubTab === id} onClick={() => setHubTab(id)}
+            className={`flex-1 px-3 py-2 text-[10px] sm:text-xs uppercase tracking-wider font-bold transition-colors ${
+              hubTab === id ? 'bg-[#10B981]/15 text-[#14D392] border-b-2 border-[#10B981]' : 'text-slate-400 hover:text-white'
+            }`}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="fd-command-hub grid grid-cols-1 bg-[#0C1017] border border-white/10 rounded-[2px] overflow-hidden">
         {/* Left (5 cols): Fixtures, Recent Results & Mini Standings */}
-        <section className="lg:col-span-5 p-5 space-y-6">
+        {hubTab === 'fixtures' && <section className="p-3 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <div className="flex items-center justify-between pb-2 border-b border-white/10">
               <h2 className="font-display italic text-xl font-extrabold uppercase tracking-wider text-white">
@@ -361,10 +377,10 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
               )}
             </div>
           </div>
-        </section>
-
-        {/* Center (4 cols): Board Expectations & Medical */}
-        <section className="lg:col-span-4 p-5 space-y-6">
+        </section>}
+        
+        {/* Club status */}
+        {hubTab === 'club' && <section className="p-3 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <div className="flex items-center justify-between pb-2 border-b border-white/10">
               <h2 className="font-display italic text-xl font-extrabold uppercase tracking-wider text-white">
@@ -460,10 +476,10 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
               )}
             </div>
           </div>
-        </section>
-
-        {/* Right (3 cols): Editorial News Wire */}
-        <section className="lg:col-span-3 p-5 flex flex-col">
+        </section>}
+        
+        {/* News wire */}
+        {hubTab === 'news' && <section className="p-3 sm:p-4 flex flex-col">
           <div className="flex items-center justify-between pb-2 border-b border-white/10">
             <h2 className="font-display italic text-xl font-extrabold uppercase tracking-wider text-white">
               News Wire
@@ -508,7 +524,7 @@ export function HomeView({ career, onNavigate, onPlayMatchday, onAdvanceToMatch 
               </article>
             ))}
           </div>
-        </section>
+        </section>}
       </div>
     </div>
   );

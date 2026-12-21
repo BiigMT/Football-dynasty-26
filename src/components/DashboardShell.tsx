@@ -105,13 +105,13 @@ export function DashboardShell({
   const renderNav = (expandedMobile: boolean) => (
     <div
       className={`flex flex-col h-full bg-[#0C1017] border-r border-white/10 shrink-0 ${
-        expandedMobile ? 'w-[244px]' : 'w-[64px] lg:w-[234px]'
+        expandedMobile ? 'w-[244px]' : 'w-[64px]'
       }`}
     >
       {/* Club Brand Header */}
       <div
         className={`flex items-center border-b border-white/10 shrink-0 ${
-          expandedMobile ? 'gap-3 px-4 py-3.5' : 'justify-center lg:justify-start lg:gap-3 px-2 lg:px-4 py-3.5'
+          expandedMobile ? 'gap-3 px-4 py-3' : 'justify-center px-2 py-3'
         }`}
         style={{
           background: `linear-gradient(135deg, ${club.primaryColor}22 0%, rgba(12,16,23,0) 70%)`,
@@ -140,11 +140,11 @@ export function DashboardShell({
         {NAV_GROUPS.map((group, gIdx) => (
           <div
             key={group.title}
-            className={gIdx > 0 ? 'mt-2 pt-2 border-t border-white/[0.06]' : ''}
+            className={gIdx > 0 ? 'mt-1 pt-1 border-t border-white/[0.06]' : ''}
           >
             <div
               className={`px-4 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 ${
-                expandedMobile ? 'block' : 'hidden lg:block'
+                expandedMobile ? 'block' : 'hidden'
               }`}
             >
               {group.title}
@@ -178,7 +178,7 @@ export function DashboardShell({
                         className={`w-4 h-4 shrink-0 ${active ? 'text-[#14D392]' : 'text-slate-500'}`}
                         strokeWidth={1.75}
                       />
-                      <span className={expandedMobile ? 'truncate' : 'hidden lg:inline truncate'}>
+                      <span className={expandedMobile ? 'truncate' : 'sr-only'}>
                         {item.label}
                       </span>
                     </span>
@@ -234,7 +234,7 @@ export function DashboardShell({
   return (
     <div className="flex w-screen h-screen bg-[#07090D] text-slate-100 overflow-hidden">
       {/* Persistent Desktop / Landscape Tablet Rail */}
-      <aside className="hidden md:flex h-full">{renderNav(false)}</aside>
+      <aside className="hidden md:flex h-full w-16 shrink-0">{renderNav(false)}</aside>
 
       {/* Mobile Drawer */}
       {drawerOpen && (
@@ -355,7 +355,7 @@ export function DashboardShell({
         </header>
 
         {/* Scrollable Workspace Viewport */}
-        <main className="flex-1 overflow-y-auto fd-stage-bg px-3 sm:px-5 lg:px-6 py-4">
+        <main className="flex-1 min-h-0 overflow-y-auto fd-stage-bg px-2.5 sm:px-3 lg:px-4 py-2.5">
           {children}
         </main>
       </div>

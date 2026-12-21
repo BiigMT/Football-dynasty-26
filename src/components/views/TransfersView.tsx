@@ -128,7 +128,7 @@ export function TransfersView({
   const sellerClub = negotiating?.clubId ? career.clubs[negotiating.clubId] : null;
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-4">
+    <div className="fd-transfers-view max-w-[1400px] mx-auto space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1 bg-[#0C1017] border border-white/10 rounded-[2px] p-1 overflow-x-auto">
           {[
@@ -141,7 +141,7 @@ export function TransfersView({
               key={t.id}
               type="button"
               onClick={() => setTab(t.id as typeof tab)}
-              className={`px-3 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-[2px] whitespace-nowrap transition-colors ${
+              className={`px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider rounded-[2px] whitespace-nowrap transition-colors ${
                 tab === t.id ? 'bg-[#10B981] text-[#04130C]' : 'text-slate-300 hover:text-white'
               }`}
             >
@@ -162,7 +162,7 @@ export function TransfersView({
 
       {tab === 'search' && (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-[#0C1017] border border-white/10 rounded-[2px] p-4 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 bg-[#0C1017] border border-white/10 rounded-[2px] p-3 text-xs">
             <label className="lg:col-span-2 flex items-center gap-2 fd-input px-3 py-2">
               <Search className="w-4 h-4 text-slate-400 shrink-0" strokeWidth={1.75} />
               <input
@@ -214,15 +214,15 @@ export function TransfersView({
             <table className="w-full text-left text-[13px] border-collapse">
               <thead>
                 <tr className="bg-[#121722] border-b border-white/10 text-[10px] uppercase tracking-wider text-slate-400">
-                  <th className="py-2.5 px-4 font-semibold">Player</th>
-                  <th className="py-2.5 px-3 font-semibold">Club</th>
+                  <th className="py-1.5 px-3 font-semibold">Player</th>
+                  <th className="py-1.5 px-2.5 font-semibold">Club</th>
                   <th className="py-2.5 px-2.5 font-semibold">Pos</th>
                   <th className="py-2.5 px-2.5 font-semibold text-right">Age</th>
                   <th className="py-2.5 px-2.5 font-semibold text-right">OVR</th>
                   <th className="py-2.5 px-2.5 font-semibold text-right">POT</th>
-                  <th className="py-2.5 px-3 font-semibold text-right">Value</th>
-                  <th className="py-2.5 px-3 font-semibold text-right">Wage</th>
-                  <th className="py-2.5 px-4 font-semibold text-right">Actions</th>
+                  <th className="py-1.5 px-2.5 font-semibold text-right">Value</th>
+                  <th className="py-1.5 px-2.5 font-semibold text-right">Wage</th>
+                  <th className="py-1.5 px-3 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.05]">
@@ -232,7 +232,7 @@ export function TransfersView({
                   const pc = p.clubId ? career.clubs[p.clubId] : null;
                   return (
                     <tr key={p.id} className="hover:bg-white/[0.02]">
-                      <td className="py-2 px-4">
+                      <td className="py-1.5 px-3">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <PlayerPortrait
                             id={p.id}
@@ -255,7 +255,7 @@ export function TransfersView({
                           </div>
                         </div>
                       </td>
-                      <td className="py-2 px-3 text-xs text-slate-300 whitespace-nowrap">
+                      <td className="py-1.5 px-2.5 text-xs text-slate-300 whitespace-nowrap">
                         {pc ? (
                           <span className="flex items-center gap-2">
                             <ClubCrest primary={pc.primaryColor} secondary={pc.secondaryColor} shortName={pc.shortName} size={18} />
@@ -271,11 +271,11 @@ export function TransfersView({
                         <RatingBadge value={p.overall} size="xs" />
                       </td>
                       <td className="py-2 px-2.5 text-right font-mono-num text-[#14D392] font-semibold">{p.potential}</td>
-                      <td className="py-2 px-3 text-right font-mono-num text-white">
+                      <td className="py-1.5 px-2.5 text-right font-mono-num text-white">
                         {p.clubId ? formatMoney(p.marketValue) : 'Free'}
                       </td>
-                      <td className="py-2 px-3 text-right font-mono-num text-slate-400">{formatMoney(p.wage)}</td>
-                      <td className="py-2 px-4 text-right whitespace-nowrap space-x-2">
+                      <td className="py-1.5 px-2.5 text-right font-mono-num text-slate-400">{formatMoney(p.wage)}</td>
+                      <td className="py-1.5 px-3 text-right whitespace-nowrap space-x-2">
                         <button
                           type="button"
                           onClick={() => onToggleShortlist(p.id)}
@@ -436,12 +436,12 @@ export function TransfersView({
           <table className="w-full text-left text-xs border-collapse">
             <thead>
               <tr className="bg-[#121722] border-b border-white/10 text-[10px] uppercase tracking-wider text-slate-400">
-                <th className="py-2.5 px-4 font-semibold">Date</th>
-                <th className="py-2.5 px-3 font-semibold">Player</th>
-                <th className="py-2.5 px-3 font-semibold">From</th>
-                <th className="py-2.5 px-3 font-semibold">To</th>
-                <th className="py-2.5 px-3 font-semibold">Type</th>
-                <th className="py-2.5 px-4 font-semibold text-right">Fee</th>
+                <th className="py-1.5 px-3 font-semibold">Date</th>
+                <th className="py-1.5 px-2.5 font-semibold">Player</th>
+                <th className="py-1.5 px-2.5 font-semibold">From</th>
+                <th className="py-1.5 px-2.5 font-semibold">To</th>
+                <th className="py-1.5 px-2.5 font-semibold">Type</th>
+                <th className="py-1.5 px-3 font-semibold text-right">Fee</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/[0.05]">

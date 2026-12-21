@@ -48,6 +48,41 @@ export function sortStandings(rows: StandingRow[]): StandingRow[] {
   return [...rows].sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf || a.clubId.localeCompare(b.clubId));
 }
 
+/**
+ * Resolve a level knockout tie with a deterministic penalty shoot-out.
+ * The fixture ID seeds the shoot-out so the same saved match always has
+ * the same winner when a career is loaded or replayed.
+ */
+export function resolveKnockoutWinner(fixture: Fixture, result: MatchResult): string {
+  if (result.homeGoals !== result.awayGoals) {
+    return result.homeGoals > result.awayGoals ? fixture.homeClubId : fixture.awayClubId;
+  }
+
+  let seed = 2166136261;
+  for (const char of fixture.id) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619) >>> 0;
+  const random = () => {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    return (seed >>> 0) / 4294967296;
+  };
+  let home = 0;
+  let away = 0;
+  for (let kick = 0; kick < 5; kick++) {
+    if (random() < 0.76) home++;
+    if (random() < 0.76) away++;
+  }
+  for (let suddenDeath = 0; home === away && suddenDeath < 20; suddenDeath++) {
+    const homeScores = random() < 0.76;
+    const awayScores = random() < 0.76;
+    if (homeScores) home++;
+    if (awayScores) away++;
+    if (homeScores !== awayScores) break;
+  }
+  if (home === away) return (seed & 1) === 0 ? fixture.homeClubId : fixture.awayClubId;
+  return home > away ? fixture.homeClubId : fixture.awayClubId;
+}
+
 export function getUserLeaguePosition(state: CareerState): number {
   const club = state.clubs[state.userClubId];
   if (!club) return 1;
@@ -163,8 +198,13 @@ export function applyMatchResult(state: CareerState, fixtureId: string, result: 
   if (isUserHome || isUserAway || isUserNat) {
     const userGoals = isUserHome || fixture.homeClubId === next.userNationalTeamId ? result.homeGoals : result.awayGoals;
     const oppGoals = isUserHome || fixture.homeClubId === next.userNationalTeamId ? result.awayGoals : result.homeGoals;
-    const won = userGoals > oppGoals;
-    const draw = userGoals === oppGoals;
+    const isUserOnHomeSide = isUserHome || fixture.homeClubId === next.userNationalTeamId;
+    const levelScore = userGoals === oppGoals;
+    const homeWon = fixture.knockout
+      ? resolveKnockoutWinner(fixture, result) === fixture.homeClubId
+      : result.homeGoals > result.awayGoals;
+    const won = isUserOnHomeSide ? homeWon : fixture.knockout ? !homeWon : result.awayGoals > result.homeGoals;
+    const draw = levelScore && !fixture.knockout;
     const homeClub = next.clubs[fixture.homeClubId];
     const awayClub = next.clubs[fixture.awayClubId];
 
@@ -191,13 +231,15 @@ export function applyMatchResult(state: CareerState, fixtureId: string, result: 
     }
 
     // Headline news
-    const winnerName = result.homeGoals > result.awayGoals ? homeClub.name : awayClub.name;
+    const winnerName = homeWon ? homeClub.name : awayClub.name;
     next.news.unshift({
       id: `nw_res_${fixture.id}`,
       category: 'Result',
       headline: draw
         ? `${homeClub.name} and ${awayClub.name} share spoils in ${result.homeGoals}-${result.awayGoals} draw`
-        : `${winnerName} claim ${Math.max(result.homeGoals, result.awayGoals)}-${Math.min(result.homeGoals, result.awayGoals)} victory in ${fixture.competitionName}`,
+        : fixture.knockout && levelScore
+          ? `${winnerName} advance on penalties after a ${result.homeGoals}-${result.awayGoals} draw in ${fixture.competitionName}`
+          : `${winnerName} claim ${Math.max(result.homeGoals, result.awayGoals)}-${Math.min(result.homeGoals, result.awayGoals)} victory in ${fixture.competitionName}`,
       summary: `Man of the Match: ${result.motmName ?? 'Standout performer'}. ${homeClub.shortName} recorded ${result.homeStats.xg} xG to ${awayClub.shortName}'s ${result.awayStats.xg} xG with ${result.homeStats.possessionPct}% possession.`,
       date: next.currentDate,
       featured: true,
@@ -272,9 +314,7 @@ function advanceKnockoutBracket(state: CareerState, compId: string, round: strin
   if (!nextRound) return;
   if (state.fixtures.some((f) => f.competitionId === compId && f.round === nextRound)) return;
 
-  const winners = roundFixtures.map((f) =>
-    (f.result!.homeGoals >= f.result!.awayGoals ? f.homeClubId : f.awayClubId)
-  );
+  const winners = roundFixtures.map((f) => resolveKnockoutWinner(f, f.result!));
   const comp = state.competitions.find((c) => c.id === compId);
   const lastDate = roundFixtures[roundFixtures.length - 1].date;
   const nextDate = addDays(lastDate, 21);

@@ -63,9 +63,9 @@ export function CompetitionsView({ career }: CompetitionsViewProps) {
   };
 
   return (
-    <div className="space-y-5 max-w-[1400px] mx-auto">
+    <div className="space-y-2.5 max-w-[1400px] mx-auto">
       {/* Trophy Hero Banner */}
-      <section className="relative overflow-hidden rounded-[2px] border border-white/12 bg-[#0C1017] min-h-[156px] flex items-end">
+      <section className="relative overflow-hidden rounded-[2px] border border-white/12 bg-[#0C1017] min-h-[100px] flex items-end">
         <EditorialImage
           src={ASSETS.trophySpotlight}
           alt="Championship silver trophy under dark spotlight"
@@ -78,7 +78,7 @@ export function CompetitionsView({ career }: CompetitionsViewProps) {
               'linear-gradient(95deg, rgba(7,9,13,0.97) 0%, rgba(7,9,13,0.82) 52%, rgba(7,9,13,0.42) 100%)',
           }}
         />
-        <div className="relative z-10 w-full px-6 py-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="relative z-10 w-full px-6 py-5 flex flex-col md:flex-row md:items-end justify-between gap-2.5">
           <div>
             <div className="text-[11px] text-[#E5C158] uppercase tracking-[0.2em] font-bold flex items-center gap-1.5">
               <Trophy className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -147,7 +147,7 @@ export function CompetitionsView({ career }: CompetitionsViewProps) {
               <thead className="bg-[#121722] text-[10px] uppercase tracking-wider text-slate-400 border-b border-white/10">
                 <tr>
                   <th className="py-2.5 px-4 font-semibold w-10">#</th>
-                  <th className="py-2.5 px-3 font-semibold">Club</th>
+                  <th className="py-1.5 px-2.5 font-semibold">Club</th>
                   <th className="py-2.5 px-2.5 font-semibold text-right">P</th>
                   <th className="py-2.5 px-2.5 font-semibold text-right">W</th>
                   <th className="py-2.5 px-2.5 font-semibold text-right">D</th>
@@ -155,8 +155,8 @@ export function CompetitionsView({ career }: CompetitionsViewProps) {
                   <th className="py-2.5 px-2.5 font-semibold text-right">GF</th>
                   <th className="py-2.5 px-2.5 font-semibold text-right">GA</th>
                   <th className="py-2.5 px-2.5 font-semibold text-right">GD</th>
-                  <th className="py-2.5 px-3 font-semibold text-right">PTS</th>
-                  <th className="py-2.5 px-3 font-semibold">Form</th>
+                  <th className="py-1.5 px-2.5 font-semibold text-right">PTS</th>
+                  <th className="py-1.5 px-2.5 font-semibold">Form</th>
                   <th className="py-2.5 px-4 font-semibold">Qualification</th>
                 </tr>
               </thead>
@@ -171,7 +171,7 @@ export function CompetitionsView({ career }: CompetitionsViewProps) {
                       <td className={`py-2.5 px-4 font-mono-num font-bold ${idx === 0 ? 'text-[#E5C158]' : 'text-slate-300'}`}>
                         {idx + 1}
                       </td>
-                      <td className="py-2.5 px-3">
+                      <td className="py-1.5 px-2.5">
                         <div className="flex items-center gap-2.5">
                           <ClubCrest
                             primary={club.primaryColor}
@@ -195,8 +195,8 @@ export function CompetitionsView({ career }: CompetitionsViewProps) {
                       <td className="py-2.5 px-2.5 text-right font-mono-num text-slate-200">
                         {row.gd > 0 ? `+${row.gd}` : row.gd}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono-num font-bold text-white">{row.points}</td>
-                      <td className="py-2.5 px-3 whitespace-nowrap">
+                      <td className="py-1.5 px-2.5 text-right font-mono-num font-bold text-white">{row.points}</td>
+                      <td className="py-1.5 px-2.5 whitespace-nowrap">
                         {row.form.length === 0 ? (
                           <span className="text-slate-600 font-mono-num text-xs">—</span>
                         ) : (
@@ -236,7 +236,7 @@ export function CompetitionsView({ career }: CompetitionsViewProps) {
 
       {/* Knockout Bracket */}
       {subTab === 'standings' && !isLeague && (
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
           {knockoutRounds.map(([roundName, fixtures]) => (
             <div key={roundName} className="bg-[#0C1017] border border-white/10 rounded-[2px] overflow-hidden">
               <div className="px-4 py-2.5 bg-[#121722] border-b border-white/10">
@@ -290,7 +290,7 @@ export function CompetitionsView({ career }: CompetitionsViewProps) {
             </div>
           ))}
           {knockoutRounds.length < 3 && (
-            <div className="bg-[#0C1017] border border-dashed border-white/10 rounded-[2px] p-6 flex items-center justify-center text-xs text-slate-500 text-center">
+            <div className="bg-[#0C1017] border border-dashed border-white/10 rounded-[2px] p-3 flex items-center justify-center text-xs text-slate-500 text-center">
               Subsequent knockout rounds draw automatically once all ties in the current round conclude.
             </div>
           )}

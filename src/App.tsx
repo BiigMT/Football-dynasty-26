@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { App as CapacitorApp } from '@capacitor/app';
 import { DashboardShell } from './components/DashboardShell';
 import { MatchView } from './components/match/MatchView';
 import { NewCareerWizard } from './components/NewCareerWizard';
@@ -105,6 +106,57 @@ export default function App() {
     saveSettings(settings);
   }, [settings]);
 
+  // Persist every career mutation when autosave is enabled, including squad,
+  // tactics, staff, academy, and inbox changes that do not advance the calendar.
+  useEffect(() => {
+    if (!career || !settings.autosave) return;
+    if (saveCareerToSlot(career, activeSlotIndex)) refreshSlots();
+  }, [career, settings.autosave, activeSlotIndex, refreshSlots]);
+
+  // Native Android lifecycle: save the active career when the app is backgrounded
+  // and make the hardware back button navigate through game screens safely.
+  useEffect(() => {
+    let cancelled = false;
+    let removeStateListener: (() => void) | undefined;
+    let removeBackListener: (() => void) | undefined;
+
+    CapacitorApp.addListener('appStateChange', ({ isActive }) => {
+      if (!isActive && career && settings.autosave) {
+        saveCareerToSlot(career, activeSlotIndex);
+        refreshSlots();
+      }
+    }).then((handle) => {
+      if (cancelled) void handle.remove();
+      else removeStateListener = () => { void handle.remove(); };
+    });
+
+    CapacitorApp.addListener('backButton', ({ canGoBack }) => {
+      if (screen === 'match') return;
+      if (screen === 'new_career') {
+        setScreen('title');
+        return;
+      }
+      if (screen === 'dashboard' && section !== 'home') {
+        setSection('home');
+        return;
+      }
+      if (screen === 'dashboard') {
+        setScreen('title');
+        return;
+      }
+      if (canGoBack) window.history.back();
+    }).then((handle) => {
+      if (cancelled) void handle.remove();
+      else removeBackListener = () => { void handle.remove(); };
+    });
+
+    return () => {
+      cancelled = true;
+      removeStateListener?.();
+      removeBackListener?.();
+    };
+  }, [career, activeSlotIndex, settings.autosave, screen, section, refreshSlots]);
+
   // Mirror body data-state when outside MatchView
   useEffect(() => {
     if (screen !== 'match') {
@@ -167,6 +219,10 @@ export default function App() {
   const handleCreateCareer = useCallback(
     (manager: ManagerProfile, clubId: string, careerSettings: CareerSettings) => {
       const slot = findFirstEmptySlot();
+      if (slot < 0) {
+        window.alert('All four career slots are occupied. Delete a saved career before starting a new one.');
+        return;
+      }
       const created = createNewCareer(manager, clubId, careerSettings, slot);
       saveCareerToSlot(created, slot);
       setCareer(created);

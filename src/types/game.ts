@@ -338,6 +338,13 @@ export interface Club {
   overallRating: number;
 }
 
+export interface CompetitionGroup {
+  name: string;
+  teamIds: string[];
+  legs: 1 | 2;
+  columns?: string[][];
+}
+
 export interface Competition {
   id: string;
   name: string;
@@ -345,6 +352,7 @@ export interface Competition {
   type: 'league' | 'cup' | 'continental' | 'international';
   country: string;
   teamIds: string[];
+  groups?: CompetitionGroup[];
   prizePool: number;
   tier: number;
 }

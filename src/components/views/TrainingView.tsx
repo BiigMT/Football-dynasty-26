@@ -60,9 +60,9 @@ export function TrainingView({
   const avgSharpness = squad.length ? Math.round(squad.reduce((s, p) => s + p.sharpness, 0) / squad.length) : 0;
 
   return (
-    <div className="space-y-5 max-w-[1400px] mx-auto">
+    <div className="space-y-2.5 max-w-[1400px] mx-auto">
       {/* Training Ground Banner */}
-      <section className="relative overflow-hidden rounded-[2px] border border-white/12 bg-[#0C1017] min-h-[162px] flex items-end">
+      <section className="relative overflow-hidden rounded-[2px] border border-white/12 bg-[#0C1017] min-h-[104px] flex items-end">
         <EditorialImage
           src={ASSETS.trainingGround}
           alt="First-team training pitch at morning mist"
@@ -75,12 +75,12 @@ export function TrainingView({
               'linear-gradient(95deg, rgba(7,9,13,0.97) 0%, rgba(7,9,13,0.78) 54%, rgba(7,9,13,0.4) 100%)',
           }}
         />
-        <div className="relative z-10 w-full px-6 py-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="relative z-10 w-full px-4 py-3 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div className="text-[11px] text-[#14D392] tracking-[0.2em] uppercase font-bold">
               {DAYS[dayIdx]} Focus · {club.name} Performance Centre
             </div>
-            <h1 className="font-display italic text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-wide mt-1 leading-none">
+            <h1 className="font-display italic text-2xl sm:text-3xl font-extrabold uppercase text-white tracking-wide mt-1 leading-none">
               {todayCategory} Session
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 mt-1.5">
@@ -125,15 +125,15 @@ export function TrainingView({
           </div>
         </div>
 
-        <div className="p-5 space-y-4">
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+        <div className="p-3 space-y-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
             {DAYS.map((day, i) => {
               const isToday = i === dayIdx;
               const value = career.trainingSchedule[i] ?? 'Tactical';
               return (
                 <div
                   key={day}
-                  className={`p-3 rounded-[2px] border flex flex-col gap-2 ${
+                  className={`p-2 rounded-[2px] border flex flex-col gap-1.5 ${
                     isToday ? 'bg-[#10B981]/12 border-[#10B981]/60' : 'bg-[#121722] border-white/10'
                   }`}
                 >
@@ -198,7 +198,7 @@ export function TrainingView({
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="text-[10px] uppercase tracking-wider text-slate-400 border-b border-white/10">
               <tr>
-                <th className="py-2.5 px-4 font-semibold">Player</th>
+                <th className="py-1.5 px-3 font-semibold">Player</th>
                 <th className="py-2.5 px-3 font-semibold">Pos</th>
                 <th className="py-2.5 px-3 font-semibold text-right">Age</th>
                 <th className="py-2.5 px-3 font-semibold text-right">OVR</th>
@@ -206,7 +206,7 @@ export function TrainingView({
                 <th className="py-2.5 px-3 font-semibold">Next OVR XP</th>
                 <th className="py-2.5 px-3 font-semibold text-right">Fitness</th>
                 <th className="py-2.5 px-3 font-semibold text-right">Sharpness</th>
-                <th className="py-2.5 px-4 font-semibold">Focus Plan</th>
+                <th className="py-1.5 px-3 font-semibold">Focus Plan</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/[0.05]">
@@ -214,8 +214,8 @@ export function TrainingView({
                 const peaked = p.overall >= p.potential;
                 return (
                   <tr key={p.id} className="hover:bg-white/[0.02]">
-                    <td className="py-2 px-4 whitespace-nowrap">
-                      <span className="flex items-center gap-2.5">
+                    <td className="py-1.5 px-3 whitespace-nowrap">
+                      <span className="flex items-center gap-2">
                         <PlayerPortrait
                           id={p.id}
                           name={p.name}

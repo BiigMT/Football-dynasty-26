@@ -96,9 +96,9 @@ export function TacticsView({ career, mode, onSaveTactics, onAutoPick }: Tactics
   const squadPlayers = lineupIds.map((id) => career.players[id]).filter(Boolean);
 
   return (
-    <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 bg-[#0C1017] border border-white/10 rounded-[2px] divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+    <div className="fd-tactics-view max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 bg-[#0C1017] border border-white/10 rounded-[2px] divide-y lg:divide-y-0 lg:divide-x divide-white/10">
       {/* Interactive Broadcast Pitch */}
-      <section className="lg:col-span-7 p-4 sm:p-5 space-y-4">
+      <section className="lg:col-span-7 p-3 sm:p-4 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3.5">
             <label className="text-xs text-slate-400 flex items-center gap-2">
@@ -136,7 +136,7 @@ export function TacticsView({ career, mode, onSaveTactics, onAutoPick }: Tactics
         </p>
 
         {/* Broadcast-Grade Mowed Turf SVG Pitch + FC-Style Player Portrait Plates */}
-        <div className="relative w-full aspect-[16/10] rounded-[2px] overflow-hidden border border-white/15 bg-[#143D20]">
+        <div className="relative w-full aspect-[16/9] rounded-[2px] overflow-hidden border border-white/15 bg-[#143D20]">
           <svg viewBox="0 0 1000 625" className="absolute inset-0 w-full h-full" aria-hidden="true">
             <defs>
               <radialGradient id={vignetteId} cx="50%" cy="50%" r="68%">
@@ -327,7 +327,7 @@ export function TacticsView({ career, mode, onSaveTactics, onAutoPick }: Tactics
       </section>
 
       {/* Right Column: Tactical Controls or Team Management Roles */}
-      <aside className="lg:col-span-5 p-4 sm:p-5 space-y-5">
+      <aside className="lg:col-span-5 p-3 sm:p-4 space-y-3">
         {mode === 'team' ? (
           <>
             <h2 className="font-display italic text-2xl font-extrabold uppercase tracking-wider text-white pb-2 border-b border-white/10">
